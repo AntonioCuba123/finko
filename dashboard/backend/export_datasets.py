@@ -28,6 +28,9 @@ from pathlib import Path
 
 SITE = "https://finko.fyi"
 BASENAME = "finko-indicadores"
+# Colab only opens notebooks from public GitHub: this is the copy in the public repo.
+PUBLIC_REPO = "https://github.com/AntonioCuba123/finko"
+COLAB_URL = f"https://colab.research.google.com/github/AntonioCuba123/finko/blob/main/site/public/datos/{BASENAME}.ipynb"
 COLUMNS = ["serie_id", "serie", "fecha", "valor", "unidad", "frecuencia", "fuente"]
 
 # Series que no se publican aunque su fuente lo permita, con el motivo (sale en LICENCIAS.md).
@@ -120,6 +123,7 @@ def catalog(indicators: list[dict], excluded: dict[str, str], generated_at: str)
             "csv": f"{SITE}/datos/{BASENAME}.csv",
             "parquet": f"{SITE}/datos/{BASENAME}.parquet",
             "notebook": f"{SITE}/datos/{BASENAME}.ipynb",
+            "colab": COLAB_URL,
         },
         "columnas": COLUMNS,
         "series": series,
@@ -182,7 +186,7 @@ Solo publicamos fuentes cuya licencia permite redistribuir citando. Se actualiza
 <ul class="files">
 <li><a href="/datos/{BASENAME}.csv" download>{BASENAME}.csv</a> para Excel o Google Sheets</li>
 <li><a href="/datos/{BASENAME}.parquet" download>{BASENAME}.parquet</a> para pandas, polars o R</li>
-<li><a href="/datos/{BASENAME}.ipynb" download>{BASENAME}.ipynb</a> notebook de ejemplo (en Colab: Archivo › Subir notebook)</li>
+<li><a href="/datos/{BASENAME}.ipynb" download>{BASENAME}.ipynb</a> notebook de ejemplo · <a href="{COLAB_URL}" target="_blank" rel="noopener">Abrir en Colab</a></li>
 <li><a href="/datos/catalogo.json">catalogo.json</a> ficha de cada serie</li>
 <li><a href="/datos/LICENCIAS.md">LICENCIAS.md</a> licencia y cita de cada fuente</li>
 </ul>

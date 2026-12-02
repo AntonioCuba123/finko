@@ -172,9 +172,9 @@ python run.py report
 
 # 5. (Opcional) Publicar el informe
 #   - Revisar docs/informe-publico-parcial.md
-#   - Aplicar checklist de precondiciones 
+#   - Aplicar checklist de precondiciones
 ```
 
 --- 
 
-**Fin del informe público parcial.**  
+**Fin del informe público parcial.**  

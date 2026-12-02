@@ -63,3 +63,10 @@ def test_metals_come_from_world_bank_not_lme():
     for metal in ("cobre", "estano", "plomo", "zinc", "niquel"):
         assert indicators[f"intl_com_{metal}"]["source"] == "worldbank_pink_sheet"
     assert export_datasets.EXCLUDED == {}
+
+
+def test_datos_page_links_to_colab_from_public_repo():
+    from export_datasets import COLAB_URL
+
+    assert COLAB_URL.startswith("https://colab.research.google.com/github/AntonioCuba123/finko/blob/main/")
+    assert COLAB_URL.endswith("site/public/datos/finko-indicadores.ipynb")

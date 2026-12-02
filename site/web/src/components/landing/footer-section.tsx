@@ -14,6 +14,7 @@ const footerLinks = {
     { name: "Datos abiertos", href: "/datos/" },
     { name: "Agentes de IA (MCP)", href: "/#agentes" },
     { name: "llms.txt", href: "/llms.txt", external: true },
+    { name: "Código abierto (GitHub)", href: "https://github.com/AntonioCuba123/finko", external: true },
     { name: "status.json", href: "/data/status.json", external: true },
     { name: "Para desarrolladores", href: "/#datos" },
   ],

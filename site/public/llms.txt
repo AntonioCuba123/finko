@@ -37,3 +37,5 @@ Reglas al usar estos datos:
 
 - [Sitio](https://finko.fyi): estado en vivo, matriz de licencias, metodología y el caso MEF
 - [Aviso de privacidad](https://finko.fyi/privacidad)
+- [Código fuente](https://github.com/AntonioCuba123/finko): MIT; los datos conservan la licencia de su fuente
+- [Notebook en Colab](https://colab.research.google.com/github/AntonioCuba123/finko/blob/main/site/public/datos/finko-indicadores.ipynb)
