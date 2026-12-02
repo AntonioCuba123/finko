@@ -1,0 +1,29 @@
+{
+  "indicator_id": "intl_tc_usd_eur",
+  "name": "Tipo de cambio USD por EUR (BCE)",
+  "source": "ecb",
+  "extractor": "sdmx_csv",
+  "unit": "USD por EUR",
+  "frequency": "mensual",
+  "window": {
+    "start": "2025-11-21",
+    "end": "2026-11-21"
+  },
+  "request_url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&startPeriod=2025-11-21&endPeriod=2026-11-21",
+  "http_status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-11-21T22:45:40+00:00",
+  "sha256": "a53d21f785d96e421aaeb70fb6e0a55912293814f92782d3cd54f14fff1558a9",
+  "generated_at": "2026-11-21T22:45:40+00:00",
+  "raw_file": "data/raw/intl_tc_usd_eur/20261121T224536Z-page1.csv",
+  "observations": 11,
+  "rows": 11,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

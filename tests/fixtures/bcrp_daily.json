@@ -1,0 +1,16 @@
+{
+  "config": {
+    "title": "Tipo de cambio",
+    "series": [
+      {
+        "name": "Tipo de cambio - TC Sistema bancario SBS (S/ por US$) - Venta",
+        "dec": "3"
+      }
+    ]
+  },
+  "periods": [
+    {"name": "02.Ene.24", "values": ["n.d."]},
+    {"name": "03.Ene.24", "values": ["3.738"]},
+    {"name": "04.Ene.24", "values": ["3.7400"]}
+  ]
+}

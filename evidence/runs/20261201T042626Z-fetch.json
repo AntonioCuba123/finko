@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201T042626Z",
+  "kind": "fetch",
+  "started_at": "2026-12-01T04:26:26+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_inflacion_per",
+      "name": "Inflación al consumidor del Perú (CPI, %)",
+      "source": "worldbank",
+      "status": 200,
+      "rows": 5,
+      "pages": 1,
+      "url": "https://api.worldbank.org/v2/country/per/indicator/FP.CPI.TOTL.ZG?format=json&date=2020%3A2024",
+      "sha256": "9e3967e31357111121facf04d2af3fae71efa2949871b48c7bd2c143958a11f0",
+      "file": "data/intl_inflacion_per.csv",
+      "meta_file": "data/intl_inflacion_per.meta.json",
+      "raw_file": "data/raw/intl_inflacion_per/20261201T042625Z-page1.json",
+      "elapsed_ms": 793,
+      "window": {
+        "start": "2025-11-30",
+        "end": "2026-11-30"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

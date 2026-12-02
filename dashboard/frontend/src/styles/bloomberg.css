@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #000000;
+    --color-panel: #0a0a0a;
+    --color-border: #1a1a1a;
+    --color-text: #e0e0e0;
+    --color-text-muted: #888888;
+    --color-accent: #ffb400;
+    --color-accent-dim: #cc9000;
+    --color-green: #00d47e;
+    --color-green-dim: #00aa63;
+    --color-red: #ff4444;
+    --color-red-dim: #cc3333;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-bloomberg-bg text-bloomberg-text font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-bloomberg-accent/30 text-bloomberg-accent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bloomberg-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-bloomberg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-bloomberg-textMuted;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-bloomberg-panel border border-bloomberg-border rounded-none;
+    box-shadow: 0 0 0 1px #1a1a1a inset;
+  }
+
+  .panel-header {
+    @apply px-3 py-2 border-b border-bloomberg-border flex items-center justify-between;
+    background: linear-gradient(90deg, #0d0d0d 0%, #0a0a0a 100%);
+  }
+
+  .panel-title {
+    @apply text-xs font-mono font-medium tracking-wider uppercase text-bloomberg-accent;
+    letter-spacing: 0.08em;
+  }
+
+  .metric-value {
+    @apply font-mono font-bold tabular-nums;
+  }
+
+  .metric-label {
+    @apply text-xs font-mono text-bloomberg-textMuted uppercase tracking-wider;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-connected {
+    @apply bg-bloomberg-green shadow-[0_0_8px_#00d47e];
+    animation: pulse-green 2s ease-in-out infinite;
+  }
+
+  .status-disconnected {
+    @apply bg-bloomberg-red shadow-[0_0_8px_#ff4444];
+  }
+
+  .status-connecting {
+    @apply bg-bloomberg-accent shadow-[0_0_8px_#ffb400];
+    animation: pulse-amber 1.5s ease-in-out infinite;
+  }
+
+  .sparkline {
+    @apply w-full h-16;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-xs font-mono;
+  }
+
+  .data-table th {
+    @apply text-left px-2 py-1 text-bloomberg-textMuted font-medium uppercase tracking-wider border-b border-bloomberg-border;
+  }
+
+  .data-table td {
+    @apply px-2 py-1 border-b border-bloomberg-border/50;
+  }
+
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-bloomberg-border/30;
+  }
+
+  .positive {
+    @apply text-bloomberg-green;
+  }
+
+  .negative {
+    @apply text-bloomberg-red;
+  }
+
+  .neutral {
+    @apply text-bloomberg-accent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}

@@ -1,0 +1,72 @@
+{
+  "run_id": "20261201T190209Z",
+  "kind": "fetch",
+  "started_at": "2026-12-01T19:02:09+00:00",
+  "summary": {
+    "total": 3,
+    "ok": 3,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_com_cafe_arabica",
+      "name": "Precio mundial del café arábica",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_cafe_arabica.csv",
+      "meta_file": "data/intl_com_cafe_arabica.meta.json",
+      "raw_file": "data/raw/intl_com_cafe_arabica/20261201T190200Z-page1.xlsx",
+      "elapsed_ms": 2990,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_cacao",
+      "name": "Precio mundial del cacao",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_cacao.csv",
+      "meta_file": "data/intl_com_cacao.meta.json",
+      "raw_file": "data/raw/intl_com_cacao/20261201T190206Z-page1.xlsx",
+      "elapsed_ms": 743,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_harina_pescado",
+      "name": "Precio mundial de la harina de pescado",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_harina_pescado.csv",
+      "meta_file": "data/intl_com_harina_pescado.meta.json",
+      "raw_file": "data/raw/intl_com_harina_pescado/20261201T190207Z-page1.xlsx",
+      "elapsed_ms": 546,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

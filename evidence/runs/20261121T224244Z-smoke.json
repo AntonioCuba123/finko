@@ -1,0 +1,414 @@
+{
+  "run_id": "20261121T224244Z",
+  "kind": "smoke",
+  "started_at": "2026-11-21T22:44:20+00:00",
+  "summary": {
+    "total": 20,
+    "ok": 17,
+    "failed": 3,
+    "drift": 2,
+    "critical_drift": 1
+  },
+  "records": [
+    {
+      "source_id": "bcrp",
+      "name": "Banco Central de Reserva del Peru (BCRPData)",
+      "scope": "peru",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2024-01-02/2024-01-10/esp",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "critical",
+      "elapsed_ms": 608,
+      "bytes": 463,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "c3b89056902b5b23de81270569fc1f8eeffdf37bbaa1c0ad74e3ddfd84bc2e5d",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-bcrp-smoke.html"
+    },
+    {
+      "source_id": "smv",
+      "name": "Superintendencia del Mercado de Valores (SMV)",
+      "scope": "peru",
+      "url": "https://mvnet.smv.gob.pe/SMV.OpenData.wsGen/SMV.ServiciosOpenData.WCF.ServiceEmpresas.svc/ssl?wsdl",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 1652,
+      "bytes": 4046,
+      "content_type": "text/xml; charset=UTF-8",
+      "sha256": "f17295b9f2ea2130dd7ee965d9fb365196bad82087446ab9d1f7be01998a62a4",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-smv-smoke.xml"
+    },
+    {
+      "source_id": "mef",
+      "name": "Ministerio de Economia y Finanzas (Datos Abiertos)",
+      "scope": "peru",
+      "url": "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=1",
+      "expected": [
+        200
+      ],
+      "status": 0,
+      "ok": false,
+      "drift": true,
+      "critical_drift": true,
+      "severity": "critical",
+      "elapsed_ms": 0,
+      "bytes": 0,
+      "content_type": "",
+      "sha256": "",
+      "error": "No se pudo consultar https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=1: ConnectTimeout: HTTPSConnectionPool(host='api.datosabiertos.mef.gob.pe', port=443): Max retries exceeded with url: /DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.datosabiertos.mef.gob.pe', port=443) at 0x24e591216d0>, 'Connection to api.datosabiertos.mef.gob.pe timed out. (connect timeout=60.0)'))",
+      "body_file": ""
+    },
+    {
+      "source_id": "pnda",
+      "name": "Plataforma Nacional de Datos Abiertos",
+      "scope": "peru",
+      "url": "https://www.datosabiertos.gob.pe/",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 792,
+      "bytes": 85415,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "b1e78532aeb635d79db5af9a9a332c5c7df5aaaf7f698a03b74e7ca675de358c",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-pnda-smoke.html"
+    },
+    {
+      "source_id": "bcp",
+      "name": "BCP Open Economy",
+      "scope": "peru",
+      "url": "https://www.viabcp.com/empresas/open-economy",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 1617,
+      "bytes": 231799,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "a8e0da35f14624b24b02c9787ddaf62c95cb6b61bd55175024aa80e8e27b83a0",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-bcp-smoke.html"
+    },
+    {
+      "source_id": "bbva_pe",
+      "name": "BBVA Peru APIs",
+      "scope": "peru",
+      "url": "https://www.bbva.pe/empresas/apis-bbva.html",
+      "expected": [
+        200
+      ],
+      "status": 403,
+      "ok": false,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 526,
+      "bytes": 2233,
+      "content_type": "text/html",
+      "sha256": "0649006f2ad2b93484a9c844e12047f894b4fd465b5639200634d9288a2da6d9",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-bbva_pe-smoke.html"
+    },
+    {
+      "source_id": "interbank",
+      "name": "Interbank - integracion tecnica",
+      "scope": "peru",
+      "url": "https://interbank.pe/empresas-instituciones/integracion-tecnica",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 1125,
+      "bytes": 207725,
+      "content_type": "text/html;charset=UTF-8",
+      "sha256": "b3dc18de1bd50a777c8f66ac11e9edee9114eb581af83357b3c922389a13c5e4",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-interbank-smoke.html"
+    },
+    {
+      "source_id": "scotiabank",
+      "name": "Scotiabank Developer Portal",
+      "scope": "peru",
+      "url": "https://developer.scotiabank.com/en.html",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 4208,
+      "bytes": 43363,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "df6a1adad8b95b2a530042dcde93c62023d5b54aa32dbbe5adfac9dd2a58b844",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-scotiabank-smoke.html"
+    },
+    {
+      "source_id": "fred",
+      "name": "FRED (Federal Reserve Bank of St. Louis)",
+      "scope": "internacional",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GDP&file_type=json",
+      "expected": [
+        400
+      ],
+      "status": 400,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 1597,
+      "bytes": 162,
+      "content_type": "application/json; charset=UTF-8",
+      "sha256": "da3c632f9a98b4c8f641de2b0763d513b4642316fe56d52d883002e011a892ff",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-fred-smoke.json"
+    },
+    {
+      "source_id": "ecb",
+      "name": "Banco Central Europeo (Data Portal)",
+      "scope": "internacional",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&startPeriod=2024-01&endPeriod=2024-03",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 4141,
+      "bytes": 960,
+      "content_type": "text/csv",
+      "sha256": "6ca199a1728f7fba60327d21d8d6f068d52c3ea615deec4569fb08e520385278",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-ecb-smoke.csv"
+    },
+    {
+      "source_id": "banxico",
+      "name": "Banco de Mexico (SIE API)",
+      "scope": "internacional",
+      "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43783/datos/oportuno",
+      "expected": [
+        400
+      ],
+      "status": 400,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 1029,
+      "bytes": 214,
+      "content_type": "application/json;charset=UTF-8",
+      "sha256": "696b02a4a18c3a90b6e2692c2b7be9dcb5bf4b615c2aedcadcdc1073d8eaabbe",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-banxico-smoke.json"
+    },
+    {
+      "source_id": "bcb_sgs",
+      "name": "Banco Central do Brasil (SGS)",
+      "scope": "internacional",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/5?formato=json",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 1056,
+      "bytes": 196,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "00f746a0358eaa26af35abb79738fe70be1ab8ad1cec468b1d091cbd357c60dd",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-bcb_sgs-smoke.json"
+    },
+    {
+      "source_id": "bcb_olinda",
+      "name": "Banco Central do Brasil (Olinda OData)",
+      "scope": "internacional",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosMensalPorMes?$top=3&$format=json",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 932,
+      "bytes": 842,
+      "content_type": "application/json;charset=UTF-8;odata.metadata=minimal",
+      "sha256": "4d8525a2c2fac28d590506e14704cc302b0d0c2f71ebaab035e17f3cd5b41b18",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-bcb_olinda-smoke.json"
+    },
+    {
+      "source_id": "bis",
+      "name": "Banco de Pagos Internacionales (BIS)",
+      "scope": "internacional",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US..?format=csv&lastNObservations=5",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 1858,
+      "bytes": 1470,
+      "content_type": "",
+      "sha256": "5ccbd7e9fd839cd34af221d2df14eb7e2437ce6d36d8afd98cfa753e9d6ae209",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-bis-smoke.bin"
+    },
+    {
+      "source_id": "imf",
+      "name": "Fondo Monetario Internacional (SDMX 3.0)",
+      "scope": "internacional",
+      "url": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/PER.NGDP_RPCH.A?format=jsondata",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "critical",
+      "elapsed_ms": 1938,
+      "bytes": 5180,
+      "content_type": "application/json",
+      "sha256": "b94eab9b6e13d68eeb6c938b5aca3270f19607c2168828717387d16bb239ca17",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-imf-smoke.json"
+    },
+    {
+      "source_id": "worldbank",
+      "name": "Banco Mundial (API v2 de indicadores)",
+      "scope": "internacional",
+      "url": "https://api.worldbank.org/v2/country/per/indicator/NY.GDP.MKTP.CD?format=json&date=2020:2024",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "critical",
+      "elapsed_ms": 1152,
+      "bytes": 1110,
+      "content_type": "application/json;charset=utf-8",
+      "sha256": "2cfba5e996d3acafe574809d3728237ad94242c86e3e9b9678e5fda1682026a9",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-worldbank-smoke.json"
+    },
+    {
+      "source_id": "idb",
+      "name": "Banco Interamericano de Desarrollo (datos abiertos)",
+      "scope": "internacional",
+      "url": "https://data.iadb.org/api/3/action/package_list",
+      "expected": [
+        200
+      ],
+      "status": 403,
+      "ok": false,
+      "drift": true,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 686,
+      "bytes": 5658,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "7263f4f641f0bc210c7dce2e99d6ca43b87029bd660459c9f85757aea52edfa7",
+      "error": "cuerpo sin el texto esperado: 'success'",
+      "body_file": "evidence/bodies/20261121T224244Z-idb-smoke.html"
+    },
+    {
+      "source_id": "oecd",
+      "name": "OCDE (API SDMX)",
+      "scope": "internacional",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI/all?startPeriod=2024-01&endPeriod=2024-03&format=csvfile",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 1783,
+      "bytes": 101816,
+      "content_type": "application/vnd.sdmx.data+csv; charset=utf-8",
+      "sha256": "c59fa347f68a0c505183dc26da6be69b723572b7fdfabf6c0fc50cc65f419f7d",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-oecd-smoke.bin"
+    },
+    {
+      "source_id": "uk_open_banking",
+      "name": "Open Banking UK (estandares y directorio)",
+      "scope": "banca_abierta",
+      "url": "https://standards.openbanking.org.uk/",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "info",
+      "elapsed_ms": 1499,
+      "bytes": 139991,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "fe758d68317a23ab6a6813245457348cd3cd8c47af71e44c0e8c6bb7b4ddc697",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-uk_open_banking-smoke.html"
+    },
+    {
+      "source_id": "br_open_finance",
+      "name": "Open Finance Brasil (directorio y datos abiertos)",
+      "scope": "banca_abierta",
+      "url": "https://opendata.api.nubank.com.br/open-banking/opendata-accounts/v1/personal-accounts",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 743,
+      "bytes": 1531,
+      "content_type": "application/json;charset=utf-8, application/json",
+      "sha256": "848264b9e239a2116794fb2b9cc933d7d11e292919c7dc4610c08e9bca52d4f8",
+      "error": "",
+      "body_file": "evidence/bodies/20261121T224244Z-br_open_finance-smoke.json"
+    }
+  ]
+}

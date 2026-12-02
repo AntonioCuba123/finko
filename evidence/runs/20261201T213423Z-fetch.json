@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201T213423Z",
+  "kind": "fetch",
+  "started_at": "2026-12-01T21:34:23+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_crypto_btc_usd",
+      "name": "Precio de cierre diario de Bitcoin (BTC-USD)",
+      "source": "coinbase",
+      "status": 200,
+      "rows": 4153,
+      "pages": 15,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?end=2026-12-01T23%3A59%3A59Z&granularity=86400&start=2026-07-02T00%3A00%3A00Z",
+      "sha256": "1694d8793c9c03cac7e8aee0420b609725fb63b734d615125bb9a179af39c324",
+      "file": "data/intl_crypto_btc_usd.csv",
+      "meta_file": "data/intl_crypto_btc_usd.meta.json",
+      "raw_file": "data/raw/intl_crypto_btc_usd/20261201T213412Z-page15.json",
+      "elapsed_ms": 891,
+      "window": {
+        "start": "2015-01-01",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

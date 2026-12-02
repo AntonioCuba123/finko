@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-02T03:14:07+00:00",
+  "indicators": 21,
+  "excluded_unreviewed_license": [
+    "pe_deuda_atendida_mef",
+    "intl_tc_usd_brl",
+    "intl_crypto_btc_usd"
+  ],
+  "origins": {
+    "rastro": 6,
+    "rastro+local": 2,
+    "local": 13
+  },
+  "news_topics": []
+}

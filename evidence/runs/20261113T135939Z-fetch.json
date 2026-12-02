@@ -1,0 +1,32 @@
+{
+  "run_id": "20261113T135939Z",
+  "kind": "fetch",
+  "started_at": "2026-11-13T13:59:39+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_tc_sbs_venta",
+      "name": "Tipo de cambio venta - Sistema bancario SBS (PEN por USD)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 63,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2026-08-15/2026-11-13/esp",
+      "sha256": "379b9eaa60c15d8e8dd5b9b57fa934f3f2b98bda68ccb24ba05598e722475ac7",
+      "file": "data/pe_tc_sbs_venta.csv",
+      "meta_file": "data/pe_tc_sbs_venta.meta.json",
+      "raw_file": "data/raw/pe_tc_sbs_venta/20261113T135939Z-page1.json",
+      "elapsed_ms": 725,
+      "window": {
+        "start": "2026-08-15",
+        "end": "2026-11-13"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

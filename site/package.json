@@ -1,0 +1,17 @@
+{
+  "name": "sinapsis-fuentes-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "cd .. && python run.py site",
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply sinapsis-alertas --local",
+    "db:migrate:remote": "wrangler d1 migrations apply sinapsis-alertas --remote",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/",
+    "build:web": "cd web && npm install && npm run publish:site"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  }
+}

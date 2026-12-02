@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Node / frontend
+node_modules/
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+*.tsbuildinfo
+# Artefactos generados por tsc -b (el fuente es vite.config.ts)
+dashboard/frontend/vite.config.js
+dashboard/frontend/vite.config.d.ts
+
+# Salidas regenerables (los metadatos y el indice de evidencia si se versionan)
+data/raw/
+evidence/bodies/
+evidence/refresh.log
+evidence/site-refresh.log
+evidence/last-publish-ok.txt
+
+# Plugin externo vendido dentro del working tree (no se versiona)
+chrome-devtools-mcp/
+
+# No versionar secretos (este proyecto no usa claves, pero por disciplina)
+.env
+*.pem
+*.key
+
+# Sitio publico (Cloudflare Workers)
+site/node_modules/
+site/.wrangler/
+# Cache de noticias del dashboard (respuestas de GDELT)
+dashboard/backend/cache/

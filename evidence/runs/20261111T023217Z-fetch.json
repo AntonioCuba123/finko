@@ -1,0 +1,202 @@
+{
+  "run_id": "20261111T023217Z",
+  "kind": "fetch",
+  "started_at": "2026-11-11T02:32:17+00:00",
+  "summary": {
+    "total": 10,
+    "ok": 10,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_tc_sbs_venta",
+      "name": "Tipo de cambio venta - Sistema bancario SBS (PEN por USD)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 65,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2026-08-12/2026-11-10/esp",
+      "sha256": "3f9205da7aa8415c0a10af6f17d040f9a8e9357e118f9619171704608fe51dff",
+      "file": "data/pe_tc_sbs_venta.csv",
+      "meta_file": "data/pe_tc_sbs_venta.meta.json",
+      "raw_file": "data/raw/pe_tc_sbs_venta/20261111T023207Z-page1.json",
+      "elapsed_ms": 985,
+      "window": {
+        "start": "2026-08-12",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "pe_ipc_var_mensual",
+      "name": "Inflacion Lima Metropolitana (variacion % mensual)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 36,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01271PM/json/2023-11-11/2026-11-10/esp",
+      "sha256": "fc787d1ef8971b8322fabd3c7cfcbe82781b8b94abf0df3fc8ea895446c0ddbc",
+      "file": "data/pe_ipc_var_mensual.csv",
+      "meta_file": "data/pe_ipc_var_mensual.meta.json",
+      "raw_file": "data/raw/pe_ipc_var_mensual/20261111T023208Z-page1.json",
+      "elapsed_ms": 219,
+      "window": {
+        "start": "2023-11-11",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "pe_ipc_var_12m",
+      "name": "Inflacion Lima Metropolitana (variacion % 12 meses)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 36,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2023-11-11/2026-11-10/esp",
+      "sha256": "de9685cd18ed0f858228ef2f1b954f75629557b5f7278b65ef16ba12277eee4b",
+      "file": "data/pe_ipc_var_12m.csv",
+      "meta_file": "data/pe_ipc_var_12m.meta.json",
+      "raw_file": "data/raw/pe_ipc_var_12m/20261111T023208Z-page1.json",
+      "elapsed_ms": 211,
+      "window": {
+        "start": "2023-11-11",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "pe_deuda_atendida_mef",
+      "name": "Deuda atendida - MEF Datos Abiertos (registros)",
+      "source": "mef",
+      "status": 200,
+      "rows": 5000,
+      "pages": 5,
+      "url": "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=1000",
+      "sha256": "e340fac8f2fa0fe6cda4c5e856dc9ad692415dda3bceabb41ef209280e2635b5",
+      "file": "data/pe_deuda_atendida_mef.csv",
+      "meta_file": "data/pe_deuda_atendida_mef.meta.json",
+      "raw_file": "data/raw/pe_deuda_atendida_mef/20261111T023208Z-page1.json",
+      "elapsed_ms": 1323,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_pib_per_usd",
+      "name": "PBI del Peru en dolares corrientes",
+      "source": "worldbank",
+      "status": 200,
+      "rows": 10,
+      "pages": 1,
+      "url": "https://api.worldbank.org/v2/country/per/indicator/NY.GDP.MKTP.CD?format=json&mrv=10",
+      "sha256": "8db07d1270f3eef11b7196372bece41ecca4aca23762a3f67d108a022105907c",
+      "file": "data/intl_pib_per_usd.csv",
+      "meta_file": "data/intl_pib_per_usd.meta.json",
+      "raw_file": "data/raw/intl_pib_per_usd/20261111T023211Z-page1.json",
+      "elapsed_ms": 840,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_poblacion_per",
+      "name": "Poblacion total del Peru",
+      "source": "worldbank",
+      "status": 200,
+      "rows": 10,
+      "pages": 1,
+      "url": "https://api.worldbank.org/v2/country/per/indicator/SP.POP.TOTL?format=json&mrv=10",
+      "sha256": "d022a88e86a4d3be3d36c80edd45811ea52eafd61e45dbc799ae47f2a81afb1a",
+      "file": "data/intl_poblacion_per.csv",
+      "meta_file": "data/intl_poblacion_per.meta.json",
+      "raw_file": "data/raw/intl_poblacion_per/20261111T023212Z-page1.json",
+      "elapsed_ms": 179,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_pib_per_crecimiento",
+      "name": "Crecimiento del PBI real del Peru (WEO)",
+      "source": "imf",
+      "status": 200,
+      "rows": 52,
+      "pages": 1,
+      "url": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/PER.NGDP_RPCH.A?startPeriod=2025&endPeriod=2026&format=jsondata",
+      "sha256": "b94eab9b6e13d68eeb6c938b5aca3270f19607c2168828717387d16bb239ca17",
+      "file": "data/intl_pib_per_crecimiento.csv",
+      "meta_file": "data/intl_pib_per_crecimiento.meta.json",
+      "raw_file": "data/raw/intl_pib_per_crecimiento/20261111T023212Z-page1.json",
+      "elapsed_ms": 917,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_tc_usd_eur",
+      "name": "Tipo de cambio USD por EUR (BCE)",
+      "source": "ecb",
+      "status": 200,
+      "rows": 11,
+      "pages": 1,
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&startPeriod=2025-11-10&endPeriod=2026-11-10",
+      "sha256": "a53d21f785d96e421aaeb70fb6e0a55912293814f92782d3cd54f14fff1558a9",
+      "file": "data/intl_tc_usd_eur.csv",
+      "meta_file": "data/intl_tc_usd_eur.meta.json",
+      "raw_file": "data/raw/intl_tc_usd_eur/20261111T023213Z-page1.csv",
+      "elapsed_ms": 1149,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_tasa_politica_eeuu",
+      "name": "Tasa de politica monetaria de EE. UU. (BIS)",
+      "source": "bis",
+      "status": 200,
+      "rows": 24,
+      "pages": 1,
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US..?format=csv&lastNObservations=24",
+      "sha256": "24dcd58976253b155df1ee6a24391257b6e41ab30977b4e9479821b7ea3fb4bc",
+      "file": "data/intl_tasa_politica_eeuu.csv",
+      "meta_file": "data/intl_tasa_politica_eeuu.meta.json",
+      "raw_file": "data/raw/intl_tasa_politica_eeuu/20261111T023214Z-page1.csv",
+      "elapsed_ms": 1130,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_tc_usd_brl",
+      "name": "Tipo de cambio USD/BRL (BCB SGS)",
+      "source": "bcb_sgs",
+      "status": 200,
+      "rows": 20,
+      "pages": 1,
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/20?formato=json",
+      "sha256": "d8fa36d0d7c9fc908c1c5bfb1cd758922bc83e6cbbe48e5496776401a02d36e6",
+      "file": "data/intl_tc_usd_brl.csv",
+      "meta_file": "data/intl_tc_usd_brl.meta.json",
+      "raw_file": "data/raw/intl_tc_usd_brl/20261111T023215Z-page1.json",
+      "elapsed_ms": 1254,
+      "window": {
+        "start": "2025-11-10",
+        "end": "2026-11-10"
+      },
+      "ok": true
+    }
+  ]
+}

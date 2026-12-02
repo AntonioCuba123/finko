@@ -1,0 +1,39 @@
+# finKO
+
+> finKO (https://finko.fyi) vigila cada hora las APIs financieras abiertas de Perú y la región: si responden, si piden clave o convenio, y qué permite su licencia (uso comercial, redistribución y cita). También publica series económicas abiertas (tipo de cambio, inflación, PBI, materias primas) solo cuando la licencia de la fuente permite redistribuirlas. Todo es gratuito, de solo lectura y sin clave.
+
+Cubre unas 36 fuentes: bancos centrales (BCRP, BCE, Banco Central do Brasil, Banco de México, BIS), organismos (Banco Mundial, FMI, OCDE, BID), reguladores y ministerios de Perú (SBS, SMV, MEF), pasarelas de pago en Perú y banca abierta. Lo publica Sinapsis Innovadora S.A.C. Contacto: finko.peru@gmail.com.
+
+Reglas al usar estos datos:
+- Cita siempre la fuente original; cada respuesta trae la cita sugerida.
+- Las respuestas sobre licencias son un resumen operativo, no asesoría legal. "NE" significa que no se encontró texto oficial: trátalo como no autorizado.
+- El estado corresponde a la fecha del último chequeo y no garantiza continuidad del servicio.
+
+## Para agentes
+
+- [Servidor MCP](https://finko.fyi/mcp): Streamable HTTP, sin clave. Herramientas: estado_fuentes, fuente, puedo_usar, buscar_series, serie. En Claude Code: `claude mcp add --transport http finko https://finko.fyi/mcp`
+- [OpenAPI](https://finko.fyi/openapi.json): la misma información como API REST (GET, sin clave, CORS abierto), útil para acciones de GPT, Zapier o Make.
+- Límite: 60 consultas por minuto por IP.
+
+## API REST
+
+- [Estado de las fuentes](https://finko.fyi/api/v1/estado): `?ambito=peru|pagos|internacional|banca_abierta` y `?solo_problemas=true`
+- [Detalle de una fuente](https://finko.fyi/api/v1/fuentes/bcrp): por id (bcrp, sbs, smv, mef, worldbank, imf…) o parte del nombre
+- [¿Puedo usar esta fuente?](https://finko.fyi/api/v1/fuentes/bcrp/puedo-usar?uso=producto): `uso=interno|consultoria|producto|redistribuir`
+- [Buscar series](https://finko.fyi/api/v1/series?q=inflacion)
+- [Valores de una serie](https://finko.fyi/api/v1/series/pe_tc_sbs_venta?desde=2026-01): `desde`, `hasta` (AAAA, AAAA-MM o AAAA-MM-DD) y `max`
+
+## Archivos
+
+- [Cambios (Atom)](https://finko.fyi/cambios.xml): fuentes que dejan de responder o vuelven, confirmado en dos chequeos
+- Insignia SVG por fuente: `https://finko.fyi/insignia/<id>.svg` (por ejemplo [bcrp](https://finko.fyi/insignia/bcrp.svg))
+
+- [status.json](https://finko.fyi/data/status.json): estado completo de todas las fuentes, con licencias y últimos cambios; se actualiza cada hora
+- [Datos abiertos](https://finko.fyi/datos/): series en CSV y Parquet, con notebook de ejemplo
+- [catalogo.json](https://finko.fyi/datos/catalogo.json): ficha de cada serie (fuente, licencia, cita, cobertura)
+- [LICENCIAS.md](https://finko.fyi/datos/LICENCIAS.md): licencia y cita por serie, y series excluidas con su motivo
+
+## Opcional
+
+- [Sitio](https://finko.fyi): estado en vivo, matriz de licencias, metodología y el caso MEF
+- [Aviso de privacidad](https://finko.fyi/privacidad)

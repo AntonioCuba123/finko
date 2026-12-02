@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_tc_sbs_venta",
+  "name": "Tipo de cambio venta - Sistema bancario SBS (PEN por USD)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "PEN por USD",
+  "frequency": "diaria",
+  "window": {
+    "start": "2026-08-23",
+    "end": "2026-11-21"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2026-08-23/2026-11-21/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-11-21T22:56:13+00:00",
+  "sha256": "afd9b25eb4428b5e8e0f4e7d62ce486ab483c2aace0c6e953d740039e3fd47ec",
+  "generated_at": "2026-11-21T22:56:13+00:00",
+  "raw_file": "data/raw/pe_tc_sbs_venta/20261121T225613Z-page1.json",
+  "title": "Tipo de cambio",
+  "series_titles": [
+    "Tipo de cambio - TC Sistema bancario SBS (S/ por US$) - Venta"
+  ],
+  "observations": 64,
+  "trimmed_trailing": 1,
+  "rows": 64,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

@@ -1,0 +1,34 @@
+{
+  "indicator_id": "intl_pib_per_crecimiento",
+  "name": "Crecimiento del PBI real del Peru (WEO)",
+  "source": "imf",
+  "extractor": "sdmx_json",
+  "unit": "%",
+  "frequency": "anual",
+  "window": {
+    "start": "2025-11-21",
+    "end": "2026-11-21"
+  },
+  "request_url": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/PER.NGDP_RPCH.A?startPeriod=2025&endPeriod=2026&format=jsondata",
+  "http_status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-11-21T22:45:36+00:00",
+  "sha256": "b94eab9b6e13d68eeb6c938b5aca3270f19607c2168828717387d16bb239ca17",
+  "generated_at": "2026-11-21T22:45:36+00:00",
+  "raw_file": "data/raw/intl_pib_per_crecimiento/20261121T224535Z-page1.json",
+  "dimensions": {
+    "COUNTRY": "PER",
+    "INDICATOR": "NGDP_RPCH",
+    "FREQUENCY": "A"
+  },
+  "observations": 52,
+  "rows": 52,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "fyi.finko/finko",
+  "title": "finKO",
+  "description": "Live status, licenses and open data for public financial APIs in Peru and Latin America.",
+  "version": "1.0.0",
+  "websiteUrl": "https://finko.fyi",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://finko.fyi/mcp"
+    }
+  ]
+}

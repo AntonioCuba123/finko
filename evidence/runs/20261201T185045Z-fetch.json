@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201T185045Z",
+  "kind": "fetch",
+  "started_at": "2026-12-01T18:50:45+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_com_petroleo_wti",
+      "name": "Precio mensual del petróleo WTI",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01660XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "c88280271d1f2a7aa5864d231755235fe01b28b97aade2abccbd86e836b74634",
+      "file": "data/intl_com_petroleo_wti.csv",
+      "meta_file": "data/intl_com_petroleo_wti.meta.json",
+      "raw_file": "data/raw/intl_com_petroleo_wti/20261201T185044Z-page1.json",
+      "elapsed_ms": 1473,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

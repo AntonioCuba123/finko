@@ -1,0 +1,157 @@
+{
+  "run_id": "20261201T184946Z",
+  "kind": "fetch",
+  "started_at": "2026-12-01T18:49:46+00:00",
+  "summary": {
+    "total": 8,
+    "ok": 7,
+    "failed": 1
+  },
+  "records": [
+    {
+      "indicator_id": "intl_com_cobre",
+      "name": "Precio mensual del cobre LME",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01652XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "f135584cf8e7075db7994d6fb9d56d5c4683db6753477e8c12210543f611570a",
+      "file": "data/intl_com_cobre.csv",
+      "meta_file": "data/intl_com_cobre.meta.json",
+      "raw_file": "data/raw/intl_com_cobre/20261201T184943Z-page1.json",
+      "elapsed_ms": 737,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_estano",
+      "name": "Precio mensual del estaño LME",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01653XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "3e4c5142bf337564d846a0e7c6502c469552e2dc14da0401f297c163a1711a47",
+      "file": "data/intl_com_estano.csv",
+      "meta_file": "data/intl_com_estano.meta.json",
+      "raw_file": "data/raw/intl_com_estano/20261201T184944Z-page1.json",
+      "elapsed_ms": 283,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_oro",
+      "name": "Precio mensual del oro LME",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01654XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "3a43feab6bcc017750c7da58fe12caed9fde10e5ed7f3bf50a6f4a455c452594",
+      "file": "data/intl_com_oro.csv",
+      "meta_file": "data/intl_com_oro.meta.json",
+      "raw_file": "data/raw/intl_com_oro/20261201T184944Z-page1.json",
+      "elapsed_ms": 265,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_plata",
+      "name": "Precio mensual de la plata",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01655XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "e7d8dea699ff0ecc5d7c7cf409f0cd8f460004ff01da7f118838a08164abb0c6",
+      "file": "data/intl_com_plata.csv",
+      "meta_file": "data/intl_com_plata.meta.json",
+      "raw_file": "data/raw/intl_com_plata/20261201T184944Z-page1.json",
+      "elapsed_ms": 243,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_plomo",
+      "name": "Precio mensual del plomo LME",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01656XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "7de144f08d9d8c4f885c6fece2f1998a6d54acbd7b6e817b1390e02070ac00c9",
+      "file": "data/intl_com_plomo.csv",
+      "meta_file": "data/intl_com_plomo.meta.json",
+      "raw_file": "data/raw/intl_com_plomo/20261201T184945Z-page1.json",
+      "elapsed_ms": 251,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_zinc",
+      "name": "Precio mensual del zinc LME",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01657XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "5088db3d2543d8f61df49218880c3ae2cfce0da67a5728f81ab75c39f1a831f5",
+      "file": "data/intl_com_zinc.csv",
+      "meta_file": "data/intl_com_zinc.meta.json",
+      "raw_file": "data/raw/intl_com_zinc/20261201T184945Z-page1.json",
+      "elapsed_ms": 290,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_niquel",
+      "name": "Precio mensual del níquel LME",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01658XM/json/2016-12-03/2026-12-01/esp",
+      "sha256": "eeb9f3cb9685ce3c4c7b4496ad0066a6f9f2c011051b109d5f2ef6ad9853948a",
+      "file": "data/intl_com_niquel.csv",
+      "meta_file": "data/intl_com_niquel.meta.json",
+      "raw_file": "data/raw/intl_com_niquel/20261201T184945Z-page1.json",
+      "elapsed_ms": 278,
+      "window": {
+        "start": "2016-12-03",
+        "end": "2026-12-01"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_petroleo_wti",
+      "ok": false,
+      "error": "Respuesta no parseable de intl_com_petroleo_wti: JSONDecodeError: Expecting property name enclosed in double quotes: line 4 column 1 (char 14)"
+    }
+  ]
+}

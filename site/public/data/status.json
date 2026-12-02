@@ -1,0 +1,1393 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-02T01:10:56+00:00",
+  "cutoff": "2026-11-10",
+  "summary": {
+    "sources": 35,
+    "verified": 12,
+    "no_key": 13,
+    "monitored": 31,
+    "responding": 29,
+    "indicators": 24,
+    "last_check_at": "2026-12-02T01:10:01+00:00"
+  },
+  "scopes": [
+    {
+      "id": "peru",
+      "label": "Peru"
+    },
+    {
+      "id": "pagos",
+      "label": "Pagos en Peru"
+    },
+    {
+      "id": "internacional",
+      "label": "Internacional"
+    },
+    {
+      "id": "banca_abierta",
+      "label": "Banca abierta"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bcrp",
+      "name": "Banco Central de Reserva del Peru (BCRPData)",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "banco_central",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "csv",
+        "xml",
+        "xls",
+        "txt",
+        "jsonp"
+      ],
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "verified_on": "2026-11-10",
+      "limits": "NE (sin cupo publicado); maximo 10 series por consulta",
+      "notes": "No exige registro. Advierte que puede modificar el portal sin aviso. JSON y CSV llegan con Content-Type text/html.",
+      "license": {
+        "name": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+        "commercial_use": "Permitido con condiciones",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso"
+      },
+      "indicators": 11,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1465,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "mef",
+      "name": "Ministerio de Economia y Finanzas (Datos Abiertos)",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "gobierno",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "url": "https://datosabiertos.mef.gob.pe/",
+      "verified_on": "2026-11-10",
+      "limits": "NE como cuota; hay paginacion con el enlace next",
+      "notes": "Datastore_search responde sin clave. Recurso probado: deuda atendida (123,018 registros). Otros conjuntos: NE. Se recomienda consultar las condiciones oficiales en la URL de uso.",
+      "license": {
+        "name": "Condiciones de uso del datastore MEF",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": true,
+        "url": "https://datosabiertos.mef.gob.pe/condiciones-de-uso"
+      },
+      "indicators": 1,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1092,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "smv",
+      "name": "Superintendencia del Mercado de Valores (SMV)",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "regulador",
+      "status": "partial",
+      "status_label": "Parcial",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "soap",
+        "wsdl",
+        "xml"
+      ],
+      "url": "https://www.gob.pe/institucion/smv/pages/37726-acceder-al-portal-de-datos-abiertos-de-la-smv",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Portal y WSDL en linea, pero el POST SOAP devolvio 404/500 en el corte. ODbL exige compartir la base derivada bajo la misma licencia.",
+      "license": {
+        "name": "Open Data Commons Open Database License (ODbL) en la ficha de valores inscritos",
+        "commercial_use": "Permitido con condiciones",
+        "redistribution": "Condicional",
+        "attribution_required": true,
+        "url": "https://www.gob.pe/institucion/smv/pages/37726-acceder-al-portal-de-datos-abiertos-de-la-smv"
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1249,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "bbva_pe",
+      "name": "BBVA Peru APIs",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "banca_privada",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "agreement",
+      "auth_label": "Convenio",
+      "formats": [
+        "html"
+      ],
+      "url": "https://www.bbva.pe/empresas/apis-bbva.html",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "APIs empresariales (pagos, recaudos, notificaciones); sin portal publico de datos.",
+      "license": {
+        "name": "Terminos del proveedor; requiere convenio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": false,
+        "http": 403,
+        "elapsed_ms": 962,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "bcp",
+      "name": "BCP Open Economy",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "banca_privada",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "agreement",
+      "auth_label": "Convenio",
+      "formats": [
+        "html"
+      ],
+      "url": "https://www.viabcp.com/empresas/open-economy",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Oferta de Open APIs para empresas; no es un endpoint publico de series.",
+      "license": {
+        "name": "Terminos del proveedor; requiere convenio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 2002,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "interbank",
+      "name": "Interbank - integracion tecnica",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "banca_privada",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "agreement",
+      "auth_label": "Convenio",
+      "formats": [
+        "html"
+      ],
+      "url": "https://interbank.pe/empresas-instituciones/integracion-tecnica",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Se presenta como Open Banking, pero pide credenciales del cliente: integracion de aliado, no dato abierto.",
+      "license": {
+        "name": "Terminos del proveedor; credenciales de socio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1603,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "scotiabank",
+      "name": "Scotiabank Developer Portal",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "banca_privada",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "account",
+      "auth_label": "Cuenta",
+      "formats": [
+        "html"
+      ],
+      "url": "https://developer.scotiabank.com/en.html",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Portal del grupo, no de Scotiabank Peru. Open Banking figura como proximamente.",
+      "license": {
+        "name": "Terminos del proveedor; registro obligatorio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1263,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "sbs",
+      "name": "Superintendencia de Banca, Seguros y AFP (SBS)",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "regulador",
+      "status": "blocked",
+      "status_label": "Bloqueado",
+      "auth": "unknown",
+      "auth_label": "NE",
+      "formats": [
+        "html"
+      ],
+      "url": "https://www.gob.pe/sbs",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Portal bloqueado por Incapsula en el corte; no se encontro API oficial. El tipo de cambio SBS se cubre via BCRP PD04640PD. ODbL exige compartir la base derivada bajo la misma licencia.",
+      "license": {
+        "name": "Open Data Commons Open Database License (ODbL)",
+        "commercial_use": "Permitido con condiciones",
+        "redistribution": "Condicional",
+        "attribution_required": true,
+        "url": "https://www.gob.pe/institucion/smv/pages/37726-acceder-al-portal-de-datos-abiertos-de-la-smv"
+      },
+      "indicators": 0,
+      "monitored": false,
+      "status_page": null,
+      "last_check": null
+    },
+    {
+      "id": "pnda",
+      "name": "Plataforma Nacional de Datos Abiertos",
+      "scope": "peru",
+      "scope_label": "Peru",
+      "category": "gobierno",
+      "status": "no_verificado",
+      "status_label": "No verificado",
+      "auth": "unknown",
+      "auth_label": "NE",
+      "formats": [
+        "html"
+      ],
+      "url": "https://www.datosabiertos.gob.pe/",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Catalogo web en linea; package_search y package_list dieron 404 y el ejemplo Datastore devolvio HTML. data.json dio 504.",
+      "license": {
+        "name": "NE",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1024,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "culqi",
+      "name": "Culqi",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json"
+      ],
+      "url": "https://docs.culqi.com/es/documentacion/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Sin pagina de estado publica encontrada. La prueba anonima recibe el error de autenticacion propio de la API.",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 401,
+        "elapsed_ms": 816,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "izipay",
+      "name": "Izipay",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "account",
+      "auth_label": "Cuenta",
+      "formats": [
+        "json"
+      ],
+      "url": "https://developers.izipay.pe/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Sin pagina de estado publica encontrada. Sin credenciales responde 200 con un error propio de la API (metodo no permitido).",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1131,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "kushki_pe",
+      "name": "Kushki (Peru)",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json"
+      ],
+      "url": "https://docs.kushki.com/pe/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Publica estado oficial con componentes de Peru. La prueba anonima solo llega al gateway (403 generico): senal debil.",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": "https://status.kushkipagos.com/api/v2/summary.json",
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 403,
+        "elapsed_ms": 768,
+        "error": "",
+        "provider_status": {
+          "url": "https://status.kushkipagos.com/api/v2/summary.json",
+          "components": [
+            {
+              "name": "Peru Payment Processing",
+              "status": "operational"
+            },
+            {
+              "name": "BCP (PE)",
+              "status": "operational"
+            },
+            {
+              "name": "Visanet (PE)",
+              "status": "operational"
+            },
+            {
+              "name": "MC (PE)",
+              "status": "operational"
+            }
+          ],
+          "error": "",
+          "page_url": "https://status.kushkipagos.com"
+        }
+      }
+    },
+    {
+      "id": "mercadopago_pe",
+      "name": "Mercado Pago (Peru)",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json"
+      ],
+      "url": "https://www.mercadopago.com.pe/developers/es",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Publica estado oficial; MPE es el sitio de Peru.",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": "https://status.mercadopago.com/api/v2/summary.json",
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 401,
+        "elapsed_ms": 683,
+        "error": "",
+        "provider_status": {
+          "url": "https://status.mercadopago.com/api/v2/summary.json",
+          "components": [
+            {
+              "name": "Online Payments MPE",
+              "status": "operational"
+            }
+          ],
+          "error": "",
+          "page_url": "https://status.mercadopago.com"
+        }
+      }
+    },
+    {
+      "id": "niubiz",
+      "name": "Niubiz",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "account",
+      "auth_label": "Cuenta",
+      "formats": [
+        "json"
+      ],
+      "url": "https://desarrolladores.niubiz.com.pe/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Sin pagina de estado publica encontrada. El endpoint de seguridad responde 400 sin credenciales: senal debil, solo muestra la capa de entrada.",
+      "license": {
+        "name": "Terminos del proveedor; requiere afiliacion de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 400,
+        "elapsed_ms": 760,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "openpay_pe",
+      "name": "Openpay Peru",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json"
+      ],
+      "url": "https://www.openpay.pe/docs/api/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Pasarela del grupo BBVA. Sin pagina de estado publica encontrada. Sin credenciales devuelve su error 1002 (llave o comercio invalidos).",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 401,
+        "elapsed_ms": 1819,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "pagoefectivo",
+      "name": "PagoEfectivo",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "account",
+      "auth_label": "Cuenta",
+      "formats": [
+        "json"
+      ],
+      "url": "https://pagoefectivo-dev.com/desarrolladores.html",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Sin pagina de estado publica encontrada. Un POST vacio recibe la validacion propia de la API (pide IdService y AccessKey). La documentacion bloquea clientes automaticos.",
+      "license": {
+        "name": "Terminos del proveedor; requiere afiliacion de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 400,
+        "elapsed_ms": 692,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "payu_pe",
+      "name": "PayU Latam (Peru)",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "account",
+      "auth_label": "Cuenta",
+      "formats": [
+        "json",
+        "xml"
+      ],
+      "url": "https://developers.payulatam.com/latam/es/docs.html",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Publica estado oficial con componentes de Peru, incluido Yape, que no tiene API publica propia.",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": "https://status.payulatam.com/api/v2/summary.json",
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 404,
+        "elapsed_ms": 571,
+        "error": "",
+        "provider_status": {
+          "url": "https://status.payulatam.com/api/v2/summary.json",
+          "components": [
+            {
+              "name": "Perú Payment Processing",
+              "status": "operational"
+            },
+            {
+              "name": "Niubiz (Visanet) Visa",
+              "status": "operational"
+            },
+            {
+              "name": "YAPE",
+              "status": "operational"
+            }
+          ],
+          "error": "",
+          "page_url": "https://status.payulatam.com"
+        }
+      }
+    },
+    {
+      "id": "prometeo",
+      "name": "Prometeo (open banking)",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "open_banking",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json"
+      ],
+      "url": "https://prometeoapi.com/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Conecta cuentas de bancos peruanos y pagos cuenta a cuenta. Sin pagina de estado publica encontrada; la documentacion pide contrasena.",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 401,
+        "elapsed_ms": 941,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "dlocal_pe",
+      "name": "dLocal (Peru)",
+      "scope": "pagos",
+      "scope_label": "Pagos en Peru",
+      "category": "pasarela_pagos",
+      "status": "commercial_only",
+      "status_label": "Solo comercial",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json"
+      ],
+      "url": "https://docs.dlocal.com/",
+      "verified_on": "2026-12-01",
+      "limits": "NE",
+      "notes": "Publica estado oficial con un componente de Peru. Sin firma devuelve su error 5001 (falta X-Date).",
+      "license": {
+        "name": "Terminos del proveedor; requiere cuenta de comercio",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": "https://dlocal.statuspage.io/api/v2/summary.json",
+      "last_check": {
+        "at": "2026-12-02T01:10:01+00:00",
+        "ok": true,
+        "http": 400,
+        "elapsed_ms": 825,
+        "error": "",
+        "provider_status": {
+          "url": "https://dlocal.statuspage.io/api/v2/summary.json",
+          "components": [
+            {
+              "name": "Peru - Payment Processors",
+              "status": "under_maintenance"
+            }
+          ],
+          "error": "",
+          "page_url": "https://dlocal.statuspage.io"
+        }
+      }
+    },
+    {
+      "id": "ecb",
+      "name": "Banco Central Europeo (Data Portal)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "banco_central",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "csv",
+        "json",
+        "xml"
+      ],
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "verified_on": "2026-11-10",
+      "limits": "NE (504 intermitentes en el corte; reintentar)",
+      "notes": "SDMX. La URL antigua sdw-wsrest no responde; usar data-api.ecb.europa.eu.",
+      "license": {
+        "name": "Uso libre de la informacion del sitio citando al BCE; si se vende, avisar al comprador que es gratuita en el sitio",
+        "commercial_use": "Permitido con condiciones",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html"
+      },
+      "indicators": 1,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1713,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "bcb_olinda",
+      "name": "Banco Central do Brasil (Olinda OData)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "banco_central",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "odata"
+      ],
+      "url": "https://opendata.bcb.gov.br/pt_BR/",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Conjuntos OData; en la prueba, tasas de interes mensuales por institucion.",
+      "license": {
+        "name": "NE",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1302,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "bcb_sgs",
+      "name": "Banco Central do Brasil (SGS)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "banco_central",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "url": "https://opendata.bcb.gov.br/pt_BR/",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Series de tiempo diarias. Fechas en formato dd/mm/yyyy.",
+      "license": {
+        "name": "NE (no se localizo la ficha de licencia en el corte)",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 1,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1082,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "idb",
+      "name": "Banco Interamericano de Desarrollo (datos abiertos)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "xlsx",
+        "csv"
+      ],
+      "url": "https://data.iadb.org/es/",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Action API de CKAN (225 conjuntos). Leer package_show de cada dataset antes de usarlo. Desde el 21/11/2026 el smoke recibe HTTP 403 con pagina de bloqueo de Cloudflare; puede depender de la IP o del cliente.",
+      "license": {
+        "name": "Varia por conjunto; ejemplos con CC BY-NC-ND 3.0 IGO (no comercial, sin derivadas)",
+        "commercial_use": "Varia por conjunto",
+        "redistribution": "Varia",
+        "attribution_required": true,
+        "url": "https://data.iadb.org/es/"
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": false,
+        "http": 403,
+        "elapsed_ms": 817,
+        "error": "cuerpo sin el texto esperado: 'success'",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "worldbank",
+      "name": "Banco Mundial (API v2 de indicadores)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "xml"
+      ],
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
+      "verified_on": "2026-11-10",
+      "limits": "NE; paginacion con page y per_page",
+      "notes": "Acepta date= y mrv=. Respeta restricciones de conjuntos de terceros.",
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "commercial_use": "Permitido con cita",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://data.worldbank.org/summary-terms-of-use"
+      },
+      "indicators": 4,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 1229,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "worldbank_pink_sheet",
+      "name": "Banco Mundial (Commodity Price Data / Pink Sheet)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "xlsx"
+      ],
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "verified_on": "2026-12-01",
+      "limits": "NE; precios internacionales nominales mensuales en USD",
+      "notes": "La pagina oficial publica el XLSX mensual vigente. Contiene precios de referencia globales, no precios locales peruanos; se debe citar al Banco Mundial.",
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "commercial_use": "Permitido con cita",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://data.worldbank.org/summary-terms-of-use"
+      },
+      "indicators": 3,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 960,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "bis",
+      "name": "Banco de Pagos Internacionales (BIS)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "csv",
+        "sdmx"
+      ],
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "verified_on": "2026-11-10",
+      "limits": "NE; el BIS puede limitar o suspender una IP y retirar o cambiar las API",
+      "notes": "CSV verificado; otros formatos SDMX: NE. En la clave, dejar la dimension no fijada con dos puntos (D.US..). Se recomienda registrar IP en el directorio del BIS para evitar bloqueos.",
+      "license": {
+        "name": "Uso no restringido con cita del BIS; reglas para traducciones y uso comercial",
+        "commercial_use": "Permitido con cita",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://data.bis.org/help/legal"
+      },
+      "indicators": 1,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 2453,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase Exchange API",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "exchange",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json"
+      ],
+      "url": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
+      "verified_on": "2026-12-01",
+      "limits": "Maximo 300 velas por consulta; granularidad diaria disponible",
+      "notes": "Endpoint publico probado sin autenticacion. La disponibilidad publica no implica permiso de redistribucion o uso comercial; verificar los terminos aplicables antes de publicar datos.",
+      "license": {
+        "name": "NE (condiciones de uso de datos historicos no verificadas)",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": null,
+        "url": null
+      },
+      "indicators": 1,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 813,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "imf",
+      "name": "Fondo Monetario Internacional (SDMX 3.0)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "json",
+        "xml",
+        "sdmx"
+      ],
+      "url": "https://data.imf.org/en/Resource-Pages/IMF-API",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Sin clave en las rutas probadas. El filtro startPeriod no se aplico como se esperaba: devuelve la serie completa desde 1980. Se conserva tal cual. Para uso comercial, verificar restricciones del FMI.",
+      "license": {
+        "name": "Article IV Consultation Staff Reports; uso con cita de fuente y fecha",
+        "commercial_use": "NE",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://data.imf.org/en/Resource-Pages/IMF-API"
+      },
+      "indicators": 1,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 2285,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "oecd",
+      "name": "OCDE (API SDMX)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "verified",
+      "status_label": "Verificado",
+      "auth": "none",
+      "auth_label": "Sin clave",
+      "formats": [
+        "csv",
+        "json",
+        "xml"
+      ],
+      "url": "https://sdmx.oecd.org/public",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "API funciona; paginas de terminos oficiales bloqueadas (403). Usar format=csvfile o jsondata. Citar fuente y fecha de acceso.",
+      "license": {
+        "name": "OCDE Statistical Data and Metadata eXchange (SDMX); uso con cita",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": true,
+        "url": "https://sdmx.oecd.org/public"
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 981,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "bcch",
+      "name": "Banco Central de Chile (API BDE)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "banco_central",
+      "status": "no_verificado",
+      "status_label": "No verificado",
+      "auth": "token",
+      "auth_label": "Token",
+      "formats": [
+        "rest",
+        "xml",
+        "json"
+      ],
+      "url": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api.html",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Exige cuenta en la BDE y API Key Token. Sin token devuelve HTML 'Error Page' con HTTP 200.",
+      "license": {
+        "name": "Consulta, reproduccion y difusion permitidas citando que la informacion es propiedad del Banco",
+        "commercial_use": "Permitido con cita",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html"
+      },
+      "indicators": 0,
+      "monitored": false,
+      "status_page": null,
+      "last_check": null
+    },
+    {
+      "id": "banxico",
+      "name": "Banco de Mexico (SIE API)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "banco_central",
+      "status": "no_verificado",
+      "status_label": "No verificado",
+      "auth": "token",
+      "auth_label": "Token",
+      "formats": [
+        "json",
+        "xml",
+        "html"
+      ],
+      "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/doc/consultaSeries",
+      "verified_on": "2026-11-10",
+      "limits": "Por token: 80/min y 40,000/dia (oportunos y metadatos); 200 cada 5 min y 10,000/dia (historicos); bloqueo por categoria, hora CDMX",
+      "notes": "Token en cabecera Bmx-Token o parametro token. Hasta 20 series por consulta. No se probo con token.",
+      "license": {
+        "name": "Reproduccion autorizada con cita de la fuente y de la direccion del Banco",
+        "commercial_use": "Permitido con cita",
+        "redistribution": "Con cita",
+        "attribution_required": true,
+        "url": "https://www.banxico.org.mx/footer-es/salvedad-politicas-uso-banco-.html"
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 400,
+        "elapsed_ms": 1542,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "caf",
+      "name": "CAF - Banco de Desarrollo de America Latina y el Caribe",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "organismo",
+      "status": "no_verificado",
+      "status_label": "No verificado",
+      "auth": "unknown",
+      "auth_label": "NE",
+      "formats": [],
+      "url": "https://www.caf.com/es/conocimiento/datos/",
+      "verified_on": "2026-11-10",
+      "limits": "NE",
+      "notes": "Sitio y Scioteca no respondieron o devolvieron Incapsula. No se ubico API de series.",
+      "license": {
+        "name": "NE",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": false,
+      "status_page": null,
+      "last_check": null
+    },
+    {
+      "id": "fred",
+      "name": "FRED (Federal Reserve Bank of St. Louis)",
+      "scope": "internacional",
+      "scope_label": "Internacional",
+      "category": "banco_central",
+      "status": "no_verificado",
+      "status_label": "No verificado",
+      "auth": "api_key",
+      "auth_label": "API key",
+      "formats": [
+        "json",
+        "xml"
+      ],
+      "url": "https://fred.stlouisfed.org/docs/api/fred/",
+      "verified_on": "2026-11-10",
+      "limits": "NE (no publica cupos numericos)",
+      "notes": "Todas las solicitudes exigen api_key. La consulta sin clave devuelve 400. No apto para producto vendido sin revision legal.",
+      "license": {
+        "name": "Uso no comercial, educativo y personal; el uso comercial tiene restricciones adicionales",
+        "commercial_use": "Restringido",
+        "redistribution": "No",
+        "attribution_required": true,
+        "url": "https://fred.stlouisfed.org/legal/"
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 400,
+        "elapsed_ms": 2439,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "uk_open_banking",
+      "name": "Open Banking UK (estandares y directorio)",
+      "scope": "banca_abierta",
+      "scope_label": "Banca abierta",
+      "category": "banca_abierta",
+      "status": "partial",
+      "status_label": "Parcial",
+      "auth": "certificate",
+      "auth_label": "Certificado",
+      "formats": [
+        "html",
+        "openapi"
+      ],
+      "url": "https://openbankinguk.github.io/opendata-api-docs-pub/",
+      "verified_on": "2026-11-10",
+      "limits": "NE; Directory API requiere certificado mTLS de participante",
+      "notes": "Estandares de Open Data son publicos; la Directory API exige certificado de participante (mTLS) y no sirve para acceso anonimo. Los estandares themselves son reutilizables con atribución.",
+      "license": {
+        "name": "Open Banking Standard License; acceso requiere certificado mTLS",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": true,
+        "url": "https://www.openbanking.org.uk/open-banking-standard/"
+      },
+      "indicators": 0,
+      "monitored": true,
+      "status_page": null,
+      "last_check": {
+        "at": "2026-12-01T23:47:48+00:00",
+        "ok": true,
+        "http": 200,
+        "elapsed_ms": 3807,
+        "error": "",
+        "provider_status": null
+      }
+    },
+    {
+      "id": "mx_open_banking",
+      "name": "Mexico - APIs de datos abiertos (Ley Fintech)",
+      "scope": "banca_abierta",
+      "scope_label": "Banca abierta",
+      "category": "banca_abierta",
+      "status": "regulatory_only",
+      "status_label": "Solo normativo",
+      "auth": "unknown",
+      "auth_label": "NE",
+      "formats": [
+        "json",
+        "rest"
+      ],
+      "url": "https://www.dof.gob.mx/",
+      "verified_on": "2026-11-10",
+      "limits": "NE como cupo unico",
+      "notes": "Disposiciones del 4-jun-2020: APIs REST/JSON, cajeros, sucursales y productos; llave de aplicacion u OAuth 2.0. No se probo el endpoint de ningun banco.",
+      "license": {
+        "name": "NE (norma publica del DOF)",
+        "commercial_use": "NE",
+        "redistribution": "NE",
+        "attribution_required": false,
+        "url": ""
+      },
+      "indicators": 0,
+      "monitored": false,
+      "status_page": null,
+      "last_check": null
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-12-01T23:33:07+00:00",
+      "source_id": "mef",
+      "name": "Ministerio de Economia y Finanzas (Datos Abiertos)",
+      "from": {
+        "ok": false,
+        "http": 0
+      },
+      "to": {
+        "ok": true,
+        "http": 200
+      }
+    },
+    {
+      "at": "2026-11-21T22:44:20+00:00",
+      "source_id": "mef",
+      "name": "Ministerio de Economia y Finanzas (Datos Abiertos)",
+      "from": {
+        "ok": true,
+        "http": 200
+      },
+      "to": {
+        "ok": false,
+        "http": 0
+      }
+    },
+    {
+      "at": "2026-11-21T22:44:20+00:00",
+      "source_id": "idb",
+      "name": "Banco Interamericano de Desarrollo (datos abiertos)",
+      "from": {
+        "ok": true,
+        "http": 200
+      },
+      "to": {
+        "ok": false,
+        "http": 403
+      }
+    }
+  ]
+}

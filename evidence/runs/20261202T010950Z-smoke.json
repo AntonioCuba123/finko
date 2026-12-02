@@ -1,0 +1,284 @@
+{
+  "run_id": "20261202T010950Z",
+  "kind": "smoke",
+  "started_at": "2026-12-02T01:10:01+00:00",
+  "summary": {
+    "total": 10,
+    "ok": 10,
+    "failed": 0,
+    "drift": 0,
+    "critical_drift": 0
+  },
+  "records": [
+    {
+      "source_id": "culqi",
+      "name": "Culqi",
+      "scope": "pagos",
+      "url": "https://api.culqi.com/v2/charges",
+      "expected": [
+        401
+      ],
+      "status": 401,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 816,
+      "bytes": 367,
+      "content_type": "application/json",
+      "sha256": "ff30f73ba24544a5c3174b2a4939958221bcebb54b14df6770755188f91e2139",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-culqi-smoke.json",
+      "provider_status": null
+    },
+    {
+      "source_id": "niubiz",
+      "name": "Niubiz",
+      "scope": "pagos",
+      "url": "https://apiprod.vnforapps.com/api.security/v1/security",
+      "expected": [
+        400
+      ],
+      "status": 400,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 760,
+      "bytes": 11,
+      "content_type": "text/plain;charset=UTF-8",
+      "sha256": "7c41b898c5da0cfa4aa049b65ef50248bce9a72d24bef4c723786431921b75aa",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-niubiz-smoke.bin",
+      "provider_status": null
+    },
+    {
+      "source_id": "izipay",
+      "name": "Izipay",
+      "scope": "pagos",
+      "url": "https://api.micuentaweb.pe/api-payment/V4/Charge/SDKTest",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 1131,
+      "bytes": 505,
+      "content_type": "application/json;charset=utf-8",
+      "sha256": "ceb05567eee4b7b3a8dd3b570217f1f8599cb1b749aa1bbe661f761c4fbe3ecb",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-izipay-smoke.json",
+      "provider_status": null
+    },
+    {
+      "source_id": "mercadopago_pe",
+      "name": "Mercado Pago (Peru)",
+      "scope": "pagos",
+      "url": "https://api.mercadopago.com/v1/payment_methods",
+      "expected": [
+        401
+      ],
+      "status": 401,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 683,
+      "bytes": 115,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ac84c07bb5ba76283ce830e215ce50ed1f4d9754b7f13b2c0e1637489e8eec38",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-mercadopago_pe-smoke.json",
+      "provider_status": {
+        "url": "https://status.mercadopago.com/api/v2/summary.json",
+        "components": [
+          {
+            "name": "Online Payments MPE",
+            "status": "operational"
+          }
+        ],
+        "error": "",
+        "page_url": "https://status.mercadopago.com"
+      }
+    },
+    {
+      "source_id": "pagoefectivo",
+      "name": "PagoEfectivo",
+      "scope": "pagos",
+      "url": "https://services.pagoefectivo.pe/v1/authorizations",
+      "expected": [
+        400
+      ],
+      "status": 400,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 692,
+      "bytes": 413,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f34416a9c065b7d954ee03516fec5f3bd0a4aaf02df82c6e1e40067d55190dd5",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-pagoefectivo-smoke.json",
+      "provider_status": null
+    },
+    {
+      "source_id": "openpay_pe",
+      "name": "Openpay Peru",
+      "scope": "pagos",
+      "url": "https://api.openpay.pe/v1/m00000000000000000000/charges",
+      "expected": [
+        401
+      ],
+      "status": 401,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 1819,
+      "bytes": 111,
+      "content_type": "application/json;charset=UTF-8",
+      "sha256": "3ff55fdb1f483695a13ce841d7b18f0b1511b8c56cbc9e7e13ff51361005f1d1",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-openpay_pe-smoke.json",
+      "provider_status": null
+    },
+    {
+      "source_id": "kushki_pe",
+      "name": "Kushki (Peru)",
+      "scope": "pagos",
+      "url": "https://api.kushkipagos.com/",
+      "expected": [
+        403
+      ],
+      "status": 403,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 768,
+      "bytes": 23,
+      "content_type": "application/json",
+      "sha256": "12a22880bc2e59f8278b4a5e547567f0aa14d020ea456598267fa00208cfebc5",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-kushki_pe-smoke.json",
+      "provider_status": {
+        "url": "https://status.kushkipagos.com/api/v2/summary.json",
+        "components": [
+          {
+            "name": "Peru Payment Processing",
+            "status": "operational"
+          },
+          {
+            "name": "BCP (PE)",
+            "status": "operational"
+          },
+          {
+            "name": "Visanet (PE)",
+            "status": "operational"
+          },
+          {
+            "name": "MC (PE)",
+            "status": "operational"
+          }
+        ],
+        "error": "",
+        "page_url": "https://status.kushkipagos.com"
+      }
+    },
+    {
+      "source_id": "payu_pe",
+      "name": "PayU Latam (Peru)",
+      "scope": "pagos",
+      "url": "https://api.payulatam.com/payments-api/4.0/service.cgi",
+      "expected": [
+        404
+      ],
+      "status": 404,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 571,
+      "bytes": 223,
+      "content_type": "application/xml;charset=utf-8",
+      "sha256": "3048861063d786734220e9b65b0a70ab8e61d836d8db34db3a90ead7d6720a43",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-payu_pe-smoke.xml",
+      "provider_status": {
+        "url": "https://status.payulatam.com/api/v2/summary.json",
+        "components": [
+          {
+            "name": "Perú Payment Processing",
+            "status": "operational"
+          },
+          {
+            "name": "Niubiz (Visanet) Visa",
+            "status": "operational"
+          },
+          {
+            "name": "YAPE",
+            "status": "operational"
+          }
+        ],
+        "error": "",
+        "page_url": "https://status.payulatam.com"
+      }
+    },
+    {
+      "source_id": "dlocal_pe",
+      "name": "dLocal (Peru)",
+      "scope": "pagos",
+      "url": "https://api.dlocal.com/payments-methods?country=PE",
+      "expected": [
+        400
+      ],
+      "status": 400,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 825,
+      "bytes": 60,
+      "content_type": "application/json",
+      "sha256": "e5edf1857ac9b94f7dfd0bf33be20054a466191fb0890698979bdcc1a27a01da",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-dlocal_pe-smoke.json",
+      "provider_status": {
+        "url": "https://dlocal.statuspage.io/api/v2/summary.json",
+        "components": [
+          {
+            "name": "Peru - Payment Processors",
+            "status": "under_maintenance"
+          }
+        ],
+        "error": "",
+        "page_url": "https://dlocal.statuspage.io"
+      }
+    },
+    {
+      "source_id": "prometeo",
+      "name": "Prometeo (open banking)",
+      "scope": "pagos",
+      "url": "https://banking.prometeoapi.net/",
+      "expected": [
+        401
+      ],
+      "status": 401,
+      "ok": true,
+      "drift": false,
+      "critical_drift": false,
+      "severity": "warn",
+      "elapsed_ms": 941,
+      "bytes": 49,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2ecde6cc9d7699290136a03231354a1f61e4abd85ecd5e622e156b7c465ecc36",
+      "error": "",
+      "body_file": "evidence/bodies/20261202T010950Z-prometeo-smoke.json",
+      "provider_status": null
+    }
+  ]
+}

@@ -1,0 +1,871 @@
+version: 1
+cutoff: "2026-11-10"
+timezone: "America/Lima"
+author: "Investigacion y datos, Sinapsis Innovadora"
+source_document:
+  file: "Mapa-APIs-banca-2026-11-10.pdf"
+  sha256: "1e706e64ffe3e4867fd62d74e971b11895c637c61d5b81f4f6ac2a34da7347c5"
+  note: "Corte original. El paquete de evidencia citado por el PDF (evidencia/, tabla-resumen.csv, MD5SUMS.txt) no estaba presente en el directorio de trabajo."
+
+sources:
+  # ---------------------------------------------------------------------------
+  # Peru
+  # ---------------------------------------------------------------------------
+  - id: bcrp
+    name: "Banco Central de Reserva del Perú (BCRPData)"
+    scope: peru
+    category: banco_central
+    base_url: "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/"
+    docs_url: "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api"
+    formats: [json, csv, xml, xls, txt, jsonp]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2024-01-02/2024-01-10/esp"
+      expect: [200]
+      severity: critical
+      contains: "periods"
+    license:
+      name: "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad"
+      commercial_use: allowed_with_conditions
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso"
+    limits: "NE (sin cupo publicado); máximo 10 series por consulta"
+    notes: "No exige registro. Advierte que puede modificar el portal sin aviso. JSON y CSV llegan con Content-Type text/html."
+
+  - id: sbs
+    name: "Superintendencia de Banca, Seguros y AFP (SBS)"
+    scope: peru
+    category: regulador
+    base_url: "https://www.sbs.gob.pe/"
+    docs_url: "https://www.gob.pe/sbs"
+    formats: [html]
+    auth: unknown
+    status: blocked
+    verified_on: "2026-11-10"
+    license:
+      name: "Open Data Commons Open Database License (ODbL)"
+      commercial_use: allowed_with_conditions
+      redistribution: conditional
+      attribution_required: true
+      url: "https://www.gob.pe/institucion/smv/pages/37726-acceder-al-portal-de-datos-abiertos-de-la-smv"
+    limits: "NE"
+    notes: "Portal bloqueado por Incapsula en el corte; no se encontró API oficial. El tipo de cambio SBS se cubre vía BCRP PD04640PD. ODbL exige compartir la base derivada bajo la misma licencia."
+
+  - id: smv
+    name: "Superintendencia del Mercado de Valores (SMV)"
+    scope: peru
+    category: regulador
+    base_url: "https://www.smv.gob.pe/SMV.OpenData.Web/"
+    docs_url: "https://www.gob.pe/institucion/smv/pages/37726-acceder-al-portal-de-datos-abiertos-de-la-smv"
+    formats: [soap, wsdl, xml]
+    auth: none
+    status: partial
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://mvnet.smv.gob.pe/SMV.OpenData.wsGen/SMV.ServiciosOpenData.WCF.ServiceEmpresas.svc/ssl?wsdl"
+      expect: [200]
+      severity: warn
+      contains: "wsdl"
+    license:
+      name: "Open Data Commons Open Database License (ODbL) en la ficha de valores inscritos"
+      commercial_use: allowed_with_conditions
+      redistribution: conditional
+      attribution_required: true
+      url: "https://www.gob.pe/institucion/smv/pages/37726-acceder-al-portal-de-datos-abiertos-de-la-smv"
+    limits: "NE"
+    notes: "Portal y WSDL en línea, pero el POST SOAP devolvió 404/500 en el corte. ODbL exige compartir la base derivada bajo la misma licencia."
+
+  - id: mef
+    name: "Ministerio de Economía y Finanzas (Datos Abiertos)"
+    scope: peru
+    category: gobierno
+    base_url: "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search"
+    docs_url: "https://datosabiertos.mef.gob.pe/"
+    formats: [json, csv]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=1"
+      expect: [200]
+      severity: critical
+      contains: "records"
+    license:
+      name: "Condiciones de uso del datastore MEF"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: true
+      url: "https://datosabiertos.mef.gob.pe/condiciones-de-uso"
+    limits: "NE como cuota; hay paginación con el enlace next"
+    notes: "Datastore_search responde sin clave. Recurso probado: deuda atendida (123,018 registros). Otros conjuntos: NE. Se recomienda consultar las condiciones oficiales en la URL de uso."
+
+  - id: pnda
+    name: "Plataforma Nacional de Datos Abiertos"
+    scope: peru
+    category: gobierno
+    base_url: "https://www.datosabiertos.gob.pe/"
+    docs_url: "https://www.datosabiertos.gob.pe/"
+    formats: [html]
+    auth: unknown
+    status: no_verificado
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://www.datosabiertos.gob.pe/"
+      expect: [200]
+      severity: info
+    license:
+      name: "NE"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Catálogo web en línea; package_search y package_list dieron 404 y el ejemplo Datastore devolvió HTML. data.json dio 504."
+
+  - id: bcp
+    name: "BCP Open Economy"
+    scope: peru
+    category: banca_privada
+    base_url: "https://www.viabcp.com/empresas/open-economy"
+    docs_url: "https://www.viabcp.com/empresas/open-economy"
+    formats: [html]
+    auth: agreement
+    status: commercial_only
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://www.viabcp.com/empresas/open-economy"
+      expect: [200]
+      severity: info
+    license:
+      name: "Términos del proveedor; requiere convenio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Oferta de Open APIs para empresas; no es un endpoint público de series."
+
+  - id: bbva_pe
+    name: "BBVA Perú APIs"
+    scope: peru
+    category: banca_privada
+    base_url: "https://www.bbva.pe/empresas/apis-bbva.html"
+    docs_url: "https://www.bbva.pe/empresas/apis-bbva.html"
+    formats: [html]
+    auth: agreement
+    status: commercial_only
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://www.bbva.pe/empresas/apis-bbva.html"
+      expect: [200]
+      severity: info
+    license:
+      name: "Términos del proveedor; requiere convenio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "APIs empresariales (pagos, recaudos, notificaciones); sin portal público de datos."
+
+  - id: interbank
+    name: "Interbank - integración técnica"
+    scope: peru
+    category: banca_privada
+    base_url: "https://interbank.pe/empresas-instituciones/integracion-tecnica"
+    docs_url: "https://interbank.pe/empresas-instituciones/integracion-tecnica"
+    formats: [html]
+    auth: agreement
+    status: commercial_only
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://interbank.pe/empresas-instituciones/integracion-tecnica"
+      expect: [200]
+      severity: info
+    license:
+      name: "Términos del proveedor; credenciales de socio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Se presenta como Open Banking, pero pide credenciales del cliente: integración de aliado, no dato abierto."
+
+  - id: scotiabank
+    name: "Scotiabank Developer Portal"
+    scope: peru
+    category: banca_privada
+    base_url: "https://developer.scotiabank.com/en.html"
+    docs_url: "https://developer.scotiabank.com/en.html"
+    formats: [html]
+    auth: account
+    status: commercial_only
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://developer.scotiabank.com/en.html"
+      expect: [200]
+      severity: info
+    license:
+      name: "Términos del proveedor; registro obligatorio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Portal del grupo, no de Scotiabank Perú. Open Banking figura como próximamente."
+
+  # ---------------------------------------------------------------------------
+  # Pagos en Peru (piloto del radar)
+  # La prueba es anónima: confirma que la API del proveedor responde con su propio
+  # formato (por ejemplo, su error de autenticacion). No prueba que un pago se procese.
+  # ---------------------------------------------------------------------------
+  - id: culqi
+    name: "Culqi"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.culqi.com/v2/"
+    docs_url: "https://docs.culqi.com/es/documentacion/"
+    formats: [json]
+    auth: api_key
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.culqi.com/v2/charges"
+      expect: [401]
+      severity: warn
+      contains: "authentication_error"
+    license:
+      name: "Términos del proveedor; requiere cuenta de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Sin página de estado pública encontrada. La prueba anónima recibe el error de autenticación propio de la API."
+
+  - id: niubiz
+    name: "Niubiz"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://apiprod.vnforapps.com/"
+    docs_url: "https://desarrolladores.niubiz.com.pe/"
+    formats: [json]
+    auth: account
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://apiprod.vnforapps.com/api.security/v1/security"
+      expect: [400]
+      severity: warn
+      weak: true  # solo llega a la capa de entrada del proveedor; no prueba su API
+    license:
+      name: "Términos del proveedor; requiere afiliación de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Sin página de estado pública encontrada. El endpoint de seguridad responde 400 sin credenciales: señal débil, solo muestra la capa de entrada."
+
+  - id: izipay
+    name: "Izipay"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.micuentaweb.pe/api-payment/V4/"
+    docs_url: "https://developers.izipay.pe/"
+    formats: [json]
+    auth: account
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.micuentaweb.pe/api-payment/V4/Charge/SDKTest"
+      expect: [200]
+      severity: warn
+      contains: "\"webService\""
+    license:
+      name: "Términos del proveedor; requiere cuenta de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Sin página de estado pública encontrada. Sin credenciales responde 200 con un error propio de la API (método no permitido)."
+
+  - id: mercadopago_pe
+    name: "Mercado Pago (Perú)"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.mercadopago.com/"
+    docs_url: "https://www.mercadopago.com.pe/developers/es"
+    formats: [json]
+    auth: api_key
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.mercadopago.com/v1/payment_methods"
+      expect: [401]
+      severity: warn
+      contains: "unauthorized"
+    status_page:
+      url: "https://status.mercadopago.com/api/v2/summary.json"
+      components: ["Online Payments MPE"]
+    license:
+      name: "Términos del proveedor; requiere cuenta"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Publica estado oficial; MPE es el sitio de Perú."
+
+  - id: pagoefectivo
+    name: "PagoEfectivo"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://services.pagoefectivo.pe/v1/"
+    docs_url: "https://pagoefectivo-dev.com/desarrolladores.html"
+    formats: [json]
+    auth: account
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://services.pagoefectivo.pe/v1/authorizations"
+      method: POST
+      json: {}
+      expect: [400]
+      severity: warn
+      contains: "AccessKey"
+    license:
+      name: "Términos del proveedor; requiere afiliación de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Sin página de estado pública encontrada. Un POST vacío recibe la validación propia de la API (pide IdService y AccessKey). La documentación bloquea clientes automáticos."
+
+  - id: openpay_pe
+    name: "Openpay Perú"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.openpay.pe/v1/"
+    docs_url: "https://www.openpay.pe/docs/api/"
+    formats: [json]
+    auth: api_key
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.openpay.pe/v1/m00000000000000000000/charges"
+      expect: [401]
+      severity: warn
+      contains: "1002"
+    license:
+      name: "Términos del proveedor; requiere cuenta de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Pasarela del grupo BBVA. Sin página de estado pública encontrada. Sin credenciales devuelve su error 1002 (llave o comercio inválidos)."
+
+  - id: kushki_pe
+    name: "Kushki (Perú)"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.kushkipagos.com/"
+    docs_url: "https://docs.kushki.com/pe/"
+    formats: [json]
+    auth: api_key
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.kushkipagos.com/"
+      expect: [403]
+      severity: warn
+      weak: true  # solo llega a la capa de entrada del proveedor; no prueba su API
+      contains: "Forbidden"
+    status_page:
+      url: "https://status.kushkipagos.com/api/v2/summary.json"
+      components: ["Peru Payment Processing", "BCP (PE)", "Visanet (PE)", "MC (PE)"]
+    license:
+      name: "Términos del proveedor; requiere cuenta de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Publica estado oficial con componentes de Perú. La prueba anónima solo llega al gateway (403 genérico): señal débil."
+
+  - id: payu_pe
+    name: "PayU Latam (Perú)"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.payulatam.com/payments-api/4.0/"
+    docs_url: "https://developers.payulatam.com/latam/es/docs.html"
+    formats: [json, xml]
+    auth: account
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.payulatam.com/payments-api/4.0/service.cgi"
+      expect: [404]
+      severity: warn
+      contains: "apiErrorResponse"
+    status_page:
+      url: "https://status.payulatam.com/api/v2/summary.json"
+      components: ["Perú Payment Processing", "Niubiz (Visanet) Visa", "YAPE"]
+    license:
+      name: "Términos del proveedor; requiere cuenta de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Publica estado oficial con componentes de Perú, incluido Yape, que no tiene API pública propia."
+
+  - id: dlocal_pe
+    name: "dLocal (Perú)"
+    scope: pagos
+    category: pasarela_pagos
+    base_url: "https://api.dlocal.com/"
+    docs_url: "https://docs.dlocal.com/"
+    formats: [json]
+    auth: api_key
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.dlocal.com/payments-methods?country=PE"
+      expect: [400]
+      severity: warn
+      contains: "X-Date"
+    status_page:
+      url: "https://dlocal.statuspage.io/api/v2/summary.json"
+      components: ["Peru - Payment Processors"]
+    license:
+      name: "Términos del proveedor; requiere cuenta de comercio"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Publica estado oficial con un componente de Perú. Sin firma devuelve su error 5001 (falta X-Date)."
+
+  - id: prometeo
+    name: "Prometeo (open banking)"
+    scope: pagos
+    category: open_banking
+    base_url: "https://banking.prometeoapi.net/"
+    docs_url: "https://prometeoapi.com/"
+    formats: [json]
+    auth: api_key
+    status: commercial_only
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://banking.prometeoapi.net/"
+      expect: [401]
+      severity: warn
+      contains: "Missing API key"
+    license:
+      name: "Términos del proveedor; requiere cuenta"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Conecta cuentas de bancos peruanos y pagos cuenta a cuenta. Sin página de estado pública encontrada; la documentación pide contraseña."
+
+  # ---------------------------------------------------------------------------
+  # Organismos internacionales
+  # ---------------------------------------------------------------------------
+  - id: fred
+    name: "FRED (Federal Reserve Bank of St. Louis)"
+    scope: internacional
+    category: banco_central
+    base_url: "https://api.stlouisfed.org/fred/"
+    docs_url: "https://fred.stlouisfed.org/docs/api/fred/"
+    formats: [json, xml]
+    auth: api_key
+    status: no_verificado
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://api.stlouisfed.org/fred/series/observations?series_id=GDP&file_type=json"
+      expect: [400]
+      severity: info
+      contains: "api_key"
+    license:
+      name: "Uso no comercial, educativo y personal; el uso comercial tiene restricciones adicionales"
+      commercial_use: restricted
+      redistribution: "no"
+      attribution_required: true
+      url: "https://fred.stlouisfed.org/legal/"
+    limits: "NE (no publica cupos numéricos)"
+    notes: "Todas las solicitudes exigen api_key. La consulta sin clave devuelve 400. No apto para producto vendido sin revision legal."
+
+  - id: ecb
+    name: "Banco Central Europeo (Data Portal)"
+    scope: internacional
+    category: banco_central
+    base_url: "https://data-api.ecb.europa.eu/service/"
+    docs_url: "https://data.ecb.europa.eu/help/api/overview"
+    formats: [csv, json, xml]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&startPeriod=2024-01&endPeriod=2024-03"
+      expect: [200]
+      severity: warn
+      contains: "TIME_PERIOD"
+    license:
+      name: "Uso libre de la información del sitio citando al BCE; si se vende, avisar al comprador que es gratuita en el sitio"
+      commercial_use: allowed_with_conditions
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html"
+    limits: "NE (504 intermitentes en el corte; reintentar)"
+    notes: "SDMX. La URL antigua sdw-wsrest no responde; usar data-api.ecb.europa.eu."
+
+  - id: banxico
+    name: "Banco de México (SIE API)"
+    scope: internacional
+    category: banco_central
+    base_url: "https://www.banxico.org.mx/SieAPIRest/service/v1/"
+    docs_url: "https://www.banxico.org.mx/SieAPIRest/service/v1/doc/consultaSeries"
+    formats: [json, xml, html]
+    auth: token
+    status: no_verificado
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43783/datos/oportuno"
+      expect: [400]
+      severity: info
+      contains: "Token"
+    license:
+      name: "Reproducción autorizada con cita de la fuente y de la dirección del Banco"
+      commercial_use: allowed_with_attribution
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://www.banxico.org.mx/footer-es/salvedad-politicas-uso-banco-.html"
+    limits: "Por token: 80/min y 40,000/día (oportunos y metadatos); 200 cada 5 min y 10,000/día (históricos); bloqueo por categoría, hora CDMX"
+    notes: "Token en cabecera Bmx-Token o parametro token. Hasta 20 series por consulta. No se probó con token."
+
+  - id: bcb_sgs
+    name: "Banco Central do Brasil (SGS)"
+    scope: internacional
+    category: banco_central
+    base_url: "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
+    docs_url: "https://opendata.bcb.gov.br/pt_BR/"
+    formats: [json, csv]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/5?formato=json"
+      expect: [200]
+      severity: warn
+    license:
+      name: "NE (no se localizo la ficha de licencia en el corte)"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Series de tiempo diarias. Fechas en formato dd/mm/yyyy."
+
+  - id: bcb_olinda
+    name: "Banco Central do Brasil (Olinda OData)"
+    scope: internacional
+    category: banco_central
+    base_url: "https://olinda.bcb.gov.br/olinda/servico/"
+    docs_url: "https://opendata.bcb.gov.br/pt_BR/"
+    formats: [json, odata]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosMensalPorMes?$top=3&$format=json"
+      expect: [200]
+      severity: warn
+    license:
+      name: "NE"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Conjuntos OData; en la prueba, tasas de interés mensuales por institución."
+
+  - id: bcch
+    name: "Banco Central de Chile (API BDE)"
+    scope: internacional
+    category: banco_central
+    base_url: "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx"
+    docs_url: "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api.html"
+    formats: [rest, xml, json]
+    auth: token
+    status: no_verificado
+    verified_on: "2026-11-10"
+    license:
+      name: "Consulta, reproducción y difusión permitidas citando que la información es propiedad del Banco"
+      commercial_use: allowed_with_attribution
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/términos_condiciones.html"
+    limits: "NE"
+    notes: "Exige cuenta en la BDE y API Key Token. Sin token devuelve HTML 'Error Page' con HTTP 200."
+
+  - id: bis
+    name: "Banco de Pagos Internacionales (BIS)"
+    scope: internacional
+    category: organismo
+    base_url: "https://stats.bis.org/api/v2/"
+    docs_url: "https://stats.bis.org/api-doc/v2/"
+    formats: [csv, sdmx]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US..?format=csv&lastNObservations=5"
+      expect: [200]
+      severity: warn
+      contains: "TIME_PERIOD"
+    license:
+      name: "Uso no restringido con cita del BIS; reglas para traducciones y uso comercial"
+      commercial_use: allowed_with_attribution
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://data.bis.org/help/legal"
+    limits: "NE; el BIS puede limitar o suspender una IP y retirar o cambiar las API"
+    notes: "CSV verificado; otros formatos SDMX: NE. En la clave, dejar la dimension no fijada con dos puntos (D.US..). Se recomienda registrar IP en el directorio del BIS para evitar bloqueos."
+
+  - id: imf
+    name: "Fondo Monetario Internacional (SDMX 3.0)"
+    scope: internacional
+    category: organismo
+    base_url: "https://api.imf.org/external/sdmx/3.0/"
+    docs_url: "https://data.imf.org/en/Resource-Pages/IMF-API"
+    formats: [json, xml, sdmx]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/PER.NGDP_RPCH.A?format=jsondata"
+      expect: [200]
+      severity: critical
+      contains: "structures"
+    license:
+      name: "Article IV Consultation Staff Reports; uso con cita de fuente y fecha"
+      commercial_use: unknown
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://data.imf.org/en/Resource-Pages/IMF-API"
+    limits: "NE"
+    notes: "Sin clave en las rutas probadas. El filtro startPeriod no se aplicó como se esperaba: devuelve la serie completa desde 1980. Se conserva tal cual. Para uso comercial, verificar restricciones del FMI."
+
+  - id: worldbank
+    name: "Banco Mundial (API v2 de indicadores)"
+    scope: internacional
+    category: organismo
+    base_url: "https://api.worldbank.org/v2/"
+    docs_url: "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures"
+    formats: [json, xml]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://api.worldbank.org/v2/country/per/indicator/NY.GDP.MKTP.CD?format=json&date=2020:2024"
+      expect: [200]
+      severity: critical
+    license:
+      name: "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+      commercial_use: allowed_with_attribution
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://data.worldbank.org/summary-terms-of-use"
+    limits: "NE; paginación con page y per_page"
+    notes: "Acepta date= y mrv=. Respeta restricciones de conjuntos de terceros."
+
+  - id: worldbank_pink_sheet
+    name: "Banco Mundial (Commodity Price Data / Pink Sheet)"
+    scope: internacional
+    category: organismo
+    base_url: "https://www.worldbank.org/en/research/commodity-markets"
+    docs_url: "https://www.worldbank.org/en/research/commodity-markets"
+    formats: [xlsx]
+    auth: none
+    status: verified
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://www.worldbank.org/en/research/commodity-markets"
+      expect: [200]
+      severity: warn
+    license:
+      name: "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+      commercial_use: allowed_with_attribution
+      redistribution: with_attribution
+      attribution_required: true
+      url: "https://data.worldbank.org/summary-terms-of-use"
+    limits: "NE; precios internacionales nominales mensuales en USD"
+    notes: "La página oficial publica el XLSX mensual vigente. Contiene precios de referencia globales, no precios locales peruanos; se debe citar al Banco Mundial."
+
+  - id: coinbase
+    name: "Coinbase Exchange API"
+    scope: internacional
+    category: exchange
+    base_url: "https://api.exchange.coinbase.com/"
+    docs_url: "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles"
+    formats: [json]
+    auth: none
+    status: verified
+    verified_on: "2026-12-01"
+    probe:
+      url: "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2026-11-25T00:00:00Z&end=2026-12-01T00:00:00Z&granularity=86400"
+      expect: [200]
+      severity: warn
+    license:
+      name: "NE (condiciones de uso de datos históricos no verificadas)"
+      commercial_use: unknown
+      redistribution: unknown
+    limits: "Máximo 300 velas por consulta; granularidad diaria disponible"
+    notes: "Endpoint público probado sin autenticación. La disponibilidad pública no implica permiso de redistribución o uso comercial; verificar los términos aplicables antes de publicar datos."
+
+  - id: idb
+    name: "Banco Interamericano de Desarrollo (datos abiertos)"
+    scope: internacional
+    category: organismo
+    base_url: "https://data.iadb.org/api/3/action/"
+    docs_url: "https://data.iadb.org/es/"
+    formats: [json, xlsx, csv]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://data.iadb.org/api/3/action/package_list"
+      expect: [200]
+      severity: warn
+      contains: "success"
+    license:
+      name: "Varía por conjunto; ejemplos con CC BY-NC-ND 3.0 IGO (no comercial, sin derivadas)"
+      commercial_use: varies
+      redistribution: varies
+      attribution_required: true
+      url: "https://data.iadb.org/es/"
+    limits: "NE"
+    notes: "Action API de CKAN (225 conjuntos). Leer package_show de cada dataset antes de usarlo. Desde el 21/11/2026 el smoke recibe HTTP 403 con página de bloqueo de Cloudflare; puede depender de la IP o del cliente."
+
+  - id: caf
+    name: "CAF - Banco de Desarrollo de América Latina y el Caribe"
+    scope: internacional
+    category: organismo
+    base_url: "https://www.caf.com/es/"
+    docs_url: "https://www.caf.com/es/conocimiento/datos/"
+    formats: []
+    auth: unknown
+    status: no_verificado
+    verified_on: "2026-11-10"
+    license:
+      name: "NE"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: false
+      url: ""
+    limits: "NE"
+    notes: "Sitio y Scioteca no respondieron o devolvieron Incapsula. No se ubico API de series."
+
+  - id: oecd
+    name: "OCDE (API SDMX)"
+    scope: internacional
+    category: organismo
+    base_url: "https://sdmx.oecd.org/public/rest"
+    docs_url: "https://sdmx.oecd.org/public"
+    formats: [csv, json, xml]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI/all?startPeriod=2024-01&endPeriod=2024-03&format=csvfile"
+      expect: [200]
+      severity: warn
+      contains: "TIME_PERIOD"
+    license:
+      name: "OCDE Statistical Data and Metadata eXchange (SDMX); uso con cita"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: true
+      url: "https://sdmx.oecd.org/public"
+    limits: "NE"
+    notes: "API funciona; páginas de términos oficiales bloqueadas (403). Usar format=csvfile o jsondata. Citar fuente y fecha de acceso."
+
+  # ---------------------------------------------------------------------------
+  # Banca abierta
+  # ---------------------------------------------------------------------------
+  - id: uk_open_banking
+    name: "Open Banking UK (estándares y directorio)"
+    scope: banca_abierta
+    category: banca_abierta
+    base_url: "https://standards.openbanking.org.uk/"
+    docs_url: "https://openbankinguk.github.io/opendata-api-docs-pub/"
+    formats: [html, openapi]
+    auth: certificate
+    status: partial
+    verified_on: "2026-11-10"
+    probe:
+      url: "https://standards.openbanking.org.uk/"
+      expect: [200]
+      severity: info
+    license:
+      name: "Open Banking Standard License; acceso requiere certificado mTLS"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: true
+      url: "https://www.openbanking.org.uk/open-banking-standard/"
+    limits: "NE; Directory API requiere certificado mTLS de participante"
+    notes: "Estándares de Open Data son públicos; la Directory API exige certificado de participante (mTLS) y no sirve para acceso anónimo. Los estándares en sí son reutilizables con atribución."
+
+  - id: br_open_finance
+    name: "Open Finance Brasil (datos abiertos de productos)"
+    scope: banca_abierta
+    category: banca_abierta
+    base_url: "https://data.directory.openbankingbrasil.org.br/participants"
+    docs_url: "https://dados.openfinancebrasil.org.br/"
+    formats: [json, rest]
+    auth: none
+    status: verified
+    verified_on: "2026-11-10"
+    probe:
+      # Un endpoint de productos de una institucion del directorio (1-2 KB). El directorio
+      # completo pesa ~4,5 MB: no se consulta cada hora.
+      url: "https://opendata.api.nubank.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+      expect: [200]
+      contains: "totalRecords"
+      severity: warn
+    license:
+      name: "Términos de cada institución participante (enlazados en sus respuestas)"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: true
+      url: "https://dados.openfinancebrasil.org.br/"
+    limits: "NE como cupo único; cada institución publica sus términos"
+    notes: "Estándar regulado de Brasil: un directorio público de 105 organizaciones y APIs de datos abiertos de productos (cuentas, préstamos, tarjetas, seguros) sin clave. La prueba consulta las cuentas personales de Nubank. Los datos de clientes van por otro canal, con certificado y consentimiento. Es la referencia regional para un estándar peruano de finanzas abiertas."
+
+  - id: mx_open_banking
+    name: "México - APIs de datos abiertos (Ley Fintech)"
+    scope: banca_abierta
+    category: banca_abierta
+    base_url: "https://www.dof.gob.mx/"
+    docs_url: "https://www.dof.gob.mx/"
+    formats: [json, rest]
+    auth: unknown
+    status: regulatory_only
+    verified_on: "2026-11-10"
+    license:
+      name: "NE (norma pública del DOF)"
+      commercial_use: unknown
+      redistribution: unknown
+      attribution_required: false
+      url: ""
+    limits: "NE como cupo único"
+    notes: "Disposiciones del 4-jun-2020: APIs REST/JSON, cajeros, sucursales y productos; llave de aplicación u OAuth 2.0. No se probó el endpoint de ningún banco."

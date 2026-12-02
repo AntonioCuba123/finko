@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_ipc_var_12m",
+  "name": "Inflacion Lima Metropolitana (variacion % 12 meses)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "%",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-11-22",
+    "end": "2026-11-21"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2023-11-22/2026-11-21/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-11-21T22:56:14+00:00",
+  "sha256": "de9685cd18ed0f858228ef2f1b954f75629557b5f7278b65ef16ba12277eee4b",
+  "generated_at": "2026-11-21T22:56:14+00:00",
+  "raw_file": "data/raw/pe_ipc_var_12m/20261121T225614Z-page1.json",
+  "title": "Índice de precios Lima Metropolitana (var% 12 meses)",
+  "series_titles": [
+    "Índice de precios Lima Metropolitana (var% 12 meses) - IPC"
+  ],
+  "observations": 36,
+  "trimmed_trailing": 0,
+  "rows": 36,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

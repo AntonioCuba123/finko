@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sinapsis-fuentes",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/mcp", "/.well-known/mcp-registry-auth", "/cambios.xml", "/insignia/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sinapsis-alertas",
+      "database_id": "bf8bc89d-1020-4b96-9bc3-0f3f945ccc11",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true },
+  // Límite por IP para /mcp y /api/v1 (agentes de IA y scripts): 60 consultas por minuto.
+  "ratelimits": [
+    { "name": "API_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
+  ],
+  // Dispara la tarea "Radar cada hora" de GitHub Actions (ver triggerRadar en src/worker.js).
+  // El secreto GITHUB_DISPATCH_TOKEN se carga aparte: npx wrangler secret put GITHUB_DISPATCH_TOKEN
+  // El segundo cron (47) envía los avisos cuando la publicación de las :17 ya está en línea.
+  "triggers": { "crons": ["17 * * * *", "47 * * * *"] },
+  // Envío de avisos con Cloudflare Email Service (requiere Workers Paid y finko.fyi habilitado para envío).
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "RADAR_REPO": "AntonioCuba123/mapa-fuentes-financieras",
+    "RADAR_WORKFLOW": "radar-cada-hora.yml",
+    "RADAR_REF": "main",
+    // off: no envía; test: solo a ALERTS_TEST_TO; on: a todos los inscritos activos.
+    "ALERTS_MODE": "on",
+    "ALERTS_TEST_TO": "finko.peru@gmail.com",
+    "ALERTS_FROM": "avisos@finko.fyi",
+    "ALERTS_REPLY_TO": "finko.peru@gmail.com",
+    // Llave PÚBLICA que prueba al registro oficial de MCP que finko.fyi es nuestro (nombre fyi.finko/finko).
+    // La privada vive solo en el WSL del titular (~/.finko/mcp-registry.pem); nunca en el repo.
+    "MCP_REGISTRY_AUTH": "v=MCPv1; k=ed25519; p=9PG3rEil9PvtwV+WEt/qrnj3NOx5cWBck4W824PsnLU="
+  },
+  // Dominio propio de finKO (zona finko.fyi en esta cuenta). workers.dev sigue activo.
+  "routes": [
+    { "pattern": "finko.fyi", "custom_domain": true },
+    { "pattern": "www.finko.fyi", "custom_domain": true }
+  ],
+  "workers_dev": true
+}

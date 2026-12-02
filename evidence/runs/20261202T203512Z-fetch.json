@@ -1,0 +1,112 @@
+{
+  "run_id": "20261202T203512Z",
+  "kind": "fetch",
+  "started_at": "2026-12-02T20:35:12+00:00",
+  "summary": {
+    "total": 5,
+    "ok": 5,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_com_cobre",
+      "name": "Precio mundial del cobre",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_cobre.csv",
+      "meta_file": "data/intl_com_cobre.meta.json",
+      "raw_file": "data/raw/intl_com_cobre/20261202T203459Z-page1.xlsx",
+      "elapsed_ms": 2329,
+      "window": {
+        "start": "2016-12-04",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_estano",
+      "name": "Precio mundial del estaño",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_estano.csv",
+      "meta_file": "data/intl_com_estano.meta.json",
+      "raw_file": "data/raw/intl_com_estano/20261202T203504Z-page1.xlsx",
+      "elapsed_ms": 1826,
+      "window": {
+        "start": "2016-12-04",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_plomo",
+      "name": "Precio mundial del plomo",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_plomo.csv",
+      "meta_file": "data/intl_com_plomo.meta.json",
+      "raw_file": "data/raw/intl_com_plomo/20261202T203507Z-page1.xlsx",
+      "elapsed_ms": 595,
+      "window": {
+        "start": "2016-12-04",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_zinc",
+      "name": "Precio mundial del zinc",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_zinc.csv",
+      "meta_file": "data/intl_com_zinc.meta.json",
+      "raw_file": "data/raw/intl_com_zinc/20261202T203509Z-page1.xlsx",
+      "elapsed_ms": 308,
+      "window": {
+        "start": "2016-12-04",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_niquel",
+      "name": "Precio mundial del níquel",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 118,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file": "data/intl_com_niquel.csv",
+      "meta_file": "data/intl_com_niquel.meta.json",
+      "raw_file": "data/raw/intl_com_niquel/20261202T203510Z-page1.xlsx",
+      "elapsed_ms": 219,
+      "window": {
+        "start": "2016-12-04",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

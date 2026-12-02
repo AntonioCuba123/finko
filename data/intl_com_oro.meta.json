@@ -1,0 +1,34 @@
+{
+  "indicator_id": "intl_com_oro",
+  "name": "Precio mensual del oro LME",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "USD por onza troy",
+  "frequency": "mensual",
+  "window": {
+    "start": "2016-12-03",
+    "end": "2026-12-01"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01654XM/json/2016-12-03/2026-12-01/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-01T18:49:44+00:00",
+  "sha256": "3a43feab6bcc017750c7da58fe12caed9fde10e5ed7f3bf50a6f4a455c452594",
+  "generated_at": "2026-12-01T18:49:44+00:00",
+  "raw_file": "data/raw/intl_com_oro/20261201T184944Z-page1.json",
+  "title": "Cotizaciones de productos (promedio del periodo)",
+  "series_titles": [
+    "Cotizaciones de productos (promedio del periodo) - Oro - LME (US$ por onzas troy)"
+  ],
+  "observations": 119,
+  "trimmed_trailing": 0,
+  "rows": 119,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201T043400Z",
+  "kind": "fetch",
+  "started_at": "2026-12-01T04:34:00+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_agricultura_per",
+      "name": "Valor agregado de agricultura (% del PIB) Perú",
+      "source": "worldbank",
+      "status": 200,
+      "rows": 50,
+      "pages": 1,
+      "url": "https://api.worldbank.org/v2/country/per/indicator/NV.AGR.TOTL.ZS?format=json",
+      "sha256": "a502637333a23c8206f0e138f4bb3adb894bb2765c876bfb1de5f8c7d09f21f8",
+      "file": "data/intl_agricultura_per.csv",
+      "meta_file": "data/intl_agricultura_per.meta.json",
+      "raw_file": "data/raw/intl_agricultura_per/20261201T043400Z-page1.json",
+      "elapsed_ms": 759,
+      "window": {
+        "start": "2025-11-30",
+        "end": "2026-11-30"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

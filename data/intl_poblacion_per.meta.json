@@ -1,0 +1,31 @@
+{
+  "indicator_id": "intl_poblacion_per",
+  "name": "Poblacion total del Peru",
+  "source": "worldbank",
+  "extractor": "worldbank_json",
+  "unit": "personas",
+  "frequency": "anual",
+  "window": {
+    "start": "2025-11-21",
+    "end": "2026-11-21"
+  },
+  "request_url": "https://api.worldbank.org/v2/country/per/indicator/SP.POP.TOTL?format=json&mrv=10",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "fetched_at": "2026-11-21T22:45:35+00:00",
+  "sha256": "b6be98262b4eb5c51d89cee2cc8eca7d3beeb7698fe50abefb87912a14ae8182",
+  "generated_at": "2026-11-21T22:45:35+00:00",
+  "raw_file": "data/raw/intl_poblacion_per/20261121T224535Z-page1.json",
+  "last_updated": "2026-11-11",
+  "total": 10,
+  "observations": 10,
+  "rows": 10,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

@@ -1,0 +1,31 @@
+{
+  "indicator_id": "intl_com_harina_pescado",
+  "name": "Precio mundial de la harina de pescado",
+  "source": "worldbank_pink_sheet",
+  "extractor": "worldbank_pink_sheet",
+  "unit": "($/mt)",
+  "frequency": "mensual",
+  "window": {
+    "start": "2016-12-03",
+    "end": "2026-12-01"
+  },
+  "request_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "http_status": 200,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "fetched_at": "2026-12-01T19:02:08+00:00",
+  "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+  "generated_at": "2026-12-01T19:02:09+00:00",
+  "discovery_url": "https://www.worldbank.org/en/research/commodity-markets",
+  "raw_file": "data/raw/intl_com_harina_pescado/20261201T190207Z-page1.xlsx",
+  "series_name": "Fish meal",
+  "observations": 118,
+  "rows": 118,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

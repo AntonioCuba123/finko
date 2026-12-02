@@ -1,0 +1,30 @@
+{
+  "help": "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search",
+  "next": "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=2&offset=2",
+  "records": [
+    {
+      "ANIO": "2020",
+      "MES": "9",
+      "TIPO_DEUDA": "Bono externo",
+      "MONEDA": "USD",
+      "VALOR_SAD": "37.01",
+      "FECHA_CORTE": "30/09/2020"
+    },
+    {
+      "ANIO": "2020",
+      "MES": "9",
+      "TIPO_DEUDA": "Bono interno",
+      "MONEDA": "PEN",
+      "VALOR_SAD": "120.50",
+      "FECHA_CORTE": "30/09/2020",
+      "CAMPO_EXTRA": "x"
+    }
+  ],
+  "result": {
+    "include_total": "123018",
+    "records_format": "objects",
+    "resource_id": "43b4001c-29dc-4453-bc97-42f49a02c316",
+    "limit": "2"
+  },
+  "sucess": "true"
+}
