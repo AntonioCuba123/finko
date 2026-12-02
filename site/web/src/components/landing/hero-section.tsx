@@ -46,7 +46,7 @@ export function HeroSection() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
           >
             <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary-foreground">Nuevo</span>
-            Conecta finKO a tu agente de IA con MCP
+            Conecta finKO a Claude, ChatGPT, Cursor y más (MCP)
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>

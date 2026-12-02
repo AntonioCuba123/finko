@@ -24,10 +24,69 @@ const tools = [
   },
 ];
 
+// One entry per client: how to add a remote MCP server by URL. Keep each snippet minimal.
 const clients = [
-  { name: "Claude Code", how: "Un comando en la terminal (abajo)." },
-  { name: "Claude, ChatGPT, Cursor y otros", how: "Agrega un conector MCP remoto con la URL de finKO. No necesita clave." },
-  { name: "GPT personalizados, Zapier, Make", how: "Usa la API REST descrita en openapi.json." },
+  {
+    id: "claude",
+    name: "Claude",
+    how: "En claude.ai o Claude Desktop: Configuración → Conectores → Agregar conector personalizado y pega la URL.",
+    code: MCP_URL,
+  },
+  { id: "claude-code", name: "Claude Code", how: "En la terminal:", code: COMMAND },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    how: "Configuración → Apps y conectores → activa el modo desarrollador y crea un conector con la URL (según tu plan).",
+    code: MCP_URL,
+  },
+  {
+    id: "openai",
+    name: "API de OpenAI",
+    how: "Responses API, como herramienta MCP remota:",
+    code: `tools=[{
+  "type": "mcp",
+  "server_label": "finko",
+  "server_url": "${MCP_URL}",
+  "require_approval": "never"
+}]`,
+  },
+  {
+    id: "cursor",
+    name: "Cursor",
+    how: "En ~/.cursor/mcp.json (o .cursor/mcp.json del proyecto):",
+    code: `{
+  "mcpServers": {
+    "finko": { "url": "${MCP_URL}" }
+  }
+}`,
+  },
+  {
+    id: "vscode",
+    name: "VS Code · Copilot",
+    how: "En .vscode/mcp.json:",
+    code: `{
+  "servers": {
+    "finko": { "type": "http", "url": "${MCP_URL}" }
+  }
+}`,
+  },
+  {
+    id: "windsurf",
+    name: "Windsurf",
+    how: "En ~/.codeium/windsurf/mcp_config.json:",
+    code: `{
+  "mcpServers": {
+    "finko": { "serverUrl": "${MCP_URL}" }
+  }
+}`,
+  },
+  { id: "gemini", name: "Gemini CLI", how: "En la terminal:", code: `gemini mcp add --transport http finko ${MCP_URL}` },
+  {
+    id: "otros",
+    name: "Otros",
+    how: "Cualquier cliente compatible con MCP por HTTP (Streamable HTTP) usa esta URL, sin clave. Para GPT personalizados, Zapier o Make, usa la API REST de openapi.json.",
+    code: MCP_URL,
+  },
 ];
 
 function CopyBox({ text, label }: { text: string; label: string }) {
@@ -42,8 +101,8 @@ function CopyBox({ text, label }: { text: string; label: string }) {
     }
   };
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs sm:text-sm">
-      <code className="flex-1 overflow-x-auto whitespace-nowrap">{text}</code>
+    <div className="flex items-start gap-2 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs sm:text-sm">
+      <pre className="flex-1 overflow-x-auto whitespace-pre"><code>{text}</code></pre>
       <button
         type="button"
         onClick={copy}
@@ -59,6 +118,8 @@ function CopyBox({ text, label }: { text: string; label: string }) {
 export function AgentsSection() {
   const [sectionRef, isVisible] = useInView<HTMLElement>(0.15);
   const fade = isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8";
+  const [activeId, setActiveId] = useState(clients[0].id);
+  const active = clients.find((client) => client.id === activeId) ?? clients[0];
 
   return (
     <section id="agentes" ref={sectionRef} aria-labelledby="agentes-title" className="relative py-32 overflow-hidden border-t border-border">
@@ -69,7 +130,7 @@ export function AgentsSection() {
             Tu agente de IA también puede preguntarle a finKO.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            finKO es un servidor MCP público: conéctalo a Claude, ChatGPT, Cursor u otro agente y podrá saber qué APIs
+            finKO es un servidor MCP público: conéctalo a Claude, ChatGPT, la API de OpenAI, Cursor, VS Code, Windsurf, Gemini u otro agente y podrá saber qué APIs
             financieras funcionan, si su licencia permite tu uso y traer series abiertas. Cada respuesta incluye la cita
             de la fuente original.
           </p>
@@ -90,23 +151,27 @@ export function AgentsSection() {
 
           <div className={`transition-all duration-700 delay-200 ${fade}`}>
             <h3 className="font-medium mb-4">Cómo conectarlo</h3>
-            <ul className="grid gap-4 mb-8">
+            <div className="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Cliente de IA">
               {clients.map((client) => (
-                <li key={client.name} className="flex gap-4">
-                  <div className="w-1 bg-primary/30 rounded-full shrink-0" />
-                  <div>
-                    <p className="font-medium">{client.name}</p>
-                    <p className="text-sm text-muted-foreground">{client.how}</p>
-                  </div>
-                </li>
+                <button
+                  key={client.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={client.id === active.id}
+                  onClick={() => setActiveId(client.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono border transition-colors ${
+                    client.id === active.id
+                      ? "bg-foreground text-background border-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                  }`}
+                >
+                  {client.name}
+                </button>
               ))}
-            </ul>
-
-            <div className="grid gap-3 mb-8">
-              <p className="text-xs font-mono text-muted-foreground">URL del servidor MCP</p>
-              <CopyBox text={MCP_URL} label="URL del servidor MCP" />
-              <p className="text-xs font-mono text-muted-foreground mt-2">Claude Code</p>
-              <CopyBox text={COMMAND} label="comando de Claude Code" />
+            </div>
+            <div role="tabpanel" className="grid gap-3 mb-8">
+              <p className="text-sm text-muted-foreground">{active.how}</p>
+              <CopyBox text={active.code} label={`configuración para ${active.name}`} />
             </div>
 
             <p className="text-sm text-muted-foreground mb-6">

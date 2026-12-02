@@ -2,9 +2,25 @@ import { useEffect, useState } from "react";
 import { AsciiDna } from "./ascii-dna";
 import { checkMeta, formatDateTime, health, OFFICIAL_LABEL, useStatus, type Source } from "@/lib/status";
 import { useInView } from "@/lib/use-in-view";
+import { matchesQuery, Pills, ResultLine, SearchBox, SelectBox, ShowMore } from "./filter-bar";
 
 const COMPACT_QUERY = "(max-width: 760px)";
 const COMPACT_PREVIEW = 6;
+const DESKTOP_PREVIEW = 9;
+
+const HEALTH_FILTERS = [
+  { id: "all", label: "Todos" },
+  { id: "ok", label: "Responde" },
+  { id: "problem", label: "Con problemas" },
+  { id: "none", label: "Sin prueba" },
+];
+
+function healthGroup(source: Source) {
+  const tone = health(source).tone;
+  if (tone === "ok") return "ok";
+  if (tone === "none") return "none";
+  return "problem";
+}
 
 function useCompact() {
   const [compact, setCompact] = useState(() => window.matchMedia(COMPACT_QUERY).matches);
@@ -90,7 +106,11 @@ function SourceCard({ source }: { source: Source }) {
         </p>
       )}
       <OfficialStatus source={source} />
-      {source.notes && <p className="mt-3 text-xs text-muted-foreground leading-relaxed">{source.notes}</p>}
+      {source.notes && (
+        <p className="mt-3 text-xs text-muted-foreground leading-relaxed line-clamp-3" title={source.notes}>
+          {source.notes}
+        </p>
+      )}
     </article>
   );
 }
@@ -99,18 +119,35 @@ export function SourcesSection() {
   const load = useStatus();
   const compact = useCompact();
   const [active, setActive] = useState("all");
+  const [query, setQuery] = useState("");
+  const [healthFilter, setHealthFilter] = useState("all");
   const [expanded, setExpanded] = useState(false);
   const [sectionRef, isVisible] = useInView<HTMLElement>();
 
   const data = load.status === "ready" ? load.data : null;
-  const scopes = data ? [{ id: "all", label: "Todas" }, ...data.scopes] : [];
-  const items = data ? data.sources.filter((source) => active === "all" || source.scope === active) : [];
-  // On phones the full list is ~10 screens long and buries the call to action: show a preview first.
-  const collapsed = compact && !expanded && items.length > COMPACT_PREVIEW;
-  const shown = collapsed ? items.slice(0, COMPACT_PREVIEW) : items;
+  const all = data?.sources ?? [];
+  const filtering = active !== "all" || healthFilter !== "all" || query.trim() !== "";
+  const scopes = data
+    ? [{ id: "all", label: "Todas", count: all.length }, ...data.scopes.map((scope) => ({ ...scope, count: all.filter((s) => s.scope === scope.id).length }))]
+    : [];
+  const healthOptions = HEALTH_FILTERS.map((option) => ({
+    ...option,
+    count: option.id === "all" ? all.length : all.filter((s) => healthGroup(s) === option.id).length,
+  }));
+  const items = all.filter(
+    (source) =>
+      (active === "all" || source.scope === active) &&
+      (healthFilter === "all" || healthGroup(source) === healthFilter) &&
+      matchesQuery(query, source.name, source.id, source.notes),
+  );
+  // Long lists bury the rest of the page: without filters show a preview first.
+  const preview = compact ? COMPACT_PREVIEW : DESKTOP_PREVIEW;
+  const collapsed = !filtering && !expanded && items.length > preview;
+  const shown = collapsed ? items.slice(0, preview) : items;
+  const reset = () => { setActive("all"); setHealthFilter("all"); setQuery(""); };
 
   return (
-    <section id="lista-fuentes" ref={sectionRef} aria-labelledby="estado-title" className="relative py-32 bg-muted/30 overflow-hidden scroll-mt-20">
+    <section id="lista-fuentes" ref={sectionRef} aria-labelledby="estado-title" className="relative py-32 bg-muted/30 overflow-x-clip scroll-mt-20">
       <div className="absolute right-0 top-24 opacity-10 pointer-events-none hidden lg:block" aria-hidden="true">
         <AsciiDna className="w-[600px] h-[500px]" />
       </div>
@@ -123,27 +160,16 @@ export function SourcesSection() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filtrar por ámbito">
-          {scopes.map((scope) => {
-            const count = scope.id === "all" ? data!.sources.length : data!.sources.filter((s) => s.scope === scope.id).length;
-            const pressed = active === scope.id;
-            return (
-              <button
-                key={scope.id}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => setActive(scope.id)}
-                className={`px-4 py-2 rounded-lg text-sm font-mono border transition-colors ${
-                  pressed
-                    ? "bg-foreground text-background border-foreground"
-                    : "border-border text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
-              >
-                {scope.label} <span className="opacity-60">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+        {data && (
+          <div className="sticky top-20 z-30 -mx-6 px-6 lg:-mx-8 lg:px-8 py-4 mb-6 bg-muted/80 backdrop-blur-xl border-y border-border/60 space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <SearchBox value={query} onChange={setQuery} label="Buscar fuente (BCRP, SBS, Culqi…)" />
+              <SelectBox value={healthFilter} onChange={setHealthFilter} label="Estado" options={healthOptions} />
+            </div>
+            <Pills value={active} onChange={setActive} options={scopes} label="Filtrar por ámbito" />
+            <ResultLine shown={items.length} total={all.length} onReset={filtering ? reset : undefined} />
+          </div>
+        )}
 
         {load.status === "loading" && <p className="text-muted-foreground">Cargando estado…</p>}
         {load.status === "error" && (
@@ -156,18 +182,19 @@ export function SourcesSection() {
           ))}
         </div>
 
-        {compact && items.length > COMPACT_PREVIEW && (
-          <button
-            type="button"
-            aria-expanded={!collapsed}
-            onClick={() => {
-              if (!collapsed) sectionRef.current?.scrollIntoView({ block: "start" });
-              setExpanded(collapsed);
+        {data && !items.length && (
+          <p className="text-muted-foreground">Ninguna fuente coincide con esos filtros.</p>
+        )}
+
+        {!filtering && (
+          <ShowMore
+            hidden={items.length - shown.length}
+            expanded={expanded}
+            onToggle={() => {
+              if (expanded) sectionRef.current?.scrollIntoView({ block: "start" });
+              setExpanded(!expanded);
             }}
-            className="mt-6 px-6 py-3 rounded-lg border border-border text-sm font-mono hover:bg-secondary/50 transition-colors"
-          >
-            {collapsed ? `Ver las ${items.length} fuentes` : "Ver menos"}
-          </button>
+          />
         )}
 
         <div className="mt-12 grid lg:grid-cols-2 gap-6">

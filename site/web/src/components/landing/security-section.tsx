@@ -3,51 +3,103 @@ import { formatDateTime, useStatus } from "@/lib/status";
 import { useInView } from "@/lib/use-in-view";
 
 // Methodology, in the template's "security" layout: how each claim on the page is backed.
+// Each step has a small terminal-style vignette: lines of [text, tone] segments.
+type Tone = "dim" | "fg" | "ok" | "fail" | "warn" | "accent";
+type Line = [string, Tone][];
+
+const TONE: Record<Tone, string> = {
+  dim: "text-muted-foreground/60",
+  fg: "text-foreground/90",
+  ok: "state-ok",
+  fail: "state-fail",
+  warn: "state-warn",
+  accent: "text-primary",
+};
+
+const vignettes: Line[][] = [
+  [
+    [["$ ", "dim"], ["GET", "accent"], [" /datastore ", "fg"], ["──────►", "dim"]],
+    [["  sin clave · sin cuenta", "dim"]],
+    [["  ◄────── ", "dim"], ["200 OK", "ok"], [" 593 ms", "dim"]],
+  ],
+  [
+    [["┌─ evidencia ─────────┐", "dim"]],
+    [["│ ", "dim"], ["sha256 ", "accent"], ["9f3a…c71e", "fg"], ["  │", "dim"]],
+    [["└──────────── ", "dim"], ["guardado ✓", "ok"]],
+  ],
+  [
+    [["◷ ", "accent"], ["último chequeo", "fg"]],
+    [["  junto a cada estado", "fg"], [" (hora Lima)", "dim"]],
+    [["  > 36 h ⇒ ", "dim"], ["sin datos recientes", "warn"]],
+  ],
+  [
+    [["✓ ✓ ", "ok"], ["✗", "fail"], [" ── sin confirmar", "warn"]],
+    [["✓ ✓ ", "ok"], ["✗ ✗", "fail"], [" ─► ", "dim"], ["no responde", "fail"]],
+    [["      └ recién ahí avisamos", "dim"]],
+  ],
+  [
+    [["nuestra prueba  ", "dim"], ["● ", "ok"], ["responde", "fg"]],
+    [["página oficial  ", "dim"], ["● ", "warn"], ["degradado", "fg"]],
+    [["└ cada una con su fuente", "dim"]],
+  ],
+  [
+    [["licencia ", "dim"], ["✓ con cita", "ok"], [" ─► serie", "fg"]],
+    [["licencia ", "dim"], ["✗ restringida", "fail"], [" ─► ×", "dim"]],
+    [["licencia ", "dim"], ["? NE", "warn"], [" ─► no se usa", "dim"]],
+  ],
+];
+
+function Vignette({ lines }: { lines: Line[] }) {
+  return (
+    <div className="mb-5 rounded-lg border border-border bg-background/70 overflow-hidden" aria-hidden="true">
+      <div className="flex items-center gap-1.5 px-3 py-1.5 border-b border-border/60">
+        <span className="w-2 h-2 rounded-full bg-muted-foreground/30" />
+        <span className="w-2 h-2 rounded-full bg-muted-foreground/30" />
+        <span className="w-2 h-2 rounded-full bg-muted-foreground/30" />
+      </div>
+      <pre className="px-3 py-3 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
+        {lines.map((line, i) => (
+          <div key={i}>
+            {line.map(([text, tone], j) => (
+              <span key={j} className={TONE[tone]}>{text}</span>
+            ))}
+          </div>
+        ))}
+      </pre>
+    </div>
+  );
+}
+
 const methodSteps = [
   {
     title: "Consulta real, sin clave",
     description:
       "Cada fuente con prueba automática se consulta con una petición anónima a su endpoint público. Nada se afirma sin una respuesta registrada.",
-    ascii: `  ┌───┐
-  │ ? │──►
-  └───┘`,
   },
   {
     title: "Evidencia guardada",
     description:
       "De cada chequeo queda la URL, el código HTTP, el tiempo de respuesta, la huella SHA-256 y un recorte del cuerpo.",
-    ascii: `  ╔═══╗
-  ║ ◈ ║
-  ╚═══╝`,
   },
   {
     title: "La fecha manda",
     description:
       "Un endpoint verificado puede caerse o empezar a pedir clave. Mostramos siempre cuándo se hizo cada prueba.",
-    ascii: `  ╭───╮
-  │ ◷ │
-  ╰───╯`,
   },
   {
     title: "Dos fallas antes de acusar",
     description:
       "Una falla aislada queda como “sin confirmar”. Solo decimos que una fuente no responde tras dos chequeos fallidos seguidos.",
-    ascii: `  ✗ ✗
-  └─┴─► caído`,
   },
   {
     title: "Lo oficial, aparte",
     description:
       "Si el proveedor publica su página de estado, la mostramos tal como él la informa, separada de lo que vio nuestra prueba.",
-    ascii: `  [ ok ]
-  [ ok ]`,
   },
   {
     title: "Licencias antes que datos",
     description:
       "Publicamos el estado y las condiciones de uso de cada fuente. Series, solo de las que permiten redistribuir citándolas.",
-    ascii: `  ▪ ▪ ▪
-  ▪ ▪ ▪`,
   },
 ];
 
@@ -90,9 +142,7 @@ export function SecuritySection() {
               className={`bg-card rounded-xl p-6 border border-border card-shadow transition-all duration-500 hover:border-primary/50 ${fade}`}
               style={{ transitionDelay: `${index * 50}ms` }}
             >
-              <pre className="font-mono text-sm text-primary mb-4 leading-tight h-12 flex items-center" aria-hidden="true">
-                {step.ascii}
-              </pre>
+              <Vignette lines={vignettes[index]} />
               <h3 className="mb-2">{step.title}</h3>
               <p className="text-sm text-muted-foreground">{step.description}</p>
             </article>

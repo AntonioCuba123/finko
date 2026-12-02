@@ -1,4 +1,4 @@
-import{c as o,j as e,r as s,N as a}from"./navigation-5mRgLdMc.js";import{F as n}from"./footer-section-B14t7qa-.js";const i=`<h2>Quién es responsable de tus datos</h2>
+import{c as o,j as e,r as s,N as a}from"./navigation-C4WX5blj.js";import{F as n}from"./footer-section-Drhr_jSc.js";const i=`<h2>Quién es responsable de tus datos</h2>
 <p>
   <strong>SINAPSIS INNOVADORA S.A.C.</strong>, con RUC 20613045563 y domicilio en
   Calle San Esteban 156, Trujillo, La Libertad, es responsable del banco de datos

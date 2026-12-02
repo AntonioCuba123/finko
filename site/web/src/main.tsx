@@ -19,7 +19,7 @@ function Home() {
   return (
     <>
       <Navigation />
-      <main className="relative min-h-screen overflow-x-hidden">
+      <main className="relative min-h-screen overflow-x-clip">
         <StaleBanner />
         <HeroSection />
         <CaseSection />

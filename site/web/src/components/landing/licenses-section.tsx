@@ -2,8 +2,16 @@ import { Fragment, useEffect, useState } from "react";
 import { AsciiCube } from "./ascii-cube";
 import { useStatus } from "@/lib/status";
 import { useInView } from "@/lib/use-in-view";
+import { matchesQuery, Pills, ResultLine, SearchBox, SelectBox, ShowMore, type Option } from "./filter-bar";
 
 const COMPACT_QUERY = "(max-width: 760px)";
+const PREVIEW_ROWS = 8;
+
+function valueOptions(values: string[], all: string): Option[] {
+  const counts = new Map<string, number>();
+  values.forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1));
+  return [{ id: "all", label: all, count: values.length }, ...[...counts].sort((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, label: id, count }))];
+}
 
 function citation(required: boolean | null) {
   if (required == null) return "NE";
@@ -23,10 +31,30 @@ export function LicensesSection() {
     return () => media.removeEventListener("change", update);
   }, []);
 
+  const [query, setQuery] = useState("");
+  const [scope, setScope] = useState("all");
+  const [commercial, setCommercial] = useState("all");
+  const [redistribution, setRedistribution] = useState("all");
+
   const data = load.status === "ready" ? load.data : null;
-  // On phones each source is a stacked card: show the first scope (Peru) and offer the rest.
-  const collapsed = compact && !expanded && (data?.scopes.length ?? 0) > 1;
-  const scopes = data ? (collapsed ? data.scopes.slice(0, 1) : data.scopes) : [];
+  const all = data?.sources ?? [];
+  const filtering = query.trim() !== "" || scope !== "all" || commercial !== "all" || redistribution !== "all";
+  const scopeOptions: Option[] = data
+    ? [{ id: "all", label: "Todas", count: all.length }, ...data.scopes.map((s) => ({ ...s, count: all.filter((x) => x.scope === s.id).length }))]
+    : [];
+  const matches = all.filter(
+    (source) =>
+      (scope === "all" || source.scope === scope) &&
+      (commercial === "all" || source.license.commercial_use === commercial) &&
+      (redistribution === "all" || source.license.redistribution === redistribution) &&
+      matchesQuery(query, source.name, source.id, source.license.name),
+  );
+  // Without filters show only the first rows (desktop) or the first scope (phones); filters show everything.
+  const limit = compact ? 4 : PREVIEW_ROWS;
+  const collapsed = !filtering && !expanded && matches.length > limit;
+  const visible = new Set((collapsed ? matches.slice(0, limit) : matches).map((s) => s.id));
+  const scopes = data ? data.scopes : [];
+  const reset = () => { setQuery(""); setScope("all"); setCommercial("all"); setRedistribution("all"); };
 
   return (
     <section id="licencias" ref={sectionRef} aria-labelledby="licencias-title" className="relative py-32 overflow-hidden">
@@ -51,6 +79,18 @@ export function LicensesSection() {
           </p>
         </div>
 
+        {data && (
+          <div className="mb-4 space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <SearchBox value={query} onChange={setQuery} label="Buscar fuente o licencia (CC BY, BCRP…)" />
+              <SelectBox value={commercial} onChange={setCommercial} label="Uso comercial" options={valueOptions(all.map((s) => s.license.commercial_use), "Todos")} />
+              <SelectBox value={redistribution} onChange={setRedistribution} label="Redistribución" options={valueOptions(all.map((s) => s.license.redistribution), "Todas")} />
+            </div>
+            <Pills value={scope} onChange={setScope} options={scopeOptions} label="Filtrar licencias por ámbito" />
+            <ResultLine shown={matches.length} total={all.length} onReset={filtering ? reset : undefined} />
+          </div>
+        )}
+
         <div className="rounded-xl bg-card border border-border card-shadow overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -74,14 +114,14 @@ export function LicensesSection() {
                     <td colSpan={6} className="px-4 py-6 text-muted-foreground">No se pudieron cargar las licencias.</td>
                   </tr>
                 )}
-                {scopes.map((scope) => {
-                  const items = data!.sources.filter((source) => source.scope === scope.id);
+                {scopes.map((group) => {
+                  const items = matches.filter((source) => source.scope === group.id && visible.has(source.id));
                   if (!items.length) return null;
                   return (
-                    <Fragment key={scope.id}>
+                    <Fragment key={group.id}>
                       <tr className="border-t border-border">
                         <td colSpan={6} className="px-4 py-3 font-mono text-xs text-primary uppercase tracking-wider">
-                          {scope.label}
+                          {group.label}
                         </td>
                       </tr>
                       {items.map((source) => {
@@ -124,18 +164,17 @@ export function LicensesSection() {
           </div>
         </div>
 
-        {compact && data && data.scopes.length > 1 && (
-          <button
-            type="button"
-            aria-expanded={!collapsed}
-            onClick={() => {
-              if (!collapsed) sectionRef.current?.scrollIntoView({ block: "start" });
-              setExpanded(collapsed);
+        {data && !matches.length && <p className="mt-4 text-muted-foreground">Ninguna fuente coincide con esos filtros.</p>}
+
+        {!filtering && (
+          <ShowMore
+            hidden={matches.length - visible.size}
+            expanded={expanded}
+            onToggle={() => {
+              if (expanded) sectionRef.current?.scrollIntoView({ block: "start" });
+              setExpanded(!expanded);
             }}
-            className="mt-6 px-6 py-3 rounded-lg border border-border text-sm font-mono hover:bg-secondary/50 transition-colors"
-          >
-            {collapsed ? `Ver las ${data.sources.length} fuentes` : "Ver menos"}
-          </button>
+          />
         )}
 
         <div className="mt-12 relative overflow-hidden rounded-2xl bg-gradient-to-br from-card to-muted/50 border border-border card-shadow">
