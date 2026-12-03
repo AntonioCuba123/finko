@@ -20,6 +20,10 @@ const getTools = () => [
     question: t("¿La API de la SMV pide clave? ¿Qué formatos entrega?", "Does the SMV API require a key? What formats does it return?"),
   },
   {
+    name: "panorama_economico",
+    question: t("¿Cómo está la economía peruana hoy? Dame los datos con su fuente.", "How is Peru's economy doing today? Give me the data with sources."),
+  },
+  {
     name: "buscar_series · serie",
     question: t("Dame el precio del cobre de los últimos 12 meses, con su fuente.", "Give me the copper price for the last 12 months, with its source."),
   },

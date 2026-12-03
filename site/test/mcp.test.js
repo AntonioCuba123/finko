@@ -90,9 +90,9 @@ test('las notificaciones reciben 202 sin cuerpo y GET es 405', async () => {
   assert.equal(get.status, 405);
 });
 
-test('tools/list publica las cinco herramientas, todas de solo lectura', async () => {
+test('tools/list publica las seis herramientas, todas de solo lectura', async () => {
   const { body } = await rpc('tools/list', {});
-  assert.deepEqual(body.result.tools.map((t) => t.name), ['estado_fuentes', 'fuente', 'puedo_usar', 'buscar_series', 'serie']);
+  assert.deepEqual(body.result.tools.map((t) => t.name), ['estado_fuentes', 'fuente', 'puedo_usar', 'buscar_series', 'serie', 'panorama_economico']);
   assert.ok(body.result.tools.every((t) => t.annotations.readOnlyHint && !('run' in t)));
 });
 

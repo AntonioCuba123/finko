@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "finKO API",
-    "version": "1.0.0",
+    "version": "1.0.4",
     "description": "Estado (cada hora), licencias y series abiertas de las APIs financieras públicas de Perú y la región. Solo lectura, sin clave, CORS abierto, 60 consultas por minuto por IP. Cita siempre la fuente original (cada respuesta trae la cita). Las respuestas sobre licencias son un resumen operativo, no asesoría legal. También disponible como servidor MCP en https://finko.fyi/mcp.",
     "contact": {
       "name": "finKO",
@@ -288,6 +288,19 @@
               "minimum": 1,
               "maximum": 1000
             }
+          },
+          {
+            "name": "calculo",
+            "in": "query",
+            "description": "Opcional. var_12m: cambio frente a hace 12 meses; var_mensual: frente a hace 1 mes; promedio_anual: promedio de cada año. Las tasas y porcentajes cambian en puntos porcentuales (pp); los niveles, en %.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "var_12m",
+                "var_mensual",
+                "promedio_anual"
+              ]
+            }
           }
         ],
         "responses": {
@@ -312,6 +325,56 @@
             }
           },
           "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/panorama": {
+      "get": {
+        "operationId": "panorama_economico",
+        "summary": "Panorama económico de Perú",
+        "description": "Último dato publicado de los indicadores clave de Perú, con su variación frente al dato anterior y frente a hace 12 meses, la fuente y la cita. Solo datos: no interpreta ni recomienda.",
+        "parameters": [
+          {
+            "name": "grupos",
+            "in": "query",
+            "description": "Lista separada por comas: precios, politica_monetaria, credito, actividad, sector_externo, materias_primas. Sin este parámetro, todos.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "precios,credito"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicadores por grupo, con cita",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
             "description": "Error",
             "content": {
               "application/json": {

@@ -193,7 +193,7 @@ export default {
     ctx.waitUntil(triggerRadar(env));
   },
 
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/subscribe') {
@@ -216,7 +216,7 @@ export default {
     if (agentDoor && request.method !== 'OPTIONS' && (await overLimit(request, env))) {
       return json({ error: 'Demasiadas consultas: espera un minuto.' }, 429, { 'Retry-After': '60', ...MCP_CORS });
     }
-    if (url.pathname === '/mcp') return handleMcp(request, env);
+    if (url.pathname === '/mcp') return handleMcp(request, env, ctx);
     if (url.pathname.startsWith('/api/v1/')) return handleApiV1(request, env, url);
 
     if (url.pathname.startsWith('/api/')) return json({ error: 'No encontrado.' }, 404);

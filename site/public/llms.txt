@@ -11,7 +11,7 @@ Reglas al usar estos datos:
 
 ## Para agentes
 
-- [Servidor MCP](https://finko.fyi/mcp): Streamable HTTP, sin clave. Herramientas: estado_fuentes, fuente, puedo_usar, buscar_series, serie. En Claude Code: `claude mcp add --transport http finko https://finko.fyi/mcp`
+- [Servidor MCP](https://finko.fyi/mcp): Streamable HTTP, sin clave. Herramientas: estado_fuentes, fuente, puedo_usar, buscar_series, serie (con variaciones y promedios ya calculados) y panorama_economico (último dato de los indicadores clave de Perú). En Claude Code: `claude mcp add --transport http finko https://finko.fyi/mcp`
 - [OpenAPI](https://finko.fyi/openapi.json): la misma información como API REST (GET, sin clave, CORS abierto), útil para acciones de GPT, Zapier o Make.
 - Límite: 60 consultas por minuto por IP.
 
@@ -21,7 +21,8 @@ Reglas al usar estos datos:
 - [Detalle de una fuente](https://finko.fyi/api/v1/fuentes/bcrp): por id (bcrp, sbs, smv, mef, worldbank, imf…) o parte del nombre
 - [¿Puedo usar esta fuente?](https://finko.fyi/api/v1/fuentes/bcrp/puedo-usar?uso=producto): `uso=interno|consultoria|producto|redistribuir`
 - [Buscar series](https://finko.fyi/api/v1/series?q=inflacion)
-- [Valores de una serie](https://finko.fyi/api/v1/series/pe_tc_sbs_venta?desde=2026-01): `desde`, `hasta` (AAAA, AAAA-MM o AAAA-MM-DD) y `max`
+- [Valores de una serie](https://finko.fyi/api/v1/series/pe_tc_sbs_venta?desde=2026-01): `desde`, `hasta` (AAAA, AAAA-MM o AAAA-MM-DD), `max` y `calculo` (var_12m, var_mensual o promedio_anual)
+- [Panorama económico de Perú](https://finko.fyi/api/v1/panorama): último dato de inflación, tasa del BCRP, crédito, PBI, balanza comercial, tipo de cambio y materias primas, con variaciones y cita; `grupos` opcional
 
 ## Archivos
 

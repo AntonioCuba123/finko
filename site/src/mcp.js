@@ -4,23 +4,27 @@
 
 import {
   BadRequest,
+  CALCS,
   NotFound,
+  PANORAMA_GROUPS,
   SITE,
   USES,
   canUse,
+  economicPanorama,
   searchSeries,
   seriesValues,
   sourceDetail,
   sourcesStatus,
 } from './finko-data.js';
+import { recordUse } from './usage.js';
 
 export const SUPPORTED_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_BODY_BYTES = 64 * 1024;
 
-export const SERVER_INFO = { name: 'finko', title: 'finKO', version: '1.0.3', websiteUrl: SITE };
+export const SERVER_INFO = { name: 'finko', title: 'finKO', version: '1.0.4', websiteUrl: SITE };
 
 const INSTRUCTIONS = `finKO vigila cada hora las APIs financieras abiertas de Perú y la región (BCRP, SBS, SMV, MEF, Banco Mundial, FMI, bancos centrales, pasarelas de pago y banca abierta).
-Usa estado_fuentes para saber qué responde ahora, fuente para el detalle de una, puedo_usar antes de recomendar una fuente para un producto o para redistribuir datos, y buscar_series / serie para valores de las series de datos abiertos.
+Usa estado_fuentes para saber qué responde ahora, fuente para el detalle de una, puedo_usar antes de recomendar una fuente para un producto o para redistribuir datos, buscar_series / serie para valores de las series de datos abiertos (serie calcula variaciones y promedios con el parámetro calculo) y panorama_economico para el último dato de los indicadores clave de Perú en una sola llamada.
 Al mostrar valores, incluye la cita de la fuente que trae cada respuesta. Lo que dice puedo_usar es un resumen operativo, no asesoría legal.`;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -90,7 +94,7 @@ export const TOOLS = [
     name: 'serie',
     title: 'Valores de una serie',
     description:
-      'Valores de una serie de datos abiertos (id de buscar_series), con su unidad, fuente y cita. Fechas opcionales en AAAA, AAAA-MM o AAAA-MM-DD; como máximo 1000 observaciones.',
+      'Valores de una serie de datos abiertos (id de buscar_series), con su unidad, fuente y cita. Fechas opcionales en AAAA, AAAA-MM o AAAA-MM-DD; como máximo 1000 observaciones. Con calculo devuelve variaciones o promedios ya calculados.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -98,12 +102,36 @@ export const TOOLS = [
         desde: { type: 'string', description: 'Fecha inicial (inclusive).' },
         hasta: { type: 'string', description: 'Fecha final (inclusive).' },
         max: { type: 'integer', minimum: 1, maximum: 1000, description: 'Máximo de observaciones (las más recientes).' },
+        calculo: {
+          type: 'string',
+          enum: Object.keys(CALCS),
+          description: `Opcional. ${Object.entries(CALCS).map(([k, v]) => `${k}: ${v}`).join('; ')}. Las tasas y porcentajes cambian en puntos porcentuales (pp); los niveles, en %.`,
+        },
       },
       required: ['id'],
       additionalProperties: false,
     },
     annotations: { title: 'Valores de una serie', ...READ_ONLY },
     run: (env, args) => seriesValues(env, args.id, args),
+  },
+  {
+    name: 'panorama_economico',
+    title: 'Panorama económico de Perú',
+    description:
+      'Último dato publicado de los indicadores clave de Perú (inflación, tasa del BCRP, crédito, PBI, balanza comercial, tipo de cambio y materias primas), con su variación frente al dato anterior y frente a hace 12 meses, la fuente y la cita. Úsalo para preguntas como "¿cómo está la economía peruana?". Solo datos: no interpreta ni recomienda.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        grupos: {
+          type: 'array',
+          items: { type: 'string', enum: Object.keys(PANORAMA_GROUPS) },
+          description: 'Grupos a incluir; sin este parámetro, todos.',
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: { title: 'Panorama económico de Perú', ...READ_ONLY },
+    run: (env, args) => economicPanorama(env, args),
   },
 ];
 
@@ -112,7 +140,7 @@ const BY_NAME = new Map(TOOLS.map((tool) => [tool.name, tool]));
 const rpcResult = (id, result) => ({ jsonrpc: '2.0', id, result });
 const rpcError = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
 
-export async function handleMessage(message, env) {
+export async function handleMessage(message, env, ctx) {
   if (!message || typeof message !== 'object' || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
     return rpcError(message?.id, -32600, 'Invalid Request');
   }
@@ -122,6 +150,7 @@ export async function handleMessage(message, env) {
 
   switch (method) {
     case 'initialize': {
+      recordUse(env, ctx, 'cliente', params.clientInfo?.name);
       const requested = params.protocolVersion;
       return rpcResult(id, {
         protocolVersion: SUPPORTED_VERSIONS.includes(requested) ? requested : SUPPORTED_VERSIONS[0],
@@ -137,6 +166,7 @@ export async function handleMessage(message, env) {
     case 'tools/call': {
       const tool = BY_NAME.get(params.name);
       if (!tool) return rpcError(id, -32602, `Herramienta desconocida: ${params.name}`);
+      recordUse(env, ctx, 'herramienta', tool.name);
       const args = params.arguments && typeof params.arguments === 'object' ? params.arguments : {};
       try {
         const data = await tool.run(env, args);
@@ -173,9 +203,10 @@ Conéctala a tu agente y pregúntale, por ejemplo: «¿Está funcionando la API 
 <p>En otros clientes, agrega un servidor MCP remoto de tipo <em>Streamable HTTP</em> con la URL <code>https://finko.fyi/mcp</code>. No necesita clave.</p>
 <h2>Herramientas</h2>
 <ul><li><code>estado_fuentes</code>: qué APIs responden ahora</li><li><code>fuente</code>: ficha de una fuente</li>
-<li><code>puedo_usar</code>: si la licencia permite tu uso y cómo citar</li><li><code>buscar_series</code> y <code>serie</code>: datos abiertos con su cita</li></ul>
+<li><code>puedo_usar</code>: si la licencia permite tu uso y cómo citar</li><li><code>buscar_series</code> y <code>serie</code>: datos abiertos con su cita, con variaciones y promedios ya calculados</li>
+<li><code>panorama_economico</code>: el último dato de los indicadores clave de Perú en una sola llamada</li></ul>
 <p>También: <a href="/openapi.json">API REST (OpenAPI)</a> · <a href="/llms.txt">llms.txt</a> · <a href="/datos/">datos abiertos</a>.</p>
-<p class="note">Solo lectura, 60 consultas por minuto por IP. Las respuestas sobre licencias no son asesoría legal.</p>
+<p class="note">Solo lectura, 60 consultas por minuto por IP. Las respuestas sobre licencias no son asesoría legal. Contamos cuántas veces se usa cada herramienta por día, sin IP ni contenido de las consultas.</p>
 </main></body></html>`;
 
 export const CORS = {
@@ -193,7 +224,7 @@ function respond(body, status = 200, extra = {}) {
   });
 }
 
-export async function handleMcp(request, env) {
+export async function handleMcp(request, env, ctx) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   // A person opening /mcp in a browser gets a short page; MCP clients (Accept: text/event-stream) get the 405.
   const accept = request.headers.get('Accept') || '';
@@ -225,9 +256,9 @@ export async function handleMcp(request, env) {
   if (Array.isArray(payload)) {
     // JSON-RPC batches (protocol 2025-03-26).
     if (!payload.length || payload.length > 20) return respond(rpcError(null, -32600, 'Invalid Request'), 400);
-    const answers = (await Promise.all(payload.map((message) => handleMessage(message, env)))).filter(Boolean);
+    const answers = (await Promise.all(payload.map((message) => handleMessage(message, env, ctx)))).filter(Boolean);
     return answers.length ? respond(answers) : new Response(null, { status: 202, headers: CORS });
   }
-  const answer = await handleMessage(payload, env);
+  const answer = await handleMessage(payload, env, ctx);
   return answer ? respond(answer) : new Response(null, { status: 202, headers: CORS });
 }

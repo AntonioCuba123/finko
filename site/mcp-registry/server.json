@@ -3,7 +3,7 @@
   "name": "fyi.finko/finko",
   "title": "finKO",
   "description": "Live status, licenses and open data for public financial APIs in Peru and Latin America.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "websiteUrl": "https://finko.fyi",
   "repository": {
     "url": "https://github.com/AntonioCuba123/finko",

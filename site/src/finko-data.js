@@ -221,8 +221,9 @@ export async function searchSeries(env, text) {
 
 const MAX_POINTS = 1000;
 
-export async function seriesValues(env, id, { desde, hasta, max } = {}) {
+export async function seriesValues(env, id, { desde, hasta, max, calculo } = {}) {
   if (!id || typeof id !== 'string') throw new BadRequest('falta el id de la serie (ver buscar_series)');
+  if (calculo && !CALCS[calculo]) throw new BadRequest(`cálculo desconocido: ${calculo}. Usa: ${Object.keys(CALCS).join(', ')}`);
   for (const [name, value] of [['desde', desde], ['hasta', hasta]]) {
     if (value && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(value)) throw new BadRequest(`${name} debe ser AAAA, AAAA-MM o AAAA-MM-DD`);
   }
@@ -239,15 +240,150 @@ export async function seriesValues(env, id, { desde, hasta, max } = {}) {
     .filter((point) => point.value !== null && point.value !== undefined)
     .map((point) => ({ fecha: String(point.date).slice(0, 10), valor: point.value }))
     // Same rule as the catalog (e.g. no IMF projections): never past its last published date.
-    .filter((point) => !card.hasta || point.fecha <= card.hasta)
-    .filter((point) => !desde || point.fecha >= desde)
+    .filter((point) => !card.hasta || point.fecha <= card.hasta);
+  // Calculate over the whole series first, so the first months of the range have their base.
+  if (calculo) points = applyCalc(points, calculo, card.unidad, card.frecuencia);
+  points = points
+    .filter((point) => !desde || point.fecha >= desde.slice(0, point.fecha.length))
     .filter((point) => !hasta || point.fecha.slice(0, hasta.length) <= hasta);
   const limit = Math.min(Math.max(Number(max) || MAX_POINTS, 1), MAX_POINTS);
   const truncated = points.length > limit;
   if (truncated) points = points.slice(-limit);
   return {
     ...seriesCard(card),
+    calculo: calculo
+      ? {
+          tipo: calculo,
+          descripcion: CALCS[calculo],
+          unidad: calculo === 'promedio_anual' ? card.unidad : isRate(card.unidad) ? 'pp (puntos porcentuales)' : '%',
+        }
+      : null,
     datos: points,
     recortado: truncated ? `se devuelven las últimas ${limit} observaciones` : null,
+  };
+}
+
+// ---- Cálculos sobre una serie (variaciones y promedios), para que el agente no haga la aritmética.
+
+export const CALCS = {
+  var_12m: 'Cambio frente al mismo período de hace 12 meses',
+  var_mensual: 'Cambio frente al período de hace 1 mes',
+  promedio_anual: 'Promedio de cada año calendario',
+};
+
+const isRate = (unit) => String(unit || '').includes('%');
+
+function daysInMonth(year, monthIndex) {
+  return new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+}
+
+// Same day N months back, clamped to the end of the month (31 mar - 1 mes = 28/29 feb).
+export function shiftMonths(fecha, months) {
+  const [y, m, d] = fecha.split('-').map(Number);
+  const target = new Date(Date.UTC(y, m - 1 + months, 1));
+  const day = Math.min(d || 1, daysInMonth(target.getUTCFullYear(), target.getUTCMonth()));
+  return new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth(), day)).toISOString().slice(0, 10);
+}
+
+const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+// Last observation on or before the target date, if it is close enough (weekends, holidays).
+function pointAt(points, target, toleranceDays = 7) {
+  let found = null;
+  for (const point of points) {
+    if (point.fecha > target) break;
+    found = point;
+  }
+  return found && dayDiff(found.fecha, target) <= toleranceDays ? found : null;
+}
+
+const round = (value, digits = 4) => Math.round(value * 10 ** digits) / 10 ** digits;
+
+// Rates and percentages change in percentage points; levels change in percent.
+export function change(current, previous, unit) {
+  if (previous === null || previous === undefined || current === null || current === undefined) return null;
+  if (isRate(unit)) return { valor: round(current - previous), unidad: 'pp' };
+  if (previous === 0) return null;
+  return { valor: round((current / previous - 1) * 100), unidad: '%' };
+}
+
+export function applyCalc(points, calc, unit, frequency) {
+  if (calc === 'promedio_anual') {
+    const years = new Map();
+    for (const point of points) {
+      const year = point.fecha.slice(0, 4);
+      const entry = years.get(year) || { suma: 0, n: 0 };
+      entry.suma += point.valor;
+      entry.n += 1;
+      years.set(year, entry);
+    }
+    return [...years].map(([year, { suma, n }]) => ({ fecha: year, valor: round(suma / n), observaciones: n }));
+  }
+  const months = calc === 'var_12m' ? 12 : 1;
+  if (calc === 'var_mensual' && frequency === 'anual') throw new BadRequest('var_mensual no aplica a una serie anual');
+  const out = [];
+  for (const point of points) {
+    const base = pointAt(points, shiftMonths(point.fecha, -months));
+    const delta = base ? change(point.valor, base.valor, unit) : null;
+    if (delta) out.push({ fecha: point.fecha, valor: delta.valor, actual: point.valor, base: { fecha: base.fecha, valor: base.valor } });
+  }
+  return out;
+}
+
+// ---- Panorama: el último dato de los indicadores clave, con su variación y su cita.
+
+export const PANORAMA_GROUPS = {
+  precios: ['pe_ipc_var_12m', 'pe_ipc_var_mensual'],
+  politica_monetaria: ['pe_tasa_referencia_bcrp', 'intl_tasa_politica_eeuu'],
+  credito: ['pe_credito_privado_var12m', 'pe_credito_privado_saldo'],
+  actividad: ['pe_pbi_var', 'pe_pbi_mineria', 'pe_pbi_construccion', 'pe_pbi_comercio'],
+  sector_externo: ['pe_balanza_comercial', 'pe_tc_sbs_venta'],
+  materias_primas: ['intl_com_cobre', 'intl_com_oro', 'intl_com_petroleo_wti'],
+};
+
+export async function economicPanorama(env, { grupos } = {}) {
+  const wanted = grupos && grupos.length ? grupos : Object.keys(PANORAMA_GROUPS);
+  const unknown = wanted.filter((group) => !PANORAMA_GROUPS[group]);
+  if (unknown.length) throw new BadRequest(`grupo desconocido: ${unknown.join(', ')}. Usa: ${Object.keys(PANORAMA_GROUPS).join(', ')}`);
+  const [catalog, values] = await Promise.all([loadCatalog(env), asset(env, VALUES_PATH)]);
+  const byId = new Map(values.map((item) => [item.meta.id, item]));
+  const missing = [];
+  const result = {};
+  for (const group of wanted) {
+    result[group] = [];
+    for (const id of PANORAMA_GROUPS[group]) {
+      const card = catalog.series.find((series) => series.id === id);
+      const points = (byId.get(id)?.data || [])
+        .filter((point) => point.value !== null && point.value !== undefined)
+        .map((point) => ({ fecha: String(point.date).slice(0, 10), valor: point.value }))
+        .filter((point) => !card?.hasta || point.fecha <= card.hasta);
+      if (!card || !points.length) {
+        missing.push(id);
+        continue;
+      }
+      const last = points[points.length - 1];
+      const previous = points.length > 1 ? points[points.length - 2] : null;
+      const yearAgo = pointAt(points, shiftMonths(last.fecha, -12));
+      result[group].push({
+        id,
+        nombre: card.nombre,
+        unidad: card.unidad,
+        frecuencia: card.frecuencia,
+        ultimo: last,
+        anterior: previous,
+        variacion_vs_anterior: previous ? change(last.valor, previous.valor, card.unidad) : null,
+        hace_12_meses: yearAgo,
+        variacion_12m: yearAgo ? change(last.valor, yearAgo.valor, card.unidad) : null,
+        fuente: card.fuente,
+        cita: card.cita,
+      });
+    }
+  }
+  return {
+    descripcion: 'Último dato publicado de indicadores clave de Perú y su contexto, con la variación frente al dato anterior y frente a hace 12 meses. Las tasas y porcentajes cambian en puntos porcentuales (pp); los niveles, en %.',
+    grupos: result,
+    no_disponibles: missing,
+    nota: 'Cada indicador tiene su propia fecha: compara fechas antes de relacionarlos. Es una descripción de datos públicos, no una recomendación de inversión.',
+    ver: `${SITE}/dashboard/`,
   };
 }

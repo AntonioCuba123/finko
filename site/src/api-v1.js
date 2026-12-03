@@ -1,7 +1,7 @@
 // REST version of the MCP tools, for OpenAPI clients (GPT actions, Zapier, Make, scripts).
 // GET only, no key, CORS open. Documented in public/openapi.json.
 
-import { BadRequest, NotFound, canUse, searchSeries, seriesValues, sourceDetail, sourcesStatus } from './finko-data.js';
+import { BadRequest, NotFound, canUse, economicPanorama, searchSeries, seriesValues, sourceDetail, sourcesStatus } from './finko-data.js';
 
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -25,7 +25,9 @@ const routes = [
     desde: q.get('desde') || undefined,
     hasta: q.get('hasta') || undefined,
     max: q.get('max') || undefined,
+    calculo: q.get('calculo') || undefined,
   })],
+  [/^\/api\/v1\/panorama$/, (env, q) => economicPanorama(env, { grupos: q.get('grupos') ? q.get('grupos').split(',').map((g) => g.trim()).filter(Boolean) : undefined })],
 ];
 
 export async function handleApiV1(request, env, url) {
