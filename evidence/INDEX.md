@@ -6,6 +6,8 @@ El hash SHA-256 se calcula sobre el cuerpo completo, aunque solo se conserve un 
 
 | Corrida | Tipo | Registros | OK | Fallos | Drift | Archivo |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 20261203T042250Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T042250Z-fetch.json` |
+| 20261203T042237Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T042237Z-fetch.json` |
 | 20261203T024421Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T024421Z-fetch.json` |
 | 20261203T024407Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T024407Z-fetch.json` |
 | 20261203T024354Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T024354Z-fetch.json` |

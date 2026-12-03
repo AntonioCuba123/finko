@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 interface DataTableProps {
   data: Array<{ date: string; value: number }>;
   formatValue: (value: number) => string;
@@ -5,14 +6,14 @@ interface DataTableProps {
 }
 
 export function DataTable({ data, formatValue, formatDate }: DataTableProps) {
-  if (!data.length) return <div className="text-bloomberg-textMuted text-xs text-center py-4">Sin datos</div>;
+  if (!data.length) return <div className="text-bloomberg-textMuted text-xs text-center py-4">{t('Sin datos', 'No data')}</div>;
 
   return (
     <table className="data-table">
       <thead>
         <tr>
-          <th>Fecha</th>
-          <th className="text-right">Valor</th>
+          <th>{t('Fecha', 'Date')}</th>
+          <th className="text-right">{t('Valor', 'Value')}</th>
         </tr>
       </thead>
       <tbody>

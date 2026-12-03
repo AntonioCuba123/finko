@@ -4,6 +4,7 @@ import { DataZoomComponent, GridComponent, TooltipComponent } from 'echarts/comp
 import { init, use } from 'echarts/core';
 import type { EChartsOption } from 'echarts';
 import { CanvasRenderer } from 'echarts/renderers';
+import { loc, t } from '../i18n';
 import { formatCompactNumber } from '../utils/format';
 
 use([LineChart, DataZoomComponent, GridComponent, TooltipComponent, CanvasRenderer]);
@@ -34,11 +35,11 @@ const RANGE_MONTHS: Record<EChartsRange, number> = {
   '10A': 120,
 };
 
-const RANGE_LABELS: Record<EChartsRange, string> = {
-  '1A': 'Mostrar 1 año',
-  '5A': 'Mostrar 5 años',
-  '10A': 'Mostrar 10 años',
-};
+const getRangeLabels = (): Record<EChartsRange, string> => ({
+  '1A': t('Mostrar 1 año', 'Show 1 year'),
+  '5A': t('Mostrar 5 años', 'Show 5 years'),
+  '10A': t('Mostrar 10 años', 'Show 10 years'),
+});
 
 export function EChartsTimeSeriesChart({
   data,
@@ -88,7 +89,7 @@ export function EChartsTimeSeriesChart({
         fontFamily: 'JetBrains Mono',
         fontSize: 8,
         hideOverlap: true,
-        formatter: (value) => new Date(value).toLocaleDateString('es-PE', {
+        formatter: (value) => new Date(value).toLocaleDateString(loc(), {
           month: 'short',
           year: '2-digit',
         }),
@@ -142,16 +143,16 @@ export function EChartsTimeSeriesChart({
   }, [option]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col" aria-label={`${title}, gráfico con ECharts`}>
+    <div className="flex h-full min-h-0 flex-col" aria-label={t(`${title}, gráfico con ECharts`, `${title}, ECharts chart`)}>
       {showRangeControls && (
         <div className="flex h-5 shrink-0 items-center justify-end">
-          <div className="flex gap-1" role="group" aria-label="Rango de todos los gráficos">
+          <div className="flex gap-1" role="group" aria-label={t("Rango de todos los gráficos", "Range for all charts")}>
             {(Object.keys(RANGE_MONTHS) as EChartsRange[]).map((value) => (
               <button
                 key={value}
                 type="button"
                 aria-pressed={range === value}
-                aria-label={RANGE_LABELS[value]}
+                aria-label={getRangeLabels()[value]}
                 onClick={(event) => {
                   event.stopPropagation();
                   onRangeChange(value);
@@ -168,7 +169,7 @@ export function EChartsTimeSeriesChart({
           </div>
         </div>
       )}
-      <div ref={containerRef} className="min-h-0 flex-1" role="img" aria-label={`Serie temporal: ${title}`} />
+      <div ref={containerRef} className="min-h-0 flex-1" role="img" aria-label={`${t('Serie temporal', 'Time series')}: ${title}`} />
     </div>
   );
 }

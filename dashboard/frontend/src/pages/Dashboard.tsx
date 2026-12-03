@@ -6,7 +6,8 @@ import { TimeSeriesChart } from '../components/TimeSeriesChart';
 import { DataTable } from '../components/DataTable';
 import { StatusBar } from '../components/StatusBar';
 import { useWebSocket } from '../hooks/useWebSocket';
-import { INDICATOR_CONFIG, formatNumber, formatPeriod, getTrendClass, getTrendArrow, getTrendChange } from '../utils/format';
+import { INDICATOR_CONFIG, formatNumber, formatPeriod, frequencyLabel, getTrendClass, getTrendArrow, getTrendChange, shortName, unitLabel } from '../utils/format';
+import { getLang, loc, setLang, t } from '../i18n';
 import { Fragment, lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { IndicatorData, IndicatorId } from '../types/indicators';
 import type { EChartsRange } from '../components/EChartsTimeSeriesChart';
@@ -20,7 +21,7 @@ const News = lazy(() =>
 
 const viewFallback = (
   <div className="h-full flex items-center justify-center text-bloomberg-textMuted text-xs font-mono">
-    Cargando…
+    {t('Cargando…', 'Loading…')}
   </div>
 );
 
@@ -33,7 +34,7 @@ const EChartsTimeSeriesChart = lazy(() =>
 function exportCSV(indicator: IndicatorData | undefined) {
   if (!indicator || !indicator.data.length) return;
   const csvRows = [
-    ['Fecha', 'Valor'],
+    [t('Fecha', 'Date'), t('Valor', 'Value')],
     ...indicator.data.map(({ date, value }) => [date, String(value)]),
   ];
   const csvContent = 'data:text/csv;charset=utf-8,' +
@@ -50,7 +51,10 @@ function exportCSV(indicator: IndicatorData | undefined) {
 function exportPDF(indicator: IndicatorData | undefined) {
   if (!indicator || !indicator.data.length) return;
   // Simple PDF export - show alert for now
-  alert(`Exportando datos de ${indicator.meta.name} (${indicator.data.length} puntos). En implementación real generaría un archivo PDF con los gráficos y datos.`);
+  alert(t(
+    `Exportando datos de ${indicator.meta.name} (${indicator.data.length} puntos). En implementación real generaría un archivo PDF con los gráficos y datos.`,
+    `Exporting ${indicator.meta.name} (${indicator.data.length} points). A full version would generate a PDF with the charts and data.`,
+  ));
 }
 
 function withLicenseAlert(indicator: IndicatorData): IndicatorData {
@@ -58,9 +62,9 @@ function withLicenseAlert(indicator: IndicatorData): IndicatorData {
 
   const { license_name, license_restricted, status } = indicator.meta;
   const license_alert = license_restricted || status === 'license_restricted'
-    ? { type: 'warning' as const, message: `Licencia: ${license_name || 'requiere revisión'}` }
+    ? { type: 'warning' as const, message: `${t('Licencia', 'License')}: ${license_name || t('requiere revisión', 'needs review')}` }
     : license_name
-      ? { type: 'info' as const, message: `Licencia: ${license_name}` }
+      ? { type: 'info' as const, message: `${t('Licencia', 'License')}: ${license_name}` }
       : { type: 'none' as const, message: '' };
 
   return { ...indicator, license_alert };
@@ -72,6 +76,8 @@ const INDICATOR_ORDER: IndicatorId[] = [
   'pe_ipc_var_12m',
   'pe_tasa_referencia_bcrp',
   'pe_balanza_comercial',
+  'pe_credito_privado_var12m',
+  'pe_credito_privado_saldo',
   'pe_pbi_var',
   'pe_pbi_agropecuario',
   'pe_pbi_pesca',
@@ -109,15 +115,17 @@ const INDICATOR_ORDER: IndicatorId[] = [
 
 type IndicatorGroup = 'peru' | 'sectors' | 'markets' | 'commodities' | 'digitalAssets';
 
-const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId[] }> = {
+const getIndicatorGroups = (): Record<IndicatorGroup, { label: string; ids: IndicatorId[] }> => ({
   peru: {
-    label: 'Perú',
+    label: t('Perú', 'Peru'),
     ids: [
       'pe_tc_sbs_venta',
       'pe_ipc_var_mensual',
       'pe_ipc_var_12m',
       'pe_tasa_referencia_bcrp',
       'pe_balanza_comercial',
+      'pe_credito_privado_var12m',
+      'pe_credito_privado_saldo',
       'intl_inflacion_per',
       'pe_deuda_atendida_mef',
       'intl_pib_per_usd',
@@ -127,15 +135,15 @@ const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId
     ],
   },
   sectors: {
-    label: 'Sectores (PBI)',
+    label: t('Sectores (PBI)', 'Sectors (GDP)'),
     ids: ['pe_pbi_var', 'pe_pbi_agropecuario', 'pe_pbi_pesca', 'pe_pbi_mineria', 'pe_pbi_manufactura', 'pe_pbi_electricidad', 'pe_pbi_construccion', 'pe_pbi_comercio', 'pe_pbi_servicios'],
   },
   markets: {
-    label: 'Divisas y tasas',
+    label: t('Divisas y tasas', 'FX and rates'),
     ids: ['pe_tc_sbs_eur', 'pe_tc_brl_mensual', 'pe_tc_clp_mensual', 'intl_tc_usd_eur', 'intl_tc_usd_brl', 'intl_tasa_politica_eeuu'],
   },
   commodities: {
-    label: 'Materias primas',
+    label: t('Materias primas', 'Commodities'),
     ids: [
       'intl_com_cobre',
       'intl_com_estano',
@@ -151,27 +159,27 @@ const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId
     ],
   },
   digitalAssets: {
-    label: 'Activos digitales',
+    label: t('Activos digitales', 'Digital assets'),
     ids: ['intl_crypto_btc_usd'],
   },
-};
+});
 
 const INDICATOR_GROUP_ORDER: IndicatorGroup[] = ['peru', 'sectors', 'markets', 'commodities', 'digitalAssets'];
 
-const COMMODITY_SECTION_STARTS: Partial<Record<IndicatorId, string>> = {
-  intl_com_cobre: 'Metales industriales',
-  intl_com_oro: 'Metales preciosos',
-  intl_com_petroleo_wti: 'Energía',
-  intl_com_cafe_arabica: 'Agro y pesca',
-};
+const getCommoditySectionStarts = (): Partial<Record<IndicatorId, string>> => ({
+  intl_com_cobre: t('Metales industriales', 'Industrial metals'),
+  intl_com_oro: t('Metales preciosos', 'Precious metals'),
+  intl_com_petroleo_wti: t('Energía', 'Energy'),
+  intl_com_cafe_arabica: t('Agro y pesca', 'Agriculture and fishing'),
+});
 
 type View = 'indicadores' | 'estadisticas' | 'proyecciones' | 'noticias';
 
-const VIEWS: { id: View; label: string }[] = [
-  { id: 'indicadores', label: 'Indicadores' },
-  { id: 'proyecciones', label: 'Proyecciones' },
-  { id: 'estadisticas', label: 'Estadísticas' },
-  { id: 'noticias', label: 'Noticias' },
+const getViews = () => [
+  { id: 'indicadores', label: t('Indicadores', 'Indicators') },
+  { id: 'proyecciones', label: t('Proyecciones', 'Forecasts') },
+  { id: 'estadisticas', label: t('Estadísticas', 'Statistics') },
+  { id: 'noticias', label: t('Noticias', 'News') },
   // Los pronosticos son internos: no se publican en la version web.
 ].filter(view => !(STATIC_MODE && view.id === 'proyecciones')) as { id: View; label: string }[];
 
@@ -197,7 +205,7 @@ function LicenseAlerts({ indicators }: { indicators: IndicatorData[] }) {
   if (!restricted.length) return null;
   return (
     <div className="mt-2 p-2 text-xs font-mono text-bloomberg-red border-l-4 border-bloomberg-red bg-bloomberg-bg/50">
-      <strong>Licencias restringidas:</strong> {restricted.length} indicador(es) con licencia limitada. Ver documento.
+      <strong>{t('Licencias restringidas', 'Restricted licenses')}:</strong> {t(`${restricted.length} indicador(es) con licencia limitada. Ver documento.`, `${restricted.length} indicator(s) with a limited license. See document.`)}
     </div>
   );
 }
@@ -209,43 +217,43 @@ function StatisticsView({ indicators }: { indicators: IndicatorData[] }) {
   return (
     <div className="flex-1 overflow-y-auto p-2">
       <div className="grid grid-cols-12 gap-2">
-        <Panel title="Indicadores cargados" className="col-span-12 sm:col-span-4">
+        <Panel title={t("Indicadores cargados", "Indicators loaded")} className="col-span-12 sm:col-span-4">
           <div className="metric-value text-2xl">{indicators.length}</div>
-          <div className="metric-label">series con datos</div>
+          <div className="metric-label">{t("series con datos", "series with data")}</div>
         </Panel>
-        <Panel title="Observaciones" className="col-span-12 sm:col-span-4">
-          <div className="metric-value text-2xl">{observationCount.toLocaleString('es-PE')}</div>
-          <div className="metric-label">puntos disponibles</div>
+        <Panel title={t("Observaciones", "Observations")} className="col-span-12 sm:col-span-4">
+          <div className="metric-value text-2xl">{observationCount.toLocaleString(loc())}</div>
+          <div className="metric-label">{t("puntos disponibles", "data points")}</div>
         </Panel>
-        <Panel title="Fuentes" className="col-span-12 sm:col-span-4">
+        <Panel title={t("Fuentes", "Sources")} className="col-span-12 sm:col-span-4">
           <div className="metric-value text-2xl">{sourceCount}</div>
-          <div className="metric-label">instituciones distintas</div>
+          <div className="metric-label">{t("instituciones distintas", "distinct institutions")}</div>
         </Panel>
 
         <Panel
-          title="Estadísticas descriptivas por indicador"
-          subtitle="Calculadas sobre toda la serie disponible; no compara unidades distintas."
+          title={t("Estadísticas descriptivas por indicador", "Descriptive statistics by indicator")}
+          subtitle={t("Calculadas sobre toda la serie disponible; no compara unidades distintas.", "Computed over the full available series; units are not compared.")}
           className="col-span-12"
         >
           {indicators.length === 0 ? (
             <div className="py-4 text-center text-xs text-bloomberg-textMuted">
-              Esperando datos de los indicadores...
+              {t('Esperando datos de los indicadores...', 'Waiting for indicator data...')}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="data-table min-w-[1050px]">
                 <thead>
                   <tr>
-                    <th>Indicador</th>
-                    <th>Fuente</th>
-                    <th>Frecuencia</th>
+                    <th>{t('Indicador', 'Indicator')}</th>
+                    <th>{t('Fuente', 'Source')}</th>
+                    <th>{t('Frecuencia', 'Frequency')}</th>
                     <th className="text-right">N</th>
-                    <th className="text-right">Último valor</th>
-                    <th>Fecha</th>
-                    <th className="text-right">Mínimo</th>
-                    <th className="text-right">Máximo</th>
-                    <th className="text-right">Promedio</th>
-                    <th className="text-right">Cambio vs. anterior</th>
+                    <th className="text-right">{t('Último valor', 'Latest value')}</th>
+                    <th>{t('Fecha', 'Date')}</th>
+                    <th className="text-right">{t('Mínimo', 'Minimum')}</th>
+                    <th className="text-right">{t('Máximo', 'Maximum')}</th>
+                    <th className="text-right">{t('Promedio', 'Average')}</th>
+                    <th className="text-right">{t('Cambio vs. anterior', 'Change vs. previous')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -269,10 +277,10 @@ function StatisticsView({ indicators }: { indicators: IndicatorData[] }) {
 
                     return (
                       <tr key={indicator.meta.id}>
-                        <td>{INDICATOR_CONFIG[indicator.meta.id].shortName}</td>
+                        <td>{shortName(indicator.meta.id)}</td>
                         <td>{indicator.meta.source}</td>
-                        <td>{indicator.meta.frequency}</td>
-                        <td className="text-right tabular-nums">{count.toLocaleString('es-PE')}</td>
+                        <td>{frequencyLabel(indicator.meta.frequency)}</td>
+                        <td className="text-right tabular-nums">{count.toLocaleString(loc())}</td>
                         <td className="text-right tabular-nums">
                           {latest === undefined ? '—' : formatNumber(latest, indicator.meta.unit)}
                         </td>
@@ -311,6 +319,9 @@ export function Dashboard() {
   const [indicators, setIndicators] = useState<Map<IndicatorId, IndicatorData>>(new Map());
   const [selectedId, setSelectedId] = useState<IndicatorId>(INDICATOR_ORDER[0]);
   const [chartRange, setChartRange] = useState<EChartsRange>('5A');
+  const INDICATOR_GROUPS = getIndicatorGroups();
+  const COMMODITY_SECTION_STARTS = getCommoditySectionStarts();
+  const VIEWS = getViews();
 
   // Manejo de accesos directos teclado Bloomberg-style
   useEffect(() => {
@@ -380,13 +391,26 @@ export function Dashboard() {
           <a
             href="/"
             className="flex items-center gap-2 text-sm font-mono text-bloomberg-text hover:text-bloomberg-accent"
-            aria-label="Volver a finKO, página principal"
+            aria-label={t('Volver a finKO, página principal', 'Back to finKO home page')}
           >
             <span aria-hidden="true">←</span>
             <span className="font-semibold">finKO</span>
-            <span className="text-bloomberg-textMuted hidden sm:inline">· volver al estado de las fuentes</span>
+            <span className="text-bloomberg-textMuted hidden sm:inline">{t("· volver al estado de las fuentes", "· back to source status")}</span>
           </a>
-          <span className="text-xs font-mono text-bloomberg-textMuted hidden md:inline">Dashboard de indicadores</span>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono text-bloomberg-textMuted hidden md:inline">{t('Dashboard de indicadores', 'Indicators dashboard')}</span>
+            <div className="flex items-center gap-1 text-xs font-mono" role="group" aria-label={t('Idioma', 'Language')}>
+              {(['es', 'en'] as const).map(code =>
+                getLang() === code ? (
+                  <span key={code} aria-current="true" className="px-1.5 py-0.5 border border-bloomberg-accent text-bloomberg-accent">{code.toUpperCase()}</span>
+                ) : (
+                  <button key={code} type="button" onClick={() => setLang(code)} className="px-1.5 py-0.5 border border-bloomberg-border text-bloomberg-textMuted hover:text-bloomberg-text" aria-label={code === 'en' ? 'View in English' : 'Ver en español'}>
+                    {code.toUpperCase()}
+                  </button>
+                ),
+              )}
+            </div>
+          </div>
         </header>
       )}
       <div className="flex items-center gap-1 px-2 pt-2">
@@ -470,13 +494,13 @@ export function Dashboard() {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">{config.emoji}</span>
-                  <h3 className="panel-title">{config.shortName}</h3>
+                  <h3 className="panel-title">{shortName(indicator.meta.id)}</h3>
                   <span className={`text-xs font-mono ${trendClass}`}>{trendArrow} {trendPct}</span>
                 </div>
-                <span className="text-xs text-bloomberg-textMuted font-mono text-right" title={`Frecuencia ${indicator.meta.frequency}`}>
-                  {latest ? formatPeriod(latest.date, indicator.meta.frequency) : indicator.meta.frequency}
+                <span className="text-xs text-bloomberg-textMuted font-mono text-right" title={`${t('Frecuencia', 'Frequency')} ${frequencyLabel(indicator.meta.frequency)}`}>
+                  {latest ? formatPeriod(latest.date, indicator.meta.frequency) : frequencyLabel(indicator.meta.frequency)}
                   {indicator.freshness?.status === 'stale' && (
-                    <span className="ml-1 text-bloomberg-red" title={`El dato más reciente tiene ${indicator.freshness.age_days} días`}>· atrasado</span>
+                    <span className="ml-1 text-bloomberg-red" title={t(`El dato más reciente tiene ${indicator.freshness.age_days} días`, `The latest data point is ${indicator.freshness.age_days} days old`)}>· {t('atrasado', 'stale')}</span>
                   )}
                 </span>
               </div>
@@ -484,7 +508,7 @@ export function Dashboard() {
               {latest && (
                 <MetricCard
                   value={formatNumber(latest.value, indicator.meta.unit)}
-                  unit={indicator.meta.unit}
+                  unit={unitLabel(indicator.meta.unit)}
                   trendClass={trendClass}
                   sparklineData={data.slice(-30).map(d => d.value)}
                 />
@@ -506,7 +530,7 @@ export function Dashboard() {
 
               {indicator.attribution && (
                 <p className="mt-1 text-[10px] font-mono text-bloomberg-textMuted">
-                  Fuente:{' '}
+                  {t('Fuente', 'Source')}:{' '}
                   {indicator.attribution.source_url ? (
                     <a href={indicator.attribution.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-bloomberg-accent" onClick={e => e.stopPropagation()}>
                       {indicator.attribution.source_name}
@@ -528,12 +552,12 @@ export function Dashboard() {
                   formatDate={(date: string) => formatPeriod(date, indicator.meta.frequency)}
                 />
                 <div className="mt-2 flex gap-2 text-xs">
-                  <button onClick={() => exportCSV(indicator)} className="text-bloomberg-textMuted hover:text-bloomberg-accent" title="Exportar CSV">
+                  <button onClick={() => exportCSV(indicator)} className="text-bloomberg-textMuted hover:text-bloomberg-accent" title={t("Exportar CSV", "Export CSV")}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15l3-3L9 6l-3 3" />
                     </svg>
                   </button>
-                  <button onClick={() => exportPDF(indicator)} className="text-bloomberg-textMuted hover:text-bloomberg-accent" title="Exportar PNG">
+                  <button onClick={() => exportPDF(indicator)} className="text-bloomberg-textMuted hover:text-bloomberg-accent" title={t("Exportar PNG", "Export PNG")}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
@@ -560,19 +584,19 @@ export function Dashboard() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
         >
           <div className="w-full max-w-sm border border-bloomberg-border bg-bloomberg-panel p-4 font-mono text-sm">
-            <h2 id="shortcuts-title" className="mb-3 text-bloomberg-accent">Atajos del teclado</h2>
+            <h2 id="shortcuts-title" className="mb-3 text-bloomberg-accent">{t("Atajos del teclado", "Keyboard shortcuts")}</h2>
             <ul className="space-y-2 text-bloomberg-textMuted">
-              <li>F1 — Mostrar ayuda</li>
-              <li>F2 — Cambiar vista</li>
-              <li>F4 — Exportar indicador seleccionado a CSV</li>
-              <li>Esc — Cerrar ayuda</li>
+              <li>F1 — {t('Mostrar ayuda', 'Show help')}</li>
+              <li>F2 — {t('Cambiar vista', 'Switch view')}</li>
+              <li>F4 — {t('Exportar indicador seleccionado a CSV', 'Export selected indicator to CSV')}</li>
+              <li>Esc — {t('Cerrar ayuda', 'Close help')}</li>
             </ul>
             <button
               type="button"
               onClick={() => setShowHelp(false)}
               className="mt-4 border border-bloomberg-border px-3 py-1 text-bloomberg-text hover:text-bloomberg-accent"
             >
-              Cerrar
+              {t('Cerrar', 'Close')}
             </button>
           </div>
         </div>

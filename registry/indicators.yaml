@@ -157,6 +157,32 @@ indicators:
   status: verified
   unit: '%'
   verified_title: Tasas de interés - Tasa de Referencia de la Política Monetaria
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_credito_privado_var12m
+  lookback_days: 1095
+  name: Crédito al sector privado - sociedades de depósito (variación % 12 meses)
+  notes: Saldo a fin de mes, a tipo de cambio constante. Incluye bancos, financieras, cajas y cooperativas supervisadas.
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN00507MM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: Crédito de las sociedades creadoras de depósito al sector privado - fin de periodo (var% 12 meses) - Total a Tipo de Cambio Constante
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_credito_privado_saldo
+  lookback_days: 1095
+  name: Crédito al sector privado - sociedades de depósito (saldo, millones S/)
+  notes: Saldo a fin de mes, a tipo de cambio constante.
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN00505MM
+  source: bcrp
+  status: verified
+  unit: millones S/
+  verified_title: Crédito de las sociedades creadoras de depósito al sector privado (fin de periodo) - Total a Tipo de Cambio Constante (millones S/)
 - combine: difference
   extractor: bcrp_json
   frequency: mensual

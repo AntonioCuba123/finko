@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_credito_privado_saldo",
+  "name": "Crédito al sector privado - sociedades de depósito (saldo, millones S/)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "millones S/",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-12-03",
+    "end": "2026-12-02"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN00505MM/json/2023-12-03/2026-12-02/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T04:22:50+00:00",
+  "sha256": "31070dcd5a7e63668dd6cf7fc86fdf32103831f0cb2fc0d483d72a265d4a0eda",
+  "generated_at": "2026-12-03T04:22:50+00:00",
+  "raw_file": "data/raw/pe_credito_privado_saldo/20261203T042249Z-page1.json",
+  "title": "Crédito de las sociedades creadoras de depósito al sector privado (fin de periodo)",
+  "series_titles": [
+    "Crédito de las sociedades creadoras de depósito al sector privado (fin de periodo) - Total a Tipo de Cambio Constante (millones S/)"
+  ],
+  "observations": 35,
+  "trimmed_trailing": 0,
+  "rows": 35,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

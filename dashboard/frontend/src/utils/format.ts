@@ -1,32 +1,35 @@
 import { IndicatorId, IndicatorFrequency } from '../types/indicators';
 import { format, formatDistanceToNow, parseISO } from 'date-fns';
-import { es } from 'date-fns/locale';
+import { enUS, es } from 'date-fns/locale';
+import { getLang, loc } from '../i18n';
+
+const dfLocale = () => (getLang() === 'en' ? enUS : es);
 
 export function formatNumber(value: number, unit: string): string {
   const abs = Math.abs(value);
 
   if (unit.includes('%')) {
     // Levels and rates: no forced "+" sign (a 4.50 % rate is not a gain).
-    return `${value.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
+    return `${value.toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
   }
 
   // Exchange rates ("PEN por USD"): three decimals, as the SBS publishes them.
   if (unit.includes(' por ')) {
     // Monedas de poco valor (peso chileno: ~0,004 soles) necesitan más decimales.
     if (Math.abs(value) > 0 && Math.abs(value) < 0.1) {
-      return value.toLocaleString('es-PE', { maximumSignificantDigits: 4 });
+      return value.toLocaleString(loc(), { maximumSignificantDigits: 4 });
     }
-    return value.toLocaleString('es-PE', { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+    return value.toLocaleString(loc(), { minimumFractionDigits: 3, maximumFractionDigits: 4 });
   }
 
   // Already in millions (trade balance): whole numbers.
   if (unit.toLowerCase().includes('millones')) {
-    return value.toLocaleString('es-PE', { maximumFractionDigits: 0 });
+    return value.toLocaleString(loc(), { maximumFractionDigits: 0 });
   }
 
   // Montos tabulares (p. ej. deuda MEF): no son una serie monetaria normalizada
   if (unit.includes('registro')) {
-    return value.toLocaleString('es-PE', { maximumFractionDigits: 2 });
+    return value.toLocaleString(loc(), { maximumFractionDigits: 2 });
   }
 
   if (unit.includes('USD') || unit.includes('PEN') || unit.includes('BRL') || unit.includes('EUR')) {
@@ -34,16 +37,16 @@ export function formatNumber(value: number, unit: string): string {
     if (abs >= 1e9) return `${(value / 1e9).toFixed(2)}B`;
     if (abs >= 1e6) return `${(value / 1e6).toFixed(2)}M`;
     if (abs >= 1e3) return `${(value / 1e3).toFixed(2)}K`;
-    return value.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return value.toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   if (unit.includes('personas')) {
     if (abs >= 1e6) return `${(value / 1e6).toFixed(1)}M`;
     if (abs >= 1e3) return `${(value / 1e3).toFixed(1)}K`;
-    return value.toLocaleString('es-PE');
+    return value.toLocaleString(loc());
   }
 
-  return value.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  return value.toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 }
 
 export function formatCompactNumber(value: number): string {
@@ -58,7 +61,7 @@ export function formatCompactNumber(value: number): string {
 export function formatDate(dateStr: string): string {
   try {
     const date = parseISO(dateStr);
-    return format(date, 'dd/MM/yyyy', { locale: es });
+    return format(date, 'dd/MM/yyyy', { locale: dfLocale() });
   } catch {
     return dateStr;
   }
@@ -68,9 +71,9 @@ export function formatDate(dateStr: string): string {
 export function formatPeriod(dateStr: string, frequency?: IndicatorFrequency): string {
   try {
     const date = parseISO(dateStr);
-    if (frequency === 'anual') return format(date, 'yyyy', { locale: es });
-    if (frequency === 'mensual') return format(date, 'MMM yyyy', { locale: es });
-    return format(date, 'd MMM yyyy', { locale: es });
+    if (frequency === 'anual') return format(date, 'yyyy', { locale: dfLocale() });
+    if (frequency === 'mensual') return format(date, 'MMM yyyy', { locale: dfLocale() });
+    return format(date, 'd MMM yyyy', { locale: dfLocale() });
   } catch {
     return dateStr;
   }
@@ -79,7 +82,7 @@ export function formatPeriod(dateStr: string, frequency?: IndicatorFrequency): s
 export function formatDateTime(dateStr: string): string {
   try {
     const date = parseISO(dateStr);
-    return format(date, 'dd/MM/yyyy HH:mm', { locale: es });
+    return format(date, 'dd/MM/yyyy HH:mm', { locale: dfLocale() });
   } catch {
     return dateStr;
   }
@@ -88,7 +91,7 @@ export function formatDateTime(dateStr: string): string {
 export function formatRelativeTime(dateStr: string): string {
   try {
     const date = parseISO(dateStr);
-    return formatDistanceToNow(date, { addSuffix: true, locale: es });
+    return formatDistanceToNow(date, { addSuffix: true, locale: dfLocale() });
   } catch {
     return dateStr;
   }
@@ -137,6 +140,8 @@ export const INDICATOR_CONFIG: Record<IndicatorId, {
   pe_ipc_var_12m: { emoji: '📈', shortName: 'IPC 12M', color: 'bloomberg-green', trendPreference: 'lower' },
   pe_tasa_referencia_bcrp: { emoji: '🏛️', shortName: 'Tasa BCRP', color: 'bloomberg-red', trendPreference: 'neutral' },
   pe_balanza_comercial: { emoji: '🚢', shortName: 'Balanza comercial', color: 'bloomberg-green', trendPreference: 'higher' },
+  pe_credito_privado_var12m: { emoji: '🏦', shortName: 'Crédito privado (12m)', color: 'bloomberg-accent', trendPreference: 'neutral' },
+  pe_credito_privado_saldo: { emoji: '💳', shortName: 'Crédito privado (saldo)', color: 'bloomberg-accent', trendPreference: 'neutral' },
   pe_pbi_var: { emoji: '📊', shortName: 'PBI total', color: 'bloomberg-green' },
   pe_pbi_agropecuario: { emoji: '🌾', shortName: 'Agropecuario', color: 'bloomberg-green' },
   pe_pbi_pesca: { emoji: '🐟', shortName: 'Pesca', color: 'bloomberg-green' },
@@ -176,4 +181,40 @@ export function getFrequencyRefreshMs(freq: IndicatorFrequency): number {
     case 'anual': return 60 * 60 * 1000; // 1 hour
     case 'irregular': return 15 * 60 * 1000; // 15 min
   }
+}
+// Nombres cortos en inglés (el catálogo y sus fuentes están en español).
+const SHORT_EN: Partial<Record<IndicatorId, string>> = {
+  pe_tc_sbs_eur: 'Euro FX', pe_tc_brl_mensual: 'Real FX', pe_tc_clp_mensual: 'Chilean peso FX', pe_tc_sbs_venta: 'SBS USD FX',
+  pe_ipc_var_mensual: 'CPI monthly', pe_ipc_var_12m: 'CPI 12M', pe_tasa_referencia_bcrp: 'BCRP policy rate',
+  pe_balanza_comercial: 'Trade balance', pe_credito_privado_var12m: 'Private credit (12m)', pe_credito_privado_saldo: 'Private credit (stock)',
+  pe_pbi_var: 'Total GDP', pe_pbi_agropecuario: 'Agriculture', pe_pbi_pesca: 'Fishing', pe_pbi_mineria: 'Mining & hydrocarbons',
+  pe_pbi_manufactura: 'Manufacturing', pe_pbi_electricidad: 'Electricity & water', pe_pbi_construccion: 'Construction',
+  pe_pbi_comercio: 'Retail & trade', pe_pbi_servicios: 'Other services', pe_deuda_atendida_mef: 'MEF debt',
+  intl_pib_per_usd: 'GDP USD', intl_poblacion_per: 'Population', intl_pib_per_crecimiento: 'GDP growth',
+  intl_tasa_politica_eeuu: 'Fed rate', intl_inflacion_per: 'Annual inflation (WB)', intl_agricultura_per: 'Agriculture',
+  intl_com_cobre: 'Copper', intl_com_estano: 'Tin', intl_com_oro: 'Gold', intl_com_plata: 'Silver', intl_com_plomo: 'Lead',
+  intl_com_niquel: 'Nickel', intl_com_cafe_arabica: 'Arabica coffee', intl_com_cacao: 'Cocoa', intl_com_harina_pescado: 'Fishmeal',
+};
+
+export function shortName(id: IndicatorId): string {
+  return getLang() === 'en' ? (SHORT_EN[id] ?? INDICATOR_CONFIG[id].shortName) : INDICATOR_CONFIG[id].shortName;
+}
+
+const UNIT_EN: Record<string, string> = {
+  'PEN por USD': 'PEN per USD', 'PEN por EUR': 'PEN per EUR', 'PEN por BRL': 'PEN per BRL', 'PEN por CLP': 'PEN per CLP',
+  'USD por EUR': 'USD per EUR', 'USD por BRL': 'USD per BRL', 'millones US$': 'US$ million', 'millones S/': 'S/ million',
+  'USD corrientes': 'current USD', personas: 'people', '% del PIB': '% of GDP',
+  'USD por tonelada métrica': 'USD per metric ton', 'USD por onza troy': 'USD per troy ounce', 'USD por barril': 'USD per barrel',
+  'USD por kilogramo': 'USD per kilogram',
+};
+
+/** Unidad para mostrar; la lógica de formato sigue usando la unidad original en español. */
+export function unitLabel(unit: string): string {
+  return getLang() === 'en' ? (UNIT_EN[unit] ?? unit) : unit;
+}
+
+const FREQ_EN: Record<string, string> = { diaria: 'daily', mensual: 'monthly', anual: 'annual', irregular: 'irregular' };
+
+export function frequencyLabel(freq: string): string {
+  return getLang() === 'en' ? (FREQ_EN[freq] ?? freq) : freq;
 }

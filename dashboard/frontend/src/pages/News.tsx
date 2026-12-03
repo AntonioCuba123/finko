@@ -2,27 +2,28 @@ import { useEffect, useState } from 'react';
 import { STATIC_MODE, dataUrl } from '../staticMode';
 import { Panel } from '../components/Panel';
 import type { NewsResponse, NewsTopic } from '../types/news';
+import { loc, t } from '../i18n';
 
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
 
-const TOPICS: { id: NewsTopic; label: string }[] = [
-  { id: 'peru', label: 'Perú' },
-  { id: 'markets', label: 'Divisas y tasas' },
-  { id: 'industrial-metals', label: 'Metales industriales' },
-  { id: 'precious-metals', label: 'Metales preciosos' },
-  { id: 'energy', label: 'Energía' },
-  { id: 'agriculture-fishing', label: 'Agro y pesca' },
+const getTopics = (): { id: NewsTopic; label: string }[] => [
+  { id: 'peru', label: t('Perú', 'Peru') },
+  { id: 'markets', label: t('Divisas y tasas', 'FX and rates') },
+  { id: 'industrial-metals', label: t('Metales industriales', 'Industrial metals') },
+  { id: 'precious-metals', label: t('Metales preciosos', 'Precious metals') },
+  { id: 'energy', label: t('Energía', 'Energy') },
+  { id: 'agriculture-fishing', label: t('Agro y pesca', 'Agriculture and fishing') },
 ];
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'Error desconocido al consultar noticias.';
+  return error instanceof Error ? error.message : t('Error desconocido al consultar noticias.', 'Unknown error while fetching news.');
 }
 
 function formatDate(value: string | null | undefined): string {
-  if (!value) return 'Fecha no disponible';
+  if (!value) return t('Fecha no disponible', 'Date not available');
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Fecha no disponible';
-  return new Intl.DateTimeFormat('es-PE', {
+  if (Number.isNaN(date.getTime())) return t('Fecha no disponible', 'Date not available');
+  return new Intl.DateTimeFormat(loc(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date);
@@ -52,10 +53,10 @@ export function News() {
         const result = await fetch(url, {
           signal: requestController.signal,
         });
-        if (!result.ok && STATIC_MODE) throw new Error('Noticias no disponibles en este momento.');
+        if (!result.ok && STATIC_MODE) throw new Error(t('Noticias no disponibles en este momento.', 'News is not available right now.'));
         if (!result.ok) {
           const payload = await result.json() as { detail?: string };
-          throw new Error(payload.detail ?? 'No se pudieron consultar noticias.');
+          throw new Error(payload.detail ?? t('No se pudieron consultar noticias.', 'Could not fetch news.'));
         }
         const payload = await result.json() as NewsResponse;
         setResponse(payload);
@@ -84,12 +85,12 @@ export function News() {
   return (
     <div className="flex-1 overflow-y-auto p-2">
       <Panel
-        title="Noticias recientes"
-        subtitle="Agregadas por GDELT; la latencia depende de la fuente y no es tiempo real garantizado."
+        title={t("Noticias recientes", "Recent news")}
+        subtitle={t("Agregadas por GDELT; la latencia depende de la fuente y no es tiempo real garantizado.", "Aggregated by GDELT; latency depends on the source and is not guaranteed real time.")}
       >
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <label htmlFor="news-topic" className="text-xs font-mono text-bloomberg-textMuted">
-            Tema
+            {t('Tema', 'Topic')}
           </label>
           <select
             id="news-topic"
@@ -97,15 +98,15 @@ export function News() {
             onChange={event => setTopic(event.target.value as NewsTopic)}
             className="border border-bloomberg-border bg-bloomberg-bg px-2 py-1 text-xs font-mono text-bloomberg-text"
           >
-            {TOPICS.map(option => (
+            {getTopics().map(option => (
               <option key={option.id} value={option.id}>{option.label}</option>
             ))}
           </select>
           <span className="text-[10px] font-mono text-bloomberg-textMuted">
-            Consulta automática cada 10 minutos
+            {t('Consulta automática cada 10 minutos', 'Refreshes every 10 minutes')}
           </span>
           {loading && currentResponse && (
-            <span className="text-[10px] font-mono text-bloomberg-accent">Actualizando…</span>
+            <span className="text-[10px] font-mono text-bloomberg-accent">{t('Actualizando…', 'Updating…')}</span>
           )}
         </div>
 
@@ -118,7 +119,7 @@ export function News() {
                 onClick={() => setRetry(value => value + 1)}
                 className="border border-bloomberg-red px-2 py-1 text-xs hover:bg-bloomberg-red/10"
               >
-                Reintentar
+                {t('Reintentar', 'Retry')}
               </button>
             )}
           </div>
@@ -126,32 +127,32 @@ export function News() {
 
         {currentResponse?.stale && (
           <div className="mb-3 border-l-2 border-bloomberg-accent px-3 py-2 text-xs text-bloomberg-accent">
-            Mostrando datos guardados; la última consulta al proveedor fue {formatDate(currentResponse.fetched_at)}.
+            {t('Mostrando datos guardados; la última consulta al proveedor fue', 'Showing saved data; the provider was last queried on')} {formatDate(currentResponse.fetched_at)}.
           </div>
         )}
 
         {!currentResponse && loading && (
           <div className="py-8 text-center text-xs text-bloomberg-textMuted">
-            Consultando noticias recientes...
+            {t('Consultando noticias recientes...', 'Fetching recent news...')}
           </div>
         )}
 
         {!currentResponse && !loading && !error && (
           <div className="py-8 text-center text-xs text-bloomberg-textMuted">
-            No hay noticias disponibles para este tema.
+            {t('No hay noticias disponibles para este tema.', 'No news available for this topic.')}
           </div>
         )}
 
         {currentResponse && currentResponse.articles.length === 0 && (
           <div className="py-8 text-center text-xs text-bloomberg-textMuted">
-            No se encontraron artículos para este tema en las últimas 24 horas.
+            {t('No se encontraron artículos para este tema en las últimas 24 horas.', 'No articles found for this topic in the last 24 hours.')}
           </div>
         )}
 
         {currentResponse && currentResponse.articles.length > 0 && (
           <>
             <div className="mb-2 text-[10px] font-mono text-bloomberg-textMuted">
-              Última consulta: {formatDate(currentResponse.fetched_at)}
+              {t('Última consulta', 'Last checked')}: {formatDate(currentResponse.fetched_at)}
             </div>
             <div className="space-y-2">
               {currentResponse.articles.map((article, index) => (

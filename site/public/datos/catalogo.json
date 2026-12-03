@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T02:45:42+00:00",
+  "generado": "2026-12-03T04:28:24+00:00",
   "descripcion": "Series económicas de Perú y de contraste internacional que sigue finKO. Solo fuentes cuya licencia permite redistribuir citando.",
   "archivos": {
     "csv": "https://finko.fyi/datos/finko-indicadores.csv",
@@ -224,6 +224,38 @@
       "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
       "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Tasa de referencia de la política monetaria - BCRP (%)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_credito_privado_var12m",
+      "nombre": "Crédito al sector privado - sociedades de depósito (variación % 12 meses)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN00507MM",
+      "desde": "2023-12-01",
+      "hasta": "2026-10-01",
+      "observaciones": 35,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Crédito al sector privado - sociedades de depósito (variación % 12 meses)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_credito_privado_saldo",
+      "nombre": "Crédito al sector privado - sociedades de depósito (saldo, millones S/)",
+      "unidad": "millones S/",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN00505MM",
+      "desde": "2023-12-01",
+      "hasta": "2026-10-01",
+      "observaciones": 35,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Crédito al sector privado - sociedades de depósito (saldo, millones S/)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "pe_balanza_comercial",

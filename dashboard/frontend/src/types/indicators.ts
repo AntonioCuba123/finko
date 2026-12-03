@@ -7,6 +7,8 @@ export type IndicatorId =
   | 'pe_ipc_var_12m'
   | 'pe_tasa_referencia_bcrp'
   | 'pe_balanza_comercial'
+  | 'pe_credito_privado_var12m'
+  | 'pe_credito_privado_saldo'
   | 'pe_pbi_var'
   | 'pe_pbi_agropecuario'
   | 'pe_pbi_pesca'

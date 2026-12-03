@@ -12,9 +12,9 @@
 <header><a href="/" class="logo">fin<span>KO</span></a> <a href="/">← volver a finko.fyi</a></header>
 <main>
 <h1>Datos abiertos</h1>
-<p>35 series económicas de Perú y de contraste internacional, en un solo archivo.
+<p>37 series económicas de Perú y de contraste internacional, en un solo archivo.
 Solo publicamos fuentes cuya licencia permite redistribuir citando. Se actualiza cada hora.
-Última generación: 2026-12-03T02:45:42+00:00.</p>
+Última generación: 2026-12-03T04:28:24+00:00.</p>
 <ul class="files">
 <li><a href="/datos/finko-indicadores.csv" download>finko-indicadores.csv</a> para Excel o Google Sheets</li>
 <li><a href="/datos/finko-indicadores.parquet" download>finko-indicadores.parquet</a> para pandas, polars o R</li>
@@ -44,6 +44,8 @@ df[df.serie_id == "pe_tc_sbs_venta"].plot(x="fecha", y="valor")</code></pre>
 <tr><td><code>pe_pbi_comercio</code><br>PBI por sectores - Comercio (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
 <tr><td><code>pe_pbi_servicios</code><br>PBI por sectores - Otros servicios (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
 <tr><td><code>pe_tasa_referencia_bcrp</code><br>Tasa de referencia de la política monetaria - BCRP (%)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>diaria</td><td>2023-12-04 a 2026-12-02</td><td class="n">740</td></tr>
+<tr><td><code>pe_credito_privado_var12m</code><br>Crédito al sector privado - sociedades de depósito (variación % 12 meses)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
+<tr><td><code>pe_credito_privado_saldo</code><br>Crédito al sector privado - sociedades de depósito (saldo, millones S/)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
 <tr><td><code>pe_balanza_comercial</code><br>Balanza comercial - exportaciones menos importaciones FOB (millones US$)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
 <tr><td><code>pe_tc_sbs_venta</code><br>Tipo de cambio venta - Sistema bancario SBS (PEN por USD)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>diaria</td><td>2025-11-03 a 2026-12-01</td><td class="n">266</td></tr>
 <tr><td><code>pe_ipc_var_mensual</code><br>Inflación Lima Metropolitana (variación % mensual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
