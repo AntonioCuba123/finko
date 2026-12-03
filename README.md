@@ -1,5 +1,7 @@
 # finKO
 
+[![mcptry](https://mcptry.com/badge/fyi.finko/finko)](https://mcptry.com/servers/fyi.finko/finko)
+
 Radar público de las APIs financieras abiertas de Perú y la región: **https://finko.fyi**
 
 Cada hora revisa si las fuentes responden (BCRP, SBS, SMV, MEF, Banco Mundial, FMI, bancos
