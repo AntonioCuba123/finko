@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AsciiWave } from "./ascii-wave";
 import { formatDateTime, formatTime, useStatus, type Change } from "@/lib/status";
 import { motionAllowed } from "@/lib/motion";
+import { locale, t } from "@/lib/i18n";
 
 function AnimatedCounter({ end, suffix = "" }: { end: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -36,7 +37,7 @@ function AnimatedCounter({ end, suffix = "" }: { end: number; suffix?: string })
 
   return (
     <div ref={ref} className="font-mono text-4xl lg:text-6xl font-semibold tracking-tight">
-      {count.toLocaleString("es-PE")}
+      {count.toLocaleString(locale())}
       {suffix}
     </div>
   );
@@ -51,7 +52,7 @@ function ChangeLine({ change }: { change: Change }) {
       </time>
       <span className="text-foreground">{change.name}</span>
       <span className={recovered ? "state-ok" : "state-fail"}>
-        {recovered ? "Volvió" : "Dejó de responder"}
+        {recovered ? t("Volvió", "Back") : t("Dejó de responder", "Stopped responding")}
       </span>
     </li>
   );
@@ -65,10 +66,10 @@ export function MetricsSection() {
 
   const metrics = summary
     ? [
-        { value: summary.monitored, label: "Fuentes con prueba automática", sublabel: "Consulta anónima, sin clave" },
-        { value: summary.responding, label: "Responden en el último chequeo", sublabel: `de ${summary.monitored} con prueba` },
-        { value: summary.no_key, label: "Sin clave ni cuenta", sublabel: `de ${summary.sources} en el catálogo` },
-        { value: data.changes.length, label: "Cambios confirmados", sublabel: "Caídas y regresos registrados" },
+        { value: summary.monitored, label: t("Fuentes con prueba automática", "Sources with automatic checks"), sublabel: t("Consulta anónima, sin clave", "Anonymous request, no key") },
+        { value: summary.responding, label: t("Responden en el último chequeo", "Responded in the last check"), sublabel: t(`de ${summary.monitored} con prueba`, `of ${summary.monitored} checked`) },
+        { value: summary.no_key, label: t("Sin clave ni cuenta", "No key or account"), sublabel: t(`de ${summary.sources} en el catálogo`, `of ${summary.sources} in the catalog`) },
+        { value: data.changes.length, label: t("Cambios confirmados", "Confirmed changes"), sublabel: t("Caídas y regresos registrados", "Recorded outages and recoveries") },
       ]
     : [];
 
@@ -81,20 +82,22 @@ export function MetricsSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
           <div className="max-w-2xl">
-            <p className="text-sm font-mono text-primary mb-3">// ESTADO EN VIVO</p>
+            <p className="text-sm font-mono text-primary mb-3">{t("// ESTADO EN VIVO", "// LIVE STATUS")}</p>
             <h2 id="fuentes-title" className="text-3xl lg:text-5xl tracking-tight text-balance mb-6">
-              Revisamos las fuentes cada hora.<br />Esta es la prueba.
+              {t("Revisamos las fuentes cada hora.", "We check the sources every hour.")}<br />{t("Esta es la prueba.", "Here is the proof.")}
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Una tarea programada consulta cada hora las fuentes con prueba automática y publica esta página. Lo
-              que ves es el resultado del último chequeo, no una promesa.
+              {t(
+                "Una tarea programada consulta cada hora las fuentes con prueba automática y publica esta página. Lo que ves es el resultado del último chequeo, no una promesa.",
+                "A scheduled job queries the checked sources every hour and publishes this page. What you see is the result of the last check, not a promise.",
+              )}
             </p>
           </div>
           {summary && (
             <div className="flex items-center gap-3 font-mono text-sm text-muted-foreground">
               <span className={`w-2 h-2 rounded-full ${allResponding ? "dot-ok" : "dot-warn"} animate-pulse`} />
               <span>
-                {summary.responding} de {summary.monitored} responden
+                {t(`${summary.responding} de ${summary.monitored} responden`, `${summary.responding} of ${summary.monitored} respond`)}
               </span>
               <span className="text-border">|</span>
               <span title={formatDateTime(summary.last_check_at)}>{formatTime(summary.last_check_at)} (Lima)</span>
@@ -104,7 +107,7 @@ export function MetricsSection() {
 
         {load.status === "error" && (
           <p className="mb-8 text-muted-foreground">
-            No se pudo cargar el estado de las fuentes. Intenta recargar la página.
+            {t("No se pudo cargar el estado de las fuentes. Intenta recargar la página.", "Could not load the source status. Try reloading the page.")}
           </p>
         )}
 
@@ -131,13 +134,16 @@ export function MetricsSection() {
         <div className="mt-12 p-6 rounded-xl bg-card border border-border card-shadow">
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <h3 className="font-mono text-sm text-muted-foreground">Historial de cambios</h3>
+            <h3 className="font-mono text-sm text-muted-foreground">{t("Historial de cambios", "Change history")}</h3>
           </div>
           <p className="text-sm text-muted-foreground mb-4">
-            Cuando un chequeo confirma que una fuente dejó de responder o volvió, queda aquí con su fecha. Por ejemplo, la caída del MEF y su regreso.
+            {t(
+              "Cuando un chequeo confirma que una fuente dejó de responder o volvió, queda aquí con su fecha. Por ejemplo, la caída del MEF y su regreso.",
+              "When a check confirms that a source stopped responding or came back, it is listed here with its date. For example, the MEF outage and its recovery.",
+            )}
           </p>
           <ol className="font-mono text-xs space-y-2 text-muted-foreground max-h-64 overflow-y-auto">
-            {data && data.changes.length === 0 && <li>Sin cambios registrados entre chequeos.</li>}
+            {data && data.changes.length === 0 && <li>{t("Sin cambios registrados entre chequeos.", "No changes recorded between checks.")}</li>}
             {data?.changes.map((change) => (
               <ChangeLine key={`${change.source_id}-${change.at}`} change={change} />
             ))}

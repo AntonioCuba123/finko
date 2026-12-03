@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { AsciiWave } from "./ascii-wave";
 import { checkRange, formatShortDate, useStatus } from "@/lib/status";
+import { t } from "@/lib/i18n";
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -14,17 +15,17 @@ export function HeroSection() {
 
   const summary = load.status === "ready" ? load.data.summary : null;
   const stats = [
-    { value: summary ? String(summary.sources) : "—", label: "fuentes en el catálogo.", caption: "CATÁLOGO" },
-    { value: summary ? String(summary.no_key) : "—", label: "sin clave ni cuenta.", caption: "ACCESO ABIERTO" },
+    { value: summary ? String(summary.sources) : "—", label: t("fuentes en el catálogo.", "sources in the catalog."), caption: t("CATÁLOGO", "CATALOG") },
+    { value: summary ? String(summary.no_key) : "—", label: t("sin clave ni cuenta.", "with no key or account."), caption: t("ACCESO ABIERTO", "OPEN ACCESS") },
     {
       value: summary ? `${summary.responding}/${summary.monitored}` : "—",
-      label: "responden en el último chequeo.",
-      caption: "PRUEBA AUTOMÁTICA",
+      label: t("responden en el último chequeo.", "responded in the last check."),
+      caption: t("PRUEBA AUTOMÁTICA", "AUTOMATIC CHECK"),
     },
     {
       value: summary ? formatShortDate(summary.last_check_at) : "—",
-      label: "fecha del último chequeo.",
-      caption: "CADA HORA",
+      label: t("fecha del último chequeo.", "date of the last check."),
+      caption: t("CADA HORA", "EVERY HOUR"),
       title: summary ? checkRange(summary) : undefined,
     },
   ];
@@ -45,15 +46,15 @@ export function HeroSection() {
             href="/desarrolladores#agentes"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
           >
-            <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary-foreground">Nuevo</span>
-            Conecta finKO a Claude, ChatGPT, Cursor y más (MCP)
+            <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary-foreground">{t("Nuevo", "New")}</span>
+            {t("Conecta finKO a Claude, ChatGPT, Cursor y más (MCP)", "Connect finKO to Claude, ChatGPT, Cursor and more (MCP)")}
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
         <div className={`flex justify-center mb-10 transition-all duration-700 ${fade}`}>
           <p className="font-mono text-xs sm:text-sm text-primary text-center">
-            // Para fintechs y equipos de producto que integran datos financieros públicos
+            {t("// Para fintechs y equipos de producto que integran datos financieros públicos", "// For fintechs and product teams that integrate public financial data")}
           </p>
         </div>
 
@@ -61,14 +62,15 @@ export function HeroSection() {
           <h1
             className={`text-5xl md:text-7xl tracking-tight leading-[0.95] mb-8 transition-all duration-700 delay-100 ${fade}`}
           >
-            <span className="text-balance">Tu API pública no te va a avisar</span>{" "}
-            <span className="glitch text-primary" data-text="cuando falle.">cuando falle.</span>
+            <span className="text-balance">{t("Tu API pública no te va a avisar", "Your public API won't tell you")}</span>{" "}
+            <span className="glitch text-primary" data-text={t("cuando falle.", "when it fails.")}>{t("cuando falle.", "when it fails.")}</span>
           </h1>
 
           <p className={`text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-700 delay-200 ${fade}`}>
-            Bancos centrales, ministerios y organismos publican datos que tu producto usa todos los días.
-            Ninguno firma un contrato contigo: cuando su API cambia o deja de responder, rara vez hay aviso.
-            Nosotros las revisamos cada hora y te contamos qué cambió.
+            {t(
+              "Bancos centrales, ministerios y organismos publican datos que tu producto usa todos los días. Ninguno firma un contrato contigo: cuando su API cambia o deja de responder, rara vez hay aviso. Nosotros las revisamos cada hora y te contamos qué cambió.",
+              "Central banks, ministries and agencies publish data your product uses every day. None of them signs a contract with you: when their API changes or stops responding, there is rarely a warning. We check them every hour and tell you what changed.",
+            )}
           </p>
         </div>
 
@@ -79,7 +81,7 @@ export function HeroSection() {
             className="bg-foreground hover:bg-foreground/90 text-background px-6 h-11 text-sm font-medium group"
           >
             <a href="#alertas">
-              Recibir avisos de cambios
+              {t("Recibir avisos de cambios", "Get change alerts")}
               <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-0.5" />
             </a>
           </Button>
@@ -89,7 +91,7 @@ export function HeroSection() {
             variant="outline"
             className="h-11 px-6 text-sm font-medium border-border hover:bg-secondary/50 bg-transparent"
           >
-            <a href="#caso">Ver un caso real</a>
+            <a href="#caso">{t("Ver un caso real", "See a real case")}</a>
           </Button>
         </div>
 

@@ -12,6 +12,7 @@ import { LicensesSection } from "@/components/landing/licenses-section";
 import { DevTeaser } from "@/components/landing/dev-teaser";
 import { CtaSection } from "@/components/landing/cta-section";
 import { FooterSection } from "@/components/landing/footer-section";
+import { LangRoot } from "@/lib/i18n";
 
 // Old links (LinkedIn, MCP registry) point to /#agentes, /#metodologia or /#datos: those now live on /desarrolladores.
 const MOVED = new Set(["#agentes", "#metodologia", "#datos"]);
@@ -43,6 +44,8 @@ function Home() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Home />
+    <LangRoot>
+      <Home />
+    </LangRoot>
   </StrictMode>,
 );

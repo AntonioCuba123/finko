@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { t } from "@/lib/i18n";
 
 // The page's own data is a public JSON file: show developers how to read it.
-const codeExamples = [
+const getCodeExamples = () => [
   {
     label: "curl",
     code: `curl -s https://finko.fyi/data/status.json \\
@@ -14,10 +15,10 @@ const codeExamples = [
     code: `import httpx
 
 data = httpx.get("https://finko.fyi/data/status.json").json()
-caidas = [s["name"] for s in data["sources"]
+${t("caidas", "down")} = [s["name"] for s in data["sources"]
           if s.get("state") in ("caido", "caida_oficial")]
-print(caidas or "Todas responden")`,
-    output: `Todas responden`,
+print(${t("caidas", "down")} or "${t("Todas responden", "All responding")}")`,
+    output: t("Todas responden", "All responding"),
   },
   {
     label: "Node",
@@ -25,23 +26,23 @@ print(caidas or "Todas responden")`,
 const { summary, changes } = await res.json()
 
 console.log(summary.responding, "/", summary.monitored)
-console.log(changes[0]) // último cambio confirmado`,
+console.log(changes[0]) // ${t("último cambio confirmado", "latest confirmed change")}`,
     output: `31 / 32`,
   },
 ];
 
-const features = [
-  { title: "Sin clave", description: "Un archivo JSON público. No hay registro ni cupo que administrar." },
-  { title: "Se actualiza cada hora", description: "Es el mismo archivo que alimenta la portada, con la fecha de cada chequeo." },
-  { title: "Estados explicados", description: "Cada fuente trae su estado (operativo, sin confirmar, caído…), el código HTTP y el tiempo de respuesta." },
-  { title: "Licencias incluidas", description: "Uso comercial, redistribución y cita de cada fuente, con el enlace al texto oficial." },
+const getFeatures = () => [
+  { title: t("Sin clave", "No key"), description: t("Un archivo JSON público. No hay registro ni cupo que administrar.", "A public JSON file. No sign-up, no quota to manage.") },
+  { title: t("Se actualiza cada hora", "Updated every hour"), description: t("Es el mismo archivo que alimenta la portada, con la fecha de cada chequeo.", "It's the same file that powers the home page, with the date of each check.") },
+  { title: t("Estados explicados", "Explained statuses"), description: t("Cada fuente trae su estado (operativo, sin confirmar, caído…), el código HTTP y el tiempo de respuesta.", "Each source includes its state (operativo = up, sin_confirmar = unconfirmed, caido = down…), the HTTP code and the response time.") },
+  { title: t("Licencias incluidas", "Licenses included"), description: t("Uso comercial, redistribución y cita de cada fuente, con el enlace al texto oficial.", "Commercial use, redistribution and attribution for each source, with a link to the official text.") },
   {
-    title: "Listo para agentes de IA",
-    description: "Servidor MCP en finko.fyi/mcp, API REST con OpenAPI y llms.txt. Más abajo, cómo conectarlo.",
+    title: t("Listo para agentes de IA", "Ready for AI agents"),
+    description: t("Servidor MCP en finko.fyi/mcp, API REST con OpenAPI y llms.txt. Más abajo, cómo conectarlo.", "MCP server at finko.fyi/mcp, REST API with OpenAPI and llms.txt. How to connect it, below."),
   },
   {
-    title: "Series para descargar",
-    description: "Tipo de cambio, inflación, PBI y materias primas en CSV y Parquet, con un notebook de ejemplo para Colab o Jupyter.",
+    title: t("Series para descargar", "Downloadable series"),
+    description: t("Tipo de cambio, inflación, PBI y materias primas en CSV y Parquet, con un notebook de ejemplo para Colab o Jupyter.", "Exchange rates, inflation, GDP and commodities in CSV and Parquet, with a sample notebook for Colab or Jupyter."),
   },
 ];
 
@@ -54,6 +55,8 @@ function highlightSyntax(line: string): string {
 }
 
 export function DevelopersSection() {
+  const codeExamples = getCodeExamples();
+  const features = getFeatures();
   const [activeTab, setActiveTab] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -72,13 +75,15 @@ export function DevelopersSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           <div>
-            <p className="text-sm font-mono text-primary mb-3">// PARA DESARROLLADORES</p>
+            <p className="text-sm font-mono text-primary mb-3">{t("// PARA DESARROLLADORES", "// FOR DEVELOPERS")}</p>
             <h2 id="datos-title" className="text-3xl lg:text-5xl tracking-tight mb-6 text-balance">
-              El radar completo<br />es un JSON abierto.
+              {t("El radar completo", "The whole radar")}<br />{t("es un JSON abierto.", "is an open JSON file.")}
             </h2>
             <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
-              Todo lo que ves arriba sale de un solo archivo. Léelo desde tu servidor, tu terminal o el navegador y úsalo para
-              tus propias alertas.
+              {t(
+                "Todo lo que ves arriba sale de un solo archivo. Léelo desde tu servidor, tu terminal o el navegador y úsalo para tus propias alertas.",
+                "Everything on the home page comes from a single file. Read it from your server, your terminal or the browser and use it for your own alerts.",
+              )}
             </p>
 
             <div className="grid gap-6">
@@ -96,7 +101,7 @@ export function DevelopersSection() {
 
           <div className="lg:sticky lg:top-32">
             <div className="rounded-xl overflow-hidden bg-card border border-border card-shadow">
-              <div className="flex items-center gap-1 p-2 border-b border-border bg-secondary/30" role="tablist" aria-label="Ejemplos">
+              <div className="flex items-center gap-1 p-2 border-b border-border bg-secondary/30" role="tablist" aria-label={t("Ejemplos", "Examples")}>
                 {codeExamples.map((example, idx) => (
                   <button
                     key={example.label}
@@ -116,7 +121,7 @@ export function DevelopersSection() {
                   type="button"
                   onClick={handleCopy}
                   className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="Copiar código"
+                  aria-label={t("Copiar código", "Copy code")}
                 >
                   {copied ? <Check className="w-4 h-4 state-ok" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -139,7 +144,7 @@ export function DevelopersSection() {
               <div className="border-t border-border p-4 bg-secondary/20">
                 <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground mb-2">
                   <span className="state-ok">$</span>
-                  <span>salida de ejemplo</span>
+                  <span>{t("salida de ejemplo", "sample output")}</span>
                 </div>
                 <div className="text-xs font-mono text-muted-foreground/60">{codeExamples[activeTab].output}</div>
               </div>
@@ -147,11 +152,11 @@ export function DevelopersSection() {
 
             <div className="mt-6 flex items-center gap-4 text-sm">
               <a href="/data/status.json" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-mono">
-                Ver status.json
+                {t("Ver status.json", "View status.json")}
               </a>
               <span className="text-border">|</span>
               <a href="/datos/" className="text-muted-foreground hover:text-foreground font-mono">
-                Datos abiertos
+                {t("Datos abiertos", "Open data")}
               </a>
               <span className="text-border">|</span>
               <a href="/openapi.json" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground font-mono">
@@ -159,7 +164,7 @@ export function DevelopersSection() {
               </a>
               <span className="text-border">|</span>
               <a href="/dashboard/" className="text-muted-foreground hover:text-foreground font-mono">
-                Abrir el dashboard
+                {t("Abrir el dashboard", "Open the dashboard")}
               </a>
             </div>
           </div>

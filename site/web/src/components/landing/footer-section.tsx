@@ -1,29 +1,30 @@
 import { Logo } from "@/components/logo";
 import { useStatus } from "@/lib/status";
+import { t } from "@/lib/i18n";
 
-const footerLinks = {
-  Fuentes: [
-    { name: "Estado en vivo", href: "/#fuentes" },
-    { name: "Lista de fuentes", href: "/#lista-fuentes" },
-    { name: "Licencias", href: "/#licencias" },
-    { name: "Metodología", href: "/desarrolladores#metodologia" },
-    { name: "El caso MEF", href: "/#caso" },
+const getFooterLinks = () => ({
+  [t("Fuentes", "Sources")]: [
+    { name: t("Estado en vivo", "Live status"), href: "/#fuentes" },
+    { name: t("Lista de fuentes", "Source list"), href: "/#lista-fuentes" },
+    { name: t("Licencias", "Licenses"), href: "/#licencias" },
+    { name: t("Metodología", "Methodology"), href: "/desarrolladores#metodologia" },
+    { name: t("El caso MEF", "The MEF case"), href: "/#caso" },
   ],
-  Datos: [
+  [t("Datos", "Data")]: [
     { name: "Dashboard", href: "/dashboard/" },
-    { name: "Datos abiertos", href: "/datos/" },
-    { name: "Agentes de IA (MCP)", href: "/desarrolladores#agentes" },
+    { name: t("Datos abiertos", "Open data"), href: "/datos/" },
+    { name: t("Agentes de IA (MCP)", "AI agents (MCP)"), href: "/desarrolladores#agentes" },
     { name: "llms.txt", href: "/llms.txt", external: true },
-    { name: "Código abierto (GitHub)", href: "https://github.com/AntonioCuba123/finko", external: true },
+    { name: t("Código abierto (GitHub)", "Open source (GitHub)"), href: "https://github.com/AntonioCuba123/finko", external: true },
     { name: "status.json", href: "/data/status.json", external: true },
-    { name: "Para desarrolladores", href: "/desarrolladores#datos" },
+    { name: t("Para desarrolladores", "For developers"), href: "/desarrolladores#datos" },
   ],
   finKO: [
-    { name: "Recibir avisos", href: "/#alertas" },
+    { name: t("Recibir avisos", "Get alerts"), href: "/#alertas" },
     { name: "finko.peru@gmail.com", href: "mailto:finko.peru@gmail.com" },
   ],
-  Legal: [{ name: "Privacidad", href: "/privacidad" }],
-};
+  Legal: [{ name: t("Privacidad", "Privacy"), href: "/privacidad" }],
+});
 
 export function FooterSection() {
   const load = useStatus();
@@ -36,21 +37,24 @@ export function FooterSection() {
         <div className="py-16">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
             <div className="col-span-2">
-              <a href="/" className="inline-flex items-center mb-6 text-foreground" aria-label="finKO, inicio">
+              <a href="/" className="inline-flex items-center mb-6 text-foreground" aria-label={t("finKO, inicio", "finKO, home")}>
                 <Logo className="h-6 w-auto" />
               </a>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                Estado de las APIs financieras abiertas de Perú y la región: si responden, si piden clave y qué
-                permite su licencia.
+                {t(
+                  "Estado de las APIs financieras abiertas de Perú y la región: si responden, si piden clave y qué permite su licencia.",
+                  "Status of open financial APIs in Peru and the region: whether they respond, whether they need a key and what their license allows.",
+                )}
               </p>
               <p className="text-xs text-muted-foreground/70 leading-relaxed">
-                Información con fines informativos; no es asesoría legal ni de inversión. El estado de cada fuente
-                corresponde a la fecha de su último chequeo y no garantiza continuidad del servicio. Cada fuente se
-                rige por las condiciones de su titular.
+                {t(
+                  "Información con fines informativos; no es asesoría legal ni de inversión. El estado de cada fuente corresponde a la fecha de su último chequeo y no garantiza continuidad del servicio. Cada fuente se rige por las condiciones de su titular.",
+                  "For information purposes only; not legal or investment advice. Each source's status reflects the date of its last check and does not guarantee continuity of service. Each source is governed by its owner's terms.",
+                )}
               </p>
             </div>
 
-            {Object.entries(footerLinks).map(([title, links]) => (
+            {Object.entries(getFooterLinks()).map(([title, links]) => (
               <div key={title}>
                 <h3 className="text-sm font-medium mb-4">{title}</h3>
                 <ul className="space-y-3">
@@ -72,12 +76,12 @@ export function FooterSection() {
 
         <div className="py-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            {new Date().getFullYear()} · Un proyecto de Sinapsis Innovadora S.A.C.
+            {new Date().getFullYear()} · {t("Un proyecto de Sinapsis Innovadora S.A.C.", "A Sinapsis Innovadora S.A.C. project")}
           </p>
           {summary && (
             <a href="/#lista-fuentes" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
               <span className={`w-1.5 h-1.5 rounded-full ${allResponding ? "dot-ok" : "dot-warn"}`} />
-              {summary.responding} de {summary.monitored} fuentes responden
+              {t(`${summary.responding} de ${summary.monitored} fuentes responden`, `${summary.responding} of ${summary.monitored} sources respond`)}
             </a>
           )}
         </div>

@@ -1,4 +1,5 @@
 import { Search, X } from "lucide-react";
+import { t } from "@/lib/i18n";
 
 // Shared filter controls for the long source lists (estado y licencias).
 
@@ -32,7 +33,7 @@ export function SearchBox({ value, onChange, label }: { value: string; onChange:
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Borrar búsqueda"
+          aria-label={t("Borrar búsqueda", "Clear search")}
           className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
         >
           <X className="w-4 h-4" />
@@ -110,12 +111,12 @@ export function Pills({
 export function ResultLine({ shown, total, onReset }: { shown: number; total: number; onReset?: () => void }) {
   return (
     <p className="text-xs font-mono text-muted-foreground" aria-live="polite">
-      {shown === total ? `${total} fuentes` : `${shown} de ${total} fuentes`}
+      {shown === total ? t(`${total} fuentes`, `${total} sources`) : t(`${shown} de ${total} fuentes`, `${shown} of ${total} sources`)}
       {onReset && (
         <>
           {" · "}
           <button type="button" onClick={onReset} className="text-primary hover:underline">
-            quitar filtros
+            {t("quitar filtros", "clear filters")}
           </button>
         </>
       )}
@@ -140,7 +141,7 @@ export function ShowMore({
       onClick={onToggle}
       className="mt-6 px-6 py-3 rounded-lg border border-border text-sm font-mono hover:bg-secondary/50 transition-colors"
     >
-      {expanded ? "Ver menos" : `Ver ${hidden} más`}
+      {expanded ? t("Ver menos", "Show less") : t(`Ver ${hidden} más`, `Show ${hidden} more`)}
     </button>
   );
 }

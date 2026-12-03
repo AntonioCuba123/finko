@@ -1,9 +1,9 @@
 // Estado de las fuentes: lee /data/status.json (lo genera `python run.py site` cada hora).
 // Todo el texto de terceros se pinta como texto de React; nunca como HTML.
 import { useEffect, useState } from 'react';
+import { locale, t } from './i18n';
 
 export const STATUS_URL = '/data/status.json';
-const LOCALE = 'es-PE';
 const TIME_ZONE = 'America/Lima';
 
 export interface Check {
@@ -108,30 +108,30 @@ const validDate = (iso?: string | null) => {
 export function formatDateTime(iso?: string | null): string {
   const date = validDate(iso);
   return date
-    ? new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short', timeZone: TIME_ZONE }).format(date)
+    ? new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'short', timeZone: TIME_ZONE }).format(date)
     : '—';
 }
 
 export function formatTime(iso?: string | null): string {
   const date = validDate(iso);
-  return date ? new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short', timeZone: TIME_ZONE }).format(date) : '—';
+  return date ? new Intl.DateTimeFormat(locale(), { timeStyle: 'short', timeZone: TIME_ZONE }).format(date) : '—';
 }
 
 export function formatShortDate(iso?: string | null): string {
   const date = validDate(iso);
-  return date ? new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: TIME_ZONE }).format(date) : '—';
+  return date ? new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', timeZone: TIME_ZONE }).format(date) : '—';
 }
 
 export function relativeTime(iso?: string | null): string {
   const date = validDate(iso);
   if (!date) return '';
   const seconds = (date.getTime() - Date.now()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
+  const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
   const units: [Intl.RelativeTimeFormatUnit, number][] = [['day', 86400], ['hour', 3600], ['minute', 60]];
   for (const [unit, size] of units) {
     if (Math.abs(seconds) >= size) return rtf.format(Math.round(seconds / size), unit);
   }
-  return 'hace un momento';
+  return t('hace un momento', 'just now');
 }
 
 export type Tone = 'ok' | 'warn' | 'fail' | 'none';
@@ -139,63 +139,69 @@ export interface Health { tone: Tone; label: string }
 
 // Published state per source (src/sinapsis/site.py). Red only after two failed checks in a row:
 // a single failure stays amber ("sin confirmar") so we never accuse a provider over one blip.
-const STATE_VIEW: Record<string, Health> = {
-  senal_debil: { tone: 'warn', label: 'Señal débil' },
-  degradado: { tone: 'warn', label: 'Degradado, según el proveedor' },
-  mantenimiento: { tone: 'warn', label: 'En mantenimiento, según el proveedor' },
-  caida_oficial: { tone: 'fail', label: 'Caída informada por el proveedor' },
-  bloqueado: { tone: 'warn', label: 'Bloqueó nuestra prueba' },
-  sin_confirmar: { tone: 'warn', label: 'Falló una vez, sin confirmar' },
-  caido: { tone: 'fail', label: 'No responde (confirmado)' },
-  sin_datos_recientes: { tone: 'none', label: 'Sin datos recientes' },
-  sin_prueba: { tone: 'none', label: 'Sin prueba automática' },
-};
+const STATE_VIEW = (): Record<string, Health> => ({
+  senal_debil: { tone: 'warn', label: t('Señal débil', 'Weak signal') },
+  degradado: { tone: 'warn', label: t('Degradado, según el proveedor', 'Degraded, per the provider') },
+  mantenimiento: { tone: 'warn', label: t('En mantenimiento, según el proveedor', 'Under maintenance, per the provider') },
+  caida_oficial: { tone: 'fail', label: t('Caída informada por el proveedor', 'Outage reported by the provider') },
+  bloqueado: { tone: 'warn', label: t('Bloqueó nuestra prueba', 'Blocked our check') },
+  sin_confirmar: { tone: 'warn', label: t('Falló una vez, sin confirmar', 'Failed once, unconfirmed') },
+  caido: { tone: 'fail', label: t('No responde (confirmado)', 'Not responding (confirmed)') },
+  sin_datos_recientes: { tone: 'none', label: t('Sin datos recientes', 'No recent data') },
+  sin_prueba: { tone: 'none', label: t('Sin prueba automática', 'No automatic check') },
+});
 
 export function health(source: Source): Health {
   const check = source.last_check;
-  if (source.state && source.state !== 'operativo' && STATE_VIEW[source.state]) return STATE_VIEW[source.state];
-  if (!source.monitored || !check) return { tone: 'none', label: 'Sin prueba automática' };
-  if (!check.ok) return { tone: 'fail', label: 'Cambió o no responde' };
+  const view = STATE_VIEW();
+  if (source.state && source.state !== 'operativo' && view[source.state]) return view[source.state];
+  if (!source.monitored || !check) return { tone: 'none', label: t('Sin prueba automática', 'No automatic check') };
+  if (!check.ok) return { tone: 'fail', label: t('Cambió o no responde', 'Changed or not responding') };
   // Payment APIs need merchant credentials: an anonymous probe only shows the API answers.
   // Say what answered: a portal page loading is not an API working.
-  if (source.probe_target === 'portal') return { tone: 'ok', label: 'Portal en línea' };
-  if (source.probe_target === 'credenciales' || source.scope === 'pagos') return { tone: 'ok', label: 'API responde' };
+  if (source.probe_target === 'portal') return { tone: 'ok', label: t('Portal en línea', 'Portal online') };
+  if (source.probe_target === 'credenciales' || source.scope === 'pagos') return { tone: 'ok', label: t('API responde', 'API responds') };
   // ok with a non-200 code means the expected answer, e.g. 400 when the API requires a key.
-  return check.http === 200 ? { tone: 'ok', label: 'Responde' } : { tone: 'ok', label: 'Sin cambios' };
+  return check.http === 200 ? { tone: 'ok', label: t('Responde', 'Responds') } : { tone: 'ok', label: t('Sin cambios', 'No changes') };
 }
 
 // States published on the provider's own status page (Atlassian Statuspage).
-export const OFFICIAL_LABEL: Record<string, string> = {
-  operational: 'Operativo',
-  degraded_performance: 'Rendimiento degradado',
-  partial_outage: 'Caída parcial',
-  major_outage: 'Caída mayor',
-  under_maintenance: 'En mantenimiento',
-  not_found: 'Componente no encontrado',
+const OFFICIAL: Record<string, [string, string]> = {
+  operational: ['Operativo', 'Operational'],
+  degraded_performance: ['Rendimiento degradado', 'Degraded performance'],
+  partial_outage: ['Caída parcial', 'Partial outage'],
+  major_outage: ['Caída mayor', 'Major outage'],
+  under_maintenance: ['En mantenimiento', 'Under maintenance'],
+  not_found: ['Componente no encontrado', 'Component not found'],
 };
+
+export function officialLabel(status: string): string | undefined {
+  const pair = OFFICIAL[status];
+  return pair ? t(pair[0], pair[1]) : undefined;
+}
 
 export function checkMeta(source: Source): string {
   const check = source.last_check;
-  if (!check) return `Verificado en el corte: ${source.verified_on || 'NE'}`;
-  const expected = check.ok && check.http !== 200 ? ' esperado' : '';
+  if (!check) return `${t('Verificado en el corte', 'Verified at cutoff')}: ${source.verified_on || 'NE'}`;
+  const expected = check.ok && check.http !== 200 ? t(' esperado', ' expected') : '';
   const elapsed = check.elapsed_ms != null ? ` · ${check.elapsed_ms} ms` : '';
-  const stale = source.state === 'sin_datos_recientes' ? ' · dato antiguo' : '';
-  return `HTTP ${check.http || 'sin respuesta'}${expected}${elapsed} · ${relativeTime(check.at)}${stale}`;
+  const stale = source.state === 'sin_datos_recientes' ? t(' · dato antiguo', ' · old data') : '';
+  return `HTTP ${check.http || t('sin respuesta', 'no response')}${expected}${elapsed} · ${relativeTime(check.at)}${stale}`;
 }
 
 /** Plain-language check line for the cards; the HTTP detail lives on /desarrolladores and the API. */
 export function checkSimple(source: Source): string {
   const check = source.last_check;
-  if (!check) return 'Sin prueba automática';
-  const stale = source.state === 'sin_datos_recientes' ? ' (dato antiguo)' : '';
-  return `Revisado ${relativeTime(check.at)}${stale}`;
+  if (!check) return t('Sin prueba automática', 'No automatic check');
+  const stale = source.state === 'sin_datos_recientes' ? t(' (dato antiguo)', ' (old data)') : '';
+  return `${t('Revisado', 'Checked')} ${relativeTime(check.at)}${stale}`;
 }
 
 /** Fecha del último chequeo, con el rango si la corrida fue parcial. */
 export function checkRange(summary: StatusData['summary']): string {
   if (!summary.last_check_at) return '';
   return summary.oldest_check_at && summary.oldest_check_at !== summary.last_check_at
-    ? `Chequeos entre ${formatDateTime(summary.oldest_check_at)} y ${formatDateTime(summary.last_check_at)}`
+    ? t(`Chequeos entre ${formatDateTime(summary.oldest_check_at)} y ${formatDateTime(summary.last_check_at)}`, `Checks between ${formatDateTime(summary.oldest_check_at)} and ${formatDateTime(summary.last_check_at)}`)
     : formatDateTime(summary.last_check_at);
 }
 
