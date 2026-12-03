@@ -52,6 +52,14 @@ def drop_projections(item: dict, today: datetime | None = None) -> dict:
     year = (today or datetime.now(timezone.utc)).year
     kept = [point for point in item["data"] if int(str(point["date"])[:4]) < year]
     item["data"] = kept
+    # Freshness must describe what is published, not the dropped projections.
+    from types import SimpleNamespace
+    from models.schemas import IndicatorFrequency
+    from services.data_loader import compute_observation_freshness
+
+    points = [SimpleNamespace(date=str(point["date"])) for point in kept]
+    freshness = compute_observation_freshness(points, IndicatorFrequency(item["meta"]["frequency"]))
+    item["freshness"] = json.loads(freshness.model_dump_json())
     item["meta"]["note"] = (
         f"Solo datos hasta {year - 1}. El FMI publica proyecciones para los anos siguientes; "
         "no se muestran como datos observados."

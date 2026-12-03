@@ -1,21 +1,21 @@
 {
   "indicator_id": "intl_tasa_politica_eeuu",
-  "name": "Tasa de politica monetaria de EE. UU. (BIS)",
+  "name": "Tasa de política monetaria de EE. UU. (BIS)",
   "source": "bis",
   "extractor": "sdmx_csv",
   "unit": "%",
   "frequency": "mensual",
   "window": {
-    "start": "2025-11-21",
-    "end": "2026-11-21"
+    "start": "2025-12-03",
+    "end": "2026-12-03"
   },
   "request_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US..?format=csv&lastNObservations=24",
   "http_status": 200,
   "content_type": "",
-  "fetched_at": "2026-11-21T22:45:42+00:00",
+  "fetched_at": "2026-12-03T02:27:11+00:00",
   "sha256": "24dcd58976253b155df1ee6a24391257b6e41ab30977b4e9479821b7ea3fb4bc",
-  "generated_at": "2026-11-21T22:45:42+00:00",
-  "raw_file": "data/raw/intl_tasa_politica_eeuu/20261121T224540Z-page1.csv",
+  "generated_at": "2026-12-03T02:27:11+00:00",
+  "raw_file": "data/raw/intl_tasa_politica_eeuu/20261203T022710Z-page1.csv",
   "observations": 24,
   "rows": 24,
   "columns": [

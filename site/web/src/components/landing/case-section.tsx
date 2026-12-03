@@ -10,43 +10,40 @@ const steps = [
     datetime: "2026-11-10",
     title: "Funciona",
     tone: "ok",
-    description: "La extracción del indicador de deuda atendida responde con HTTP 200.",
+    description: "La consulta de la deuda atendida devuelve los datos sin problema.",
     log: `chequeo  mef · deuda atendida
-resultado  HTTP 200
-cuerpo     JSON utilizable
-estado     responde`,
+respuesta  datos correctos
+estado     funciona`,
   },
   {
     date: "13 nov 2026",
     datetime: "2026-11-13",
     title: "Primera señal",
     tone: "fail",
-    description: "La extracción falla por timeout (ConnectTimeout). No hay mensaje de error que leer.",
+    description: "La consulta se queda esperando y nunca llega respuesta. No hay ningún mensaje de error.",
     log: `chequeo  mef · deuda atendida
-resultado  ConnectTimeout
-cuerpo     (vacío)
-estado     falla, sin código de error`,
+respuesta  ninguna (se agotó la espera)
+estado     falla sin aviso`,
   },
   {
     date: "21 nov 2026",
     datetime: "2026-11-21",
     title: "Sin respuesta",
     tone: "fail",
-    description: "Dos chequeos terminan sin respuesta (status 0) y la extracción vuelve a fallar por timeout.",
-    log: `chequeo  mef · 2 pruebas
-resultado  status 0 · status 0
-extracción ConnectTimeout
-estado     no responde`,
+    description: "Dos revisiones seguidas sin respuesta. Confirmamos la caída y enviamos el aviso.",
+    log: `chequeo  mef · 2 revisiones
+respuesta  ninguna · ninguna
+estado     caída confirmada
+aviso      enviado`,
   },
   {
     date: "1 dic 2026",
     datetime: "2026-12-01",
     title: "Vuelve",
     tone: "ok",
-    description: "La API responde otra vez con HTTP 200.",
+    description: "La API vuelve a responder con datos. Avisamos que volvió.",
     log: `chequeo  mef · deuda atendida
-resultado  HTTP 200
-cuerpo     JSON utilizable
+respuesta  datos correctos
 estado     volvió`,
   },
 ] as const;
@@ -83,7 +80,7 @@ export function CaseSection() {
             }`}
           >
             <span className="text-balance">La API del MEF dejó de responder.</span>{" "}
-            <span className="text-balance text-primary">Ningún código de error lo avisó.</span>
+            <span className="text-balance text-primary">Nadie avisó.</span>
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             La API de datos abiertos del Ministerio de Economía y Finanzas publica, entre otros, la deuda
@@ -192,8 +189,8 @@ export function CaseSection() {
             <div>
               <h3 className="text-lg mb-2">Escenario hipotético: si tu producto dependiera de esta API</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                No verías un código de error, solo timeouts. El proceso de ingesta se queda esperando o vuelve
-                vacío, y los datos de deuda quedan congelados en tu producto sin que nadie lo note. El cliente
+                No verías ningún error en pantalla. Los datos de deuda simplemente dejarían de actualizarse en tu
+                producto, y nadie lo notaría hasta que un cliente pregunte. El cliente
                 es hipotético; la caída es real y quedó registrada.
               </p>
             </div>
@@ -202,7 +199,7 @@ export function CaseSection() {
 
         <p className="mt-10 text-muted-foreground">
           No es un caso aislado. Las APIs públicas fallan de formas que un monitoreo simple no ve.{" "}
-          <a href="#por-que" className="text-primary font-mono hover:underline">Así fallan ↓</a>
+          <a href="#por-que" className="text-primary hover:underline">Así fallan ↓</a>
         </p>
       </div>
     </section>

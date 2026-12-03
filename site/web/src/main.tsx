@@ -9,11 +9,17 @@ import { FeaturesSection } from "@/components/landing/features-section";
 import { MetricsSection } from "@/components/landing/metrics-section";
 import { SourcesSection } from "@/components/landing/sources-section";
 import { LicensesSection } from "@/components/landing/licenses-section";
-import { SecuritySection } from "@/components/landing/security-section";
-import { DevelopersSection } from "@/components/landing/developers-section";
-import { AgentsSection } from "@/components/landing/agents-section";
+import { DevTeaser } from "@/components/landing/dev-teaser";
 import { CtaSection } from "@/components/landing/cta-section";
 import { FooterSection } from "@/components/landing/footer-section";
+
+// Old links (LinkedIn, MCP registry) point to /#agentes, /#metodologia or /#datos: those now live on /desarrolladores.
+const MOVED = new Set(["#agentes", "#metodologia", "#datos"]);
+const goIfMoved = () => {
+  if (MOVED.has(location.hash)) location.replace(`/desarrolladores${location.hash}`);
+};
+goIfMoved();
+window.addEventListener("hashchange", goIfMoved);
 
 function Home() {
   return (
@@ -27,9 +33,7 @@ function Home() {
         <MetricsSection />
         <SourcesSection />
         <LicensesSection />
-        <SecuritySection />
-        <DevelopersSection />
-        <AgentsSection />
+        <DevTeaser />
         <CtaSection />
       </main>
       <FooterSection />

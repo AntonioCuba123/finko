@@ -1,0 +1,1 @@
+import{r as n}from"./navigation-CQ6NghD-.js";function f(t=.1){const s=n.useRef(null),[e,i]=n.useState(!1);return n.useEffect(()=>{const o=s.current;if(!o||e)return;if(!("IntersectionObserver"in window)){i(!0);return}const r=new IntersectionObserver(([c])=>{c.isIntersecting&&(i(!0),r.disconnect())},{threshold:t});return r.observe(o),()=>r.disconnect()},[t,e]),[s,e]}export{f as u};

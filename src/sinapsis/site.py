@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import Paths
+from . import prerender
 from .evidence import load_runs, utc_now
 from .registry import load_and_validate
 from .report import (
@@ -26,6 +27,14 @@ from .report import (
 )
 
 SCHEMA_VERSION = 1
+
+# Lo que alcanza la prueba automatica: una pagina que carga no es una API que funciona.
+PROBE_TARGET_LABEL = {
+    "datos": "la API de datos (consulta real, sin clave)",
+    "descriptor": "la descripción del servicio (WSDL), sin clave",
+    "credenciales": "la API sin credenciales: confirma que responde, no que procese operaciones",
+    "portal": "la página del portal, no la API",
+}
 
 # Ventana de disponibilidad publicada: la rama radar-datos guarda 14 dias de corridas.
 AVAILABILITY_WINDOW = timedelta(days=14)
@@ -244,6 +253,8 @@ def build_site_data(paths: Paths | None = None, *, generated_at: datetime | None
             },
             "indicators": feeds.get(source["id"], 0),  # catalogue indicators fed by this source
             "monitored": bool(source.get("probe")),
+            "probe_target": (source.get("probe") or {}).get("target"),
+            "probe_target_label": PROBE_TARGET_LABEL.get((source.get("probe") or {}).get("target")),
             "status_page": (source.get("status_page") or {}).get("url"),
             "last_check": latest.get(source["id"]),
             "state": _state(source, sequences.get(source["id"], []), now),
@@ -344,4 +355,6 @@ def write_site_data(
             raise StaleDataError(problems)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Same snapshot as static HTML in the home page, for crawlers that do not run JavaScript.
+    prerender.inject(target.parent.parent / "index.html", data)
     return target

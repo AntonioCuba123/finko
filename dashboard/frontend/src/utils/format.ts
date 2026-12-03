@@ -6,7 +6,22 @@ export function formatNumber(value: number, unit: string): string {
   const abs = Math.abs(value);
 
   if (unit.includes('%')) {
-    return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+    // Levels and rates: no forced "+" sign (a 4.50 % rate is not a gain).
+    return `${value.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
+  }
+
+  // Exchange rates ("PEN por USD"): three decimals, as the SBS publishes them.
+  if (unit.includes(' por ')) {
+    // Monedas de poco valor (peso chileno: ~0,004 soles) necesitan más decimales.
+    if (Math.abs(value) > 0 && Math.abs(value) < 0.1) {
+      return value.toLocaleString('es-PE', { maximumSignificantDigits: 4 });
+    }
+    return value.toLocaleString('es-PE', { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+  }
+
+  // Already in millions (trade balance): whole numbers.
+  if (unit.toLowerCase().includes('millones')) {
+    return value.toLocaleString('es-PE', { maximumFractionDigits: 0 });
   }
 
   // Montos tabulares (p. ej. deuda MEF): no son una serie monetaria normalizada
@@ -44,6 +59,18 @@ export function formatDate(dateStr: string): string {
   try {
     const date = parseISO(dateStr);
     return format(date, 'dd/MM/yyyy', { locale: es });
+  } catch {
+    return dateStr;
+  }
+}
+
+/** The period a value refers to, at the series' own resolution: 1 dic 2026, oct 2026, 2025. */
+export function formatPeriod(dateStr: string, frequency?: IndicatorFrequency): string {
+  try {
+    const date = parseISO(dateStr);
+    if (frequency === 'anual') return format(date, 'yyyy', { locale: es });
+    if (frequency === 'mensual') return format(date, 'MMM yyyy', { locale: es });
+    return format(date, 'd MMM yyyy', { locale: es });
   } catch {
     return dateStr;
   }
@@ -102,9 +129,23 @@ export const INDICATOR_CONFIG: Record<IndicatorId, {
   color: string;
   trendPreference?: TrendPreference;
 }> = {
+  pe_tc_sbs_eur: { emoji: '€', shortName: 'TC euro', color: 'bloomberg-accent' },
+  pe_tc_brl_mensual: { emoji: '🇧🇷', shortName: 'TC real', color: 'bloomberg-accent' },
+  pe_tc_clp_mensual: { emoji: '🇨🇱', shortName: 'TC peso chileno', color: 'bloomberg-accent' },
   pe_tc_sbs_venta: { emoji: '💲', shortName: 'TC SBS', color: 'bloomberg-accent' },
   pe_ipc_var_mensual: { emoji: '📊', shortName: 'IPC Mensual', color: 'bloomberg-green', trendPreference: 'lower' },
   pe_ipc_var_12m: { emoji: '📈', shortName: 'IPC 12M', color: 'bloomberg-green', trendPreference: 'lower' },
+  pe_tasa_referencia_bcrp: { emoji: '🏛️', shortName: 'Tasa BCRP', color: 'bloomberg-red', trendPreference: 'neutral' },
+  pe_balanza_comercial: { emoji: '🚢', shortName: 'Balanza comercial', color: 'bloomberg-green', trendPreference: 'higher' },
+  pe_pbi_var: { emoji: '📊', shortName: 'PBI total', color: 'bloomberg-green' },
+  pe_pbi_agropecuario: { emoji: '🌾', shortName: 'Agropecuario', color: 'bloomberg-green' },
+  pe_pbi_pesca: { emoji: '🐟', shortName: 'Pesca', color: 'bloomberg-green' },
+  pe_pbi_mineria: { emoji: '⛏️', shortName: 'Minería e hidrocarburos', color: 'bloomberg-green' },
+  pe_pbi_manufactura: { emoji: '🏭', shortName: 'Manufactura', color: 'bloomberg-green' },
+  pe_pbi_electricidad: { emoji: '⚡', shortName: 'Electricidad y agua', color: 'bloomberg-green' },
+  pe_pbi_construccion: { emoji: '🏗️', shortName: 'Construcción', color: 'bloomberg-green' },
+  pe_pbi_comercio: { emoji: '🛒', shortName: 'Comercio', color: 'bloomberg-green' },
+  pe_pbi_servicios: { emoji: '💼', shortName: 'Otros servicios', color: 'bloomberg-green' },
   pe_deuda_atendida_mef: { emoji: '🏦', shortName: 'Deuda MEF', color: 'bloomberg-accent', trendPreference: 'neutral' },
   intl_pib_per_usd: { emoji: '💰', shortName: 'PBI USD', color: 'bloomberg-green' },
   intl_poblacion_per: { emoji: '👥', shortName: 'Población', color: 'bloomberg-accent' },
@@ -112,7 +153,7 @@ export const INDICATOR_CONFIG: Record<IndicatorId, {
   intl_tc_usd_eur: { emoji: '💶', shortName: 'USD/EUR', color: 'bloomberg-accent' },
   intl_tasa_politica_eeuu: { emoji: '🏛️', shortName: 'Tasa Fed', color: 'bloomberg-red' },
   intl_tc_usd_brl: { emoji: '🇧🇷', shortName: 'USD/BRL', color: 'bloomberg-accent' },
-  intl_inflacion_per: { emoji: '📉', shortName: 'Inflación Perú', color: 'bloomberg-green', trendPreference: 'lower' },
+  intl_inflacion_per: { emoji: '📉', shortName: 'Inflación anual (BM)', color: 'bloomberg-green', trendPreference: 'lower' },
   intl_agricultura_per: { emoji: '🌾', shortName: 'Agricultura', color: 'bloomberg-accent' },
   intl_com_cobre: { emoji: '🟠', shortName: 'Cobre', color: 'bloomberg-accent' },
   intl_com_estano: { emoji: '🔩', shortName: 'Estaño', color: 'bloomberg-green' },

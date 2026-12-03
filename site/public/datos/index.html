@@ -12,45 +12,65 @@
 <header><a href="/" class="logo">fin<span>KO</span></a> <a href="/">← volver a finko.fyi</a></header>
 <main>
 <h1>Datos abiertos</h1>
-<p>16 series económicas de Perú y de contraste internacional, en un solo archivo.
+<p>35 series económicas de Perú y de contraste internacional, en un solo archivo.
 Solo publicamos fuentes cuya licencia permite redistribuir citando. Se actualiza cada hora.
-Última generación: 2026-12-02T17:40:27+00:00.</p>
+Última generación: 2026-12-03T02:45:42+00:00.</p>
 <ul class="files">
 <li><a href="/datos/finko-indicadores.csv" download>finko-indicadores.csv</a> para Excel o Google Sheets</li>
 <li><a href="/datos/finko-indicadores.parquet" download>finko-indicadores.parquet</a> para pandas, polars o R</li>
-<li><a href="/datos/finko-indicadores.ipynb" download>finko-indicadores.ipynb</a> notebook de ejemplo (en Colab: Archivo › Subir notebook)</li>
+<li><a href="/datos/finko-indicadores.ipynb" download>finko-indicadores.ipynb</a> notebook de ejemplo · <a href="https://colab.research.google.com/github/AntonioCuba123/finko/blob/main/site/public/datos/finko-indicadores.ipynb" target="_blank" rel="noopener">Abrir en Colab</a></li>
 <li><a href="/datos/catalogo.json">catalogo.json</a> ficha de cada serie</li>
 <li><a href="/datos/LICENCIAS.md">LICENCIAS.md</a> licencia y cita de cada fuente</li>
 </ul>
 <h2>En Python</h2>
 <pre><code>import pandas as pd
-df = pd.read_csv("https://finko.fyi/datos/finko-indicadores.csv", parse_dates=["fecha"])
+df = pd.read_csv("https://finko.fyi/datos/finko-indicadores.csv", parse_dates=["fecha"],
+                 storage_options={"User-Agent": "mi-proyecto"})
 df[df.serie_id == "pe_tc_sbs_venta"].plot(x="fecha", y="valor")</code></pre>
 <h2>Series</h2>
 <table>
 <thead><tr><th>Serie</th><th>Fuente</th><th>Frecuencia</th><th>Cobertura</th><th class="n">Obs.</th></tr></thead>
 <tbody>
-<tr><td><code>pe_tc_sbs_venta</code><br>Tipo de cambio venta - Sistema bancario SBS (PEN por USD)</td><td>Banco Central de Reserva del Peru (BCRPData)</td><td>diaria</td><td>2025-11-03 a 2026-11-30</td><td class="n">265</td></tr>
-<tr><td><code>pe_ipc_var_mensual</code><br>Inflacion Lima Metropolitana (variacion % mensual)</td><td>Banco Central de Reserva del Peru (BCRPData)</td><td>mensual</td><td>2023-11-01 a 2026-10-01</td><td class="n">36</td></tr>
-<tr><td><code>pe_ipc_var_12m</code><br>Inflacion Lima Metropolitana (variacion % 12 meses)</td><td>Banco Central de Reserva del Peru (BCRPData)</td><td>mensual</td><td>2023-11-01 a 2026-10-01</td><td class="n">36</td></tr>
-<tr><td><code>intl_pib_per_usd</code><br>PBI del Peru en dolares corrientes</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2025-01-01</td><td class="n">50</td></tr>
-<tr><td><code>intl_poblacion_per</code><br>Poblacion total del Peru</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2025-01-01</td><td class="n">50</td></tr>
-<tr><td><code>intl_pib_per_crecimiento</code><br>Crecimiento del PBI real del Peru (WEO)</td><td>Fondo Monetario Internacional (SDMX 3.0)</td><td>anual</td><td>1980-01-01 a 2025-01-01</td><td class="n">46</td></tr>
+<tr><td><code>pe_tc_sbs_eur</code><br>Tipo de cambio venta (PEN por EUR)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>diaria</td><td>2026-09-03 a 2026-12-01</td><td class="n">63</td></tr>
+<tr><td><code>pe_tc_brl_mensual</code><br>Tipo de cambio promedio mensual (PEN por BRL)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
+<tr><td><code>pe_tc_clp_mensual</code><br>Tipo de cambio promedio mensual (PEN por CLP)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
+<tr><td><code>pe_pbi_var</code><br>PBI por sectores - PBI total (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_agropecuario</code><br>PBI por sectores - Agropecuario (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_pesca</code><br>PBI por sectores - Pesca (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_mineria</code><br>PBI por sectores - Minería e hidrocarburos (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_manufactura</code><br>PBI por sectores - Manufactura (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_electricidad</code><br>PBI por sectores - Electricidad y agua (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_construccion</code><br>PBI por sectores - Construcción (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_comercio</code><br>PBI por sectores - Comercio (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_pbi_servicios</code><br>PBI por sectores - Otros servicios (variación % interanual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_tasa_referencia_bcrp</code><br>Tasa de referencia de la política monetaria - BCRP (%)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>diaria</td><td>2023-12-04 a 2026-12-02</td><td class="n">740</td></tr>
+<tr><td><code>pe_balanza_comercial</code><br>Balanza comercial - exportaciones menos importaciones FOB (millones US$)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-09-01</td><td class="n">34</td></tr>
+<tr><td><code>pe_tc_sbs_venta</code><br>Tipo de cambio venta - Sistema bancario SBS (PEN por USD)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>diaria</td><td>2025-11-03 a 2026-12-01</td><td class="n">266</td></tr>
+<tr><td><code>pe_ipc_var_mensual</code><br>Inflación Lima Metropolitana (variación % mensual)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
+<tr><td><code>pe_ipc_var_12m</code><br>Inflación Lima Metropolitana (variación % 12 meses)</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2023-12-01 a 2026-10-01</td><td class="n">35</td></tr>
+<tr><td><code>intl_pib_per_usd</code><br>PBI del Perú en dólares corrientes</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2025-01-01</td><td class="n">50</td></tr>
+<tr><td><code>intl_poblacion_per</code><br>Población total del Perú</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2025-01-01</td><td class="n">50</td></tr>
+<tr><td><code>intl_pib_per_crecimiento</code><br>Crecimiento del PBI real del Perú (WEO)</td><td>Fondo Monetario Internacional (SDMX 3.0)</td><td>anual</td><td>1980-01-01 a 2025-01-01</td><td class="n">46</td></tr>
 <tr><td><code>intl_tc_usd_eur</code><br>Tipo de cambio USD por EUR (BCE)</td><td>Banco Central Europeo (Data Portal)</td><td>mensual</td><td>2025-11-01 a 2026-11-01</td><td class="n">13</td></tr>
-<tr><td><code>intl_tasa_politica_eeuu</code><br>Tasa de politica monetaria de EE. UU. (BIS)</td><td>Banco de Pagos Internacionales (BIS)</td><td>mensual</td><td>2024-11-01 a 2026-10-01</td><td class="n">24</td></tr>
-<tr><td><code>intl_inflacion_per</code><br>Inflación al consumidor del Perú (CPI, %)</td><td>Banco Mundial (API v2 de indicadores)</td><td>mensual</td><td>1976-01-01 a 2025-01-01</td><td class="n">50</td></tr>
+<tr><td><code>intl_tasa_politica_eeuu</code><br>Tasa de política monetaria de EE. UU. (BIS)</td><td>Banco de Pagos Internacionales (BIS)</td><td>mensual</td><td>2024-11-01 a 2026-10-01</td><td class="n">24</td></tr>
+<tr><td><code>intl_inflacion_per</code><br>Inflación al consumidor del Perú (CPI, %)</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2025-01-01</td><td class="n">50</td></tr>
 <tr><td><code>intl_agricultura_per</code><br>Valor agregado de agricultura (% del PIB) Perú</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2024-01-01</td><td class="n">38</td></tr>
-<tr><td><code>intl_com_oro</code><br>Precio mensual del oro LME</td><td>Banco Central de Reserva del Peru (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
-<tr><td><code>intl_com_plata</code><br>Precio mensual de la plata</td><td>Banco Central de Reserva del Peru (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
-<tr><td><code>intl_com_petroleo_wti</code><br>Precio mensual del petróleo WTI</td><td>Banco Central de Reserva del Peru (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
-<tr><td><code>intl_com_cafe_arabica</code><br>Precio mundial del café arábica</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-10-01</td><td class="n">118</td></tr>
-<tr><td><code>intl_com_cacao</code><br>Precio mundial del cacao</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-10-01</td><td class="n">118</td></tr>
-<tr><td><code>intl_com_harina_pescado</code><br>Precio mundial de la harina de pescado</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-10-01</td><td class="n">118</td></tr>
+<tr><td><code>intl_com_cobre</code><br>Precio mundial del cobre</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_estano</code><br>Precio mundial del estaño</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_oro</code><br>Precio mensual del oro LME</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_plata</code><br>Precio mensual de la plata</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_plomo</code><br>Precio mundial del plomo</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_zinc</code><br>Precio mundial del zinc</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_niquel</code><br>Precio mundial del níquel</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_petroleo_wti</code><br>Precio mensual del petróleo WTI</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_cafe_arabica</code><br>Precio mundial del café arábica</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_cacao</code><br>Precio mundial del cacao</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_harina_pescado</code><br>Precio mundial de la harina de pescado</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 </tbody>
 </table>
 <p class="note">Los datos son de cada fuente, no de finKO: cítala al usarlos (ver LICENCIAS.md).
 No garantizamos su exactitud ni su continuidad; no es asesoría legal ni de inversión.
-Los precios de metales LME no se publican mientras no revisemos la licencia de la London Metal Exchange.</p>
+Los precios de metales vienen del Banco Mundial (Pink Sheet, CC BY 4.0), no de la London Metal Exchange.</p>
 </main>
 </body>
 </html>

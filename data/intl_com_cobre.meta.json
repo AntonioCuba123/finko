@@ -6,20 +6,20 @@
   "unit": "($/mt)",
   "frequency": "mensual",
   "window": {
-    "start": "2016-12-04",
-    "end": "2026-12-02"
+    "start": "2016-12-05",
+    "end": "2026-12-03"
   },
   "request_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
   "http_status": 200,
   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "fetched_at": "2026-12-02T20:35:03+00:00",
-  "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
-  "generated_at": "2026-12-02T20:35:04+00:00",
+  "fetched_at": "2026-12-03T02:27:45+00:00",
+  "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+  "generated_at": "2026-12-03T02:27:45+00:00",
   "discovery_url": "https://www.worldbank.org/en/research/commodity-markets",
-  "raw_file": "data/raw/intl_com_cobre/20261202T203459Z-page1.xlsx",
+  "raw_file": "data/raw/intl_com_cobre/20261203T022745Z-page1.xlsx",
   "series_name": "Copper",
-  "observations": 118,
-  "rows": 118,
+  "observations": 119,
+  "rows": 119,
   "columns": [
     "series",
     "date",

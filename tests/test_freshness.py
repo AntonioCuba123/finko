@@ -42,8 +42,12 @@ def test_monthly_annual_irregular_and_future_freshness():
     stale_annual = compute_observation_freshness(
         [_point("2024-01-01")], IndicatorFrequency.ANUAL, today=today
     )
-    stale_monthly = compute_observation_freshness(
+    # Two months of publication lag is normal (e.g. BCRP trade balance); three is not.
+    lagged_monthly = compute_observation_freshness(
         [_point("2026-09-01")], IndicatorFrequency.MENSUAL, today=today
+    )
+    stale_monthly = compute_observation_freshness(
+        [_point("2026-08-01")], IndicatorFrequency.MENSUAL, today=today
     )
     irregular = compute_observation_freshness(
         [_point("2026-11-30")], IndicatorFrequency.IRREGULAR, today=today
@@ -55,6 +59,7 @@ def test_monthly_annual_irregular_and_future_freshness():
     assert (monthly.age_days, monthly.status) == (31, "fresh")
     assert annual.status == "fresh"
     assert stale_annual.status == "stale"
+    assert lagged_monthly.status == "fresh"
     assert stale_monthly.status == "stale"
     assert irregular.status == "unknown"
     assert (future.latest_date, future.age_days, future.status) == ("2031-01-01", None, "future")

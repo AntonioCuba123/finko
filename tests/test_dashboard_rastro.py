@@ -82,3 +82,11 @@ def test_database_url_points_at_the_macro_database_without_copying_it(tmp_path):
     )
     assert resolve_database_url("postgresql://explicit/db", str(env)) == "postgresql://explicit/db"
     assert resolve_database_url("", str(tmp_path / "missing.env")) is None
+
+
+def test_newer_local_points_are_kept_after_rastro():
+    rastro = RastroSeries(points=[("2026-11-27", 3.465), ("2026-11-30", 3.473)], fetched_at=FETCHED, checksum="x")
+    local = [("2026-11-26", 3.48), ("2026-11-30", 9.9), ("2026-12-01", 3.476)]
+    merged, origin = merge_series(rastro, local)
+    assert merged == [("2026-11-26", 3.48), ("2026-11-27", 3.465), ("2026-11-30", 3.473), ("2026-12-01", 3.476)]
+    assert origin == "rastro+local"

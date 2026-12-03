@@ -6,16 +6,16 @@
   "unit": "USD por barril",
   "frequency": "mensual",
   "window": {
-    "start": "2016-12-03",
-    "end": "2026-12-01"
+    "start": "2016-12-05",
+    "end": "2026-12-03"
   },
-  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01660XM/json/2016-12-03/2026-12-01/esp",
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01660XM/json/2016-12-05/2026-12-03/esp",
   "http_status": 200,
   "content_type": "text/html; charset=UTF-8",
-  "fetched_at": "2026-12-01T18:50:45+00:00",
+  "fetched_at": "2026-12-03T02:28:45+00:00",
   "sha256": "c88280271d1f2a7aa5864d231755235fe01b28b97aade2abccbd86e836b74634",
-  "generated_at": "2026-12-01T18:50:45+00:00",
-  "raw_file": "data/raw/intl_com_petroleo_wti/20261201T185044Z-page1.json",
+  "generated_at": "2026-12-03T02:28:45+00:00",
+  "raw_file": "data/raw/intl_com_petroleo_wti/20261203T022845Z-page1.json",
   "title": "Cotizaciones de productos (promedio del periodo)",
   "series_titles": [
     "Cotizaciones de productos (promedio del periodo) - Petróleo - WTI (US$ por barriles)"

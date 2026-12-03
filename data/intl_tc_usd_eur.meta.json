@@ -6,16 +6,16 @@
   "unit": "USD por EUR",
   "frequency": "mensual",
   "window": {
-    "start": "2025-11-21",
-    "end": "2026-11-21"
+    "start": "2025-12-03",
+    "end": "2026-12-03"
   },
-  "request_url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&startPeriod=2025-11-21&endPeriod=2026-11-21",
+  "request_url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?endPeriod=2026-12-03&format=csvdata&startPeriod=2025-12-03",
   "http_status": 200,
   "content_type": "text/csv",
-  "fetched_at": "2026-11-21T22:45:40+00:00",
-  "sha256": "a53d21f785d96e421aaeb70fb6e0a55912293814f92782d3cd54f14fff1558a9",
-  "generated_at": "2026-11-21T22:45:40+00:00",
-  "raw_file": "data/raw/intl_tc_usd_eur/20261121T224536Z-page1.csv",
+  "fetched_at": "2026-12-03T02:27:02+00:00",
+  "sha256": "533ff0e3816fb44ca7ed5994c8ed90b4d06aeeb3df7179f86512c47d0e171bec",
+  "generated_at": "2026-12-03T02:27:02+00:00",
+  "raw_file": "data/raw/intl_tc_usd_eur/20261203T022700Z-page1.csv",
   "observations": 11,
   "rows": 11,
   "columns": [

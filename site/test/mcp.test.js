@@ -14,6 +14,7 @@ const STATUS = {
       license: { name: 'Reproducción con cita', commercial_use: 'Permitido con condiciones', redistribution: 'Con cita', attribution_required: true, url: 'https://bcrp/condiciones' },
       last_check: { at: '2026-12-02T19:24:47+00:00', ok: true, http: 200 },
       availability: { days: 14, checks: 300, ok: 297, pct: 99 },
+      probe_target_label: 'la API de datos (consulta real, sin clave)',
     },
     {
       id: 'mef', name: 'Ministerio de Economía y Finanzas (Datos Abiertos)', scope: 'peru', category: 'gobierno',
@@ -107,6 +108,7 @@ test('fuente acepta parte del nombre y trae sus cambios', async () => {
   assert.equal(result.structuredContent.cambios.length, 1);
   assert.equal((await call('fuente', { id: 'bcrp' })).structuredContent.disponibilidad_14d.porcentaje, 99);
   assert.equal(result.structuredContent.disponibilidad_14d, null);
+  assert.match((await call('fuente', { id: 'bcrp' })).structuredContent.que_probamos, /API de datos/);
   const missing = await call('fuente', { id: 'nada' });
   assert.equal(missing.isError, true);
 });

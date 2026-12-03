@@ -214,7 +214,7 @@ export function LicensesSection() {
 
         <p className="mt-10 text-muted-foreground">
           ¿Por qué confiar en estos datos? Porque cada afirmación tiene una respuesta registrada detrás.{" "}
-          <a href="#metodologia" className="text-primary font-mono hover:underline">Así verificamos ↓</a>
+          <a href="/desarrolladores#metodologia" className="text-primary font-mono hover:underline">Así verificamos ↓</a>
         </p>
       </div>
     </section>

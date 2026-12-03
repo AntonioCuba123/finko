@@ -207,3 +207,37 @@ def test_availability_counts_checks_in_last_14_days(tmp_path):
     assert by_id["bcrp"]["availability"]["pct"] == 100.0
     never = [s for s in data["sources"] if not s["monitored"]]
     assert all(s["availability"] is None for s in never)
+
+
+def test_every_monitored_source_says_what_the_probe_reaches(tmp_path):
+    paths = _project(tmp_path)
+    data = build_site_data(paths, generated_at=datetime(2026, 11, 20, tzinfo=timezone.utc))
+    by_id = {source["id"]: source for source in data["sources"]}
+    assert by_id["bcrp"]["probe_target"] == "datos"
+    assert by_id["bbva_pe"]["probe_target"] == "portal"
+    assert "no la API" in by_id["bcp"]["probe_target_label"]
+    assert by_id["culqi"]["probe_target"] == "credenciales"
+    assert all(s["probe_target_label"] for s in data["sources"] if s["monitored"])
+
+
+def test_write_site_data_prerenders_home_for_crawlers(tmp_path):
+    paths = _project(tmp_path)
+    public = tmp_path / "public"
+    (public / "data").mkdir(parents=True)
+    (public / "index.html").write_text(
+        '<html><body><div id="root"><!--prerender:start-->viejo<!--prerender:end--></div></body></html>',
+        encoding="utf-8",
+    )
+    write_site_data(paths, public / "data" / "status.json")
+    html = (public / "index.html").read_text(encoding="utf-8")
+    assert "viejo" not in html
+    assert "<h1>finKO" in html and "BBVA" in html and "probamos la página del portal" in html
+    write_site_data(paths, public / "data" / "status.json")  # idempotent
+    assert (public / "index.html").read_text(encoding="utf-8").count("<h1>finKO") == 1
+
+
+def test_prerender_escapes_names():
+    from sinapsis.prerender import render_static
+
+    html = render_static({"scopes": [{"id": "x", "label": "X"}], "sources": [{"id": "a", "name": "<b>A & B</b>", "scope": "x"}]})
+    assert "&lt;b&gt;A &amp; B&lt;/b&gt;" in html

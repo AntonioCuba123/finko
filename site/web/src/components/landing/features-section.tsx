@@ -8,32 +8,29 @@ const asciiAnimations = {
   silence: (frame: number) => {
     const spin = ["◐", "◓", "◑", "◒"][frame % 4];
     const dots = ".".repeat((frame % 4) + 1).padEnd(4, " ");
-    return `  GET /api/deuda
+    return `  pides los datos
   ${spin} esperando${dots}
   ┌──────────────┐
   │ sin respuesta│
   └──────────────┘`;
   },
-  html: (frame: number) => {
-    const json = `  esperabas:
-  { "valor": 101.2 }`;
-    const html = `  llegó:
-  <html>403 bloqueo`;
-    return frame % 4 < 2
-      ? `${json}
+  html: (frame: number) =>
+    frame % 4 < 2
+      ? `  esperabas:
+  tipo de cambio 3,75
   ─────────────────
-  ✓ parser OK`
-      : `${html}
+  ✓ todo bien`
+      : `  llegó:
+  "acceso bloqueado"
   ─────────────────
-  ✗ parser falla`;
-  },
+  ✗ tu sistema falla`,
   okay: (frame: number) => {
     const blink = frame % 2 === 0 ? "▮" : " ";
-    return `  HTTP 200 OK ${blink}
-  Content-Type:
-    text/html
-  cuerpo: JSON
-  └─ no es lo que dice`;
+    return `  "todo OK" ${blink}
+  pero el formato
+  cambió sin aviso
+  └─ tu sistema
+     lee mal`;
   },
 };
 
@@ -41,19 +38,19 @@ const features = [
   {
     title: "Deja de responder",
     description:
-      "Como el MEF: sin código de error, solo silencio. Tu cliente HTTP espera hasta el timeout y no sabe qué pasó.",
+      "Como el MEF: no hay mensaje de error, solo silencio. Tu sistema se queda esperando y no sabe qué pasó.",
     animationKey: "silence" as const,
   },
   {
-    title: "Esperabas JSON, llega HTML",
+    title: "Responde otra cosa",
     description:
-      "La API del BID respondía JSON con HTTP 200 el 10 de noviembre. El 21 de noviembre y el 1 de diciembre, nuestros chequeos recibieron un 403 con una página de bloqueo de Cloudflare: un parser que esperaba JSON recibe HTML. El bloqueo puede depender de la IP o del cliente que consulta; no sabemos si afecta a todos.",
+      "La API del BID entregaba datos el 10 de noviembre. El 21 de noviembre y el 1 de diciembre respondió con una página de “acceso bloqueado”. Tu sistema esperaba números y recibió un aviso: falla sin entender por qué.",
     animationKey: "html" as const,
   },
   {
-    title: "Un “OK” que engaña",
+    title: "Dice “OK”, pero algo cambió",
     description:
-      "El BCRP entrega JSON con Content-Type: text/html. Responde bien, pero no como dice. 11 de los 24 indicadores del catálogo dependen del BCRP, que además advierte que puede modificar su portal sin aviso.",
+      "El BCRP responde bien, pero etiqueta sus datos con un formato distinto al real, y advierte que puede modificar su portal sin aviso. 11 de los 24 indicadores del catálogo dependen de él.",
     animationKey: "okay" as const,
   },
 ];
@@ -135,8 +132,8 @@ export function FeaturesSection() {
         </div>
 
         <p className="mt-10 text-muted-foreground">
-          Un HTTP 200 no basta. La única forma de enterarte a tiempo es mirar seguido y guardar lo que viste.{" "}
-          <a href="#fuentes" className="text-primary font-mono hover:underline">Eso hacemos ↓</a>
+          Que una API “responda” no basta. La única forma de enterarte a tiempo es mirar seguido y guardar lo que viste.{" "}
+          <a href="#fuentes" className="text-primary hover:underline">Eso hacemos ↓</a>
         </p>
       </div>
     </section>

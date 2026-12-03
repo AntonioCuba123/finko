@@ -1,0 +1,32 @@
+{
+  "run_id": "20261203T013726Z",
+  "kind": "fetch",
+  "started_at": "2026-12-03T01:37:26+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_pbi_var",
+      "name": "PBI por sectores - PBI total (variación % interanual)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 34,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01728AM/json/2023-12-03/2026-12-02/esp",
+      "sha256": "e005bf143c3812c18b443bd202588dc548abed83ba96caf1cbda132fc6631457",
+      "file": "data/pe_pbi_var.csv",
+      "meta_file": "data/pe_pbi_var.meta.json",
+      "raw_file": "data/raw/pe_pbi_var/20261203T013725Z-page1.json",
+      "elapsed_ms": 1175,
+      "window": {
+        "start": "2023-12-03",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261203T024354Z",
+  "kind": "fetch",
+  "started_at": "2026-12-03T02:43:54+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_tc_sbs_eur",
+      "name": "Tipo de cambio venta (PEN por EUR)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 64,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04648PD/json/2026-09-03/2026-12-02/esp",
+      "sha256": "77b4408cf8171241521d01f04a2aa48fc08b77e69f8ac116dd6d9ef1f24c4bb0",
+      "file": "data/pe_tc_sbs_eur.csv",
+      "meta_file": "data/pe_tc_sbs_eur.meta.json",
+      "raw_file": "data/raw/pe_tc_sbs_eur/20261203T024352Z-page1.json",
+      "elapsed_ms": 1646,
+      "window": {
+        "start": "2026-09-03",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

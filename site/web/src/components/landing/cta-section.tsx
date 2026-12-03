@@ -68,7 +68,7 @@ export function CtaSection() {
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <div className="max-w-xl">
                 <h2 id="alertas-title" className="text-3xl lg:text-5xl tracking-tight mb-6 text-background text-balance">
-                  Que el próximo timeout no lo descubra tu usuario.
+                  Que la próxima caída no la descubra tu cliente.
                 </h2>
                 <p className="text-lg text-background/70 mb-8 leading-relaxed">
                   Te escribimos cuando una fuente deja de responder o vuelve, una vez confirmado el cambio en dos

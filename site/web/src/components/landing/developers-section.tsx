@@ -32,7 +32,7 @@ console.log(changes[0]) // último cambio confirmado`,
 
 const features = [
   { title: "Sin clave", description: "Un archivo JSON público. No hay registro ni cupo que administrar." },
-  { title: "Se actualiza cada hora", description: "Es el mismo archivo que alimenta esta página, con la fecha de cada chequeo." },
+  { title: "Se actualiza cada hora", description: "Es el mismo archivo que alimenta la portada, con la fecha de cada chequeo." },
   { title: "Estados explicados", description: "Cada fuente trae su estado (operativo, sin confirmar, caído…), el código HTTP y el tiempo de respuesta." },
   { title: "Licencias incluidas", description: "Uso comercial, redistribución y cita de cada fuente, con el enlace al texto oficial." },
   {
@@ -74,7 +74,7 @@ export function DevelopersSection() {
           <div>
             <p className="text-sm font-mono text-primary mb-3">// PARA DESARROLLADORES</p>
             <h2 id="datos-title" className="text-3xl lg:text-5xl tracking-tight mb-6 text-balance">
-              Esta página también<br />es un JSON abierto.
+              El radar completo<br />es un JSON abierto.
             </h2>
             <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
               Todo lo que ves arriba sale de un solo archivo. Léelo desde tu servidor, tu terminal o el navegador y úsalo para

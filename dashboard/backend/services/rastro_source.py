@@ -90,7 +90,8 @@ def merge_series(
     rastro: Optional[RastroSeries],
     local: list[tuple[str, float]],
 ) -> tuple[list[tuple[str, float]], str]:
-    """Rastro wins on every date it covers; local data only fills older history.
+    """Rastro wins on every date it covers; local data fills older history and any
+    newer dates Rastro has not picked up yet (so the freshest observation always shows).
 
     Returns the merged points and their origin: "rastro", "rastro+local" or "local".
     """
@@ -98,6 +99,8 @@ def merge_series(
     if not rastro or not rastro.points:
         return local, "local"
     first_rastro = rastro.points[0][0]
+    last_rastro = rastro.points[-1][0]
     older = [(day, value) for day, value in local if day < first_rastro]
-    origin = "rastro+local" if older else "rastro"
-    return older + list(rastro.points), origin
+    newer = [(day, value) for day, value in local if day > last_rastro]
+    origin = "rastro+local" if older or newer else "rastro"
+    return older + list(rastro.points) + newer, origin

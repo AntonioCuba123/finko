@@ -1,13 +1,4 @@
 ﻿series,date,period,value
-pe_tc_sbs_venta,2026-08-24,24.Ago.26,3.356
-pe_tc_sbs_venta,2026-08-25,25.Ago.26,3.35
-pe_tc_sbs_venta,2026-08-26,26.Ago.26,3.35
-pe_tc_sbs_venta,2026-08-27,27.Ago.26,3.348
-pe_tc_sbs_venta,2026-08-28,28.Ago.26,3.356
-pe_tc_sbs_venta,2026-08-31,31.Ago.26,3.367
-pe_tc_sbs_venta,2026-09-01,01.Set.26,3.368
-pe_tc_sbs_venta,2026-09-02,02.Set.26,3.36
-pe_tc_sbs_venta,2026-09-03,03.Set.26,3.365
 pe_tc_sbs_venta,2026-09-04,04.Set.26,3.369
 pe_tc_sbs_venta,2026-09-07,07.Set.26,3.372
 pe_tc_sbs_venta,2026-09-08,08.Set.26,3.36
@@ -63,3 +54,11 @@ pe_tc_sbs_venta,2026-11-16,16.Nov.26,3.419
 pe_tc_sbs_venta,2026-11-17,17.Nov.26,3.415
 pe_tc_sbs_venta,2026-11-18,18.Nov.26,3.433
 pe_tc_sbs_venta,2026-11-19,19.Nov.26,3.442
+pe_tc_sbs_venta,2026-11-20,20.Nov.26,3.453
+pe_tc_sbs_venta,2026-11-23,23.Nov.26,3.455
+pe_tc_sbs_venta,2026-11-24,24.Nov.26,3.479
+pe_tc_sbs_venta,2026-11-25,25.Nov.26,3.496
+pe_tc_sbs_venta,2026-11-26,26.Nov.26,3.484
+pe_tc_sbs_venta,2026-11-27,27.Nov.26,3.465
+pe_tc_sbs_venta,2026-11-30,30.Nov.26,3.473
+pe_tc_sbs_venta,2026-12-01,01.Dic.26,3.476

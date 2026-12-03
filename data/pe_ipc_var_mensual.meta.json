@@ -1,28 +1,28 @@
 {
   "indicator_id": "pe_ipc_var_mensual",
-  "name": "Inflacion Lima Metropolitana (variacion % mensual)",
+  "name": "Inflación Lima Metropolitana (variación % mensual)",
   "source": "bcrp",
   "extractor": "bcrp_json",
   "unit": "%",
   "frequency": "mensual",
   "window": {
-    "start": "2023-11-22",
-    "end": "2026-11-21"
+    "start": "2023-12-04",
+    "end": "2026-12-03"
   },
-  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01271PM/json/2023-11-22/2026-11-21/esp",
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01271PM/json/2023-12-04/2026-12-03/esp",
   "http_status": 200,
   "content_type": "text/html; charset=UTF-8",
-  "fetched_at": "2026-11-21T22:56:14+00:00",
-  "sha256": "fc787d1ef8971b8322fabd3c7cfcbe82781b8b94abf0df3fc8ea895446c0ddbc",
-  "generated_at": "2026-11-21T22:56:14+00:00",
-  "raw_file": "data/raw/pe_ipc_var_mensual/20261121T225613Z-page1.json",
+  "fetched_at": "2026-12-03T02:26:18+00:00",
+  "sha256": "367a7cb06d8a888e7f12392effbf8868157eef40fd5554471093de6314e4756f",
+  "generated_at": "2026-12-03T02:26:18+00:00",
+  "raw_file": "data/raw/pe_ipc_var_mensual/20261203T022617Z-page1.json",
   "title": "Índice de precios Lima Metropolitana (var% mensual)",
   "series_titles": [
     "Índice de precios Lima Metropolitana (var% mensual) - IPC"
   ],
-  "observations": 36,
+  "observations": 35,
   "trimmed_trailing": 0,
-  "rows": 36,
+  "rows": 35,
   "columns": [
     "series",
     "date",

@@ -18,7 +18,7 @@ def valid_source(**overrides):
             "commercial_use": "allowed_with_attribution",
             "redistribution": "with_attribution",
         },
-        "probe": {"url": "https://example.test/", "expect": [200], "severity": "warn"},
+        "probe": {"url": "https://example.test/", "expect": [200], "severity": "warn", "target": "datos"},
     }
     source.update(overrides)
     return source

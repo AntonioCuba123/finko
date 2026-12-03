@@ -192,7 +192,8 @@ Solo publicamos fuentes cuya licencia permite redistribuir citando. Se actualiza
 </ul>
 <h2>En Python</h2>
 <pre><code>import pandas as pd
-df = pd.read_csv("{SITE}/datos/{BASENAME}.csv", parse_dates=["fecha"])
+df = pd.read_csv("{SITE}/datos/{BASENAME}.csv", parse_dates=["fecha"],
+                 storage_options={{"User-Agent": "mi-proyecto"}})
 df[df.serie_id == "pe_tc_sbs_venta"].plot(x="fecha", y="valor")</code></pre>
 <h2>Series</h2>
 <table>

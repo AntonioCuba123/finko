@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_tc_brl_mensual",
+  "name": "Tipo de cambio promedio mensual (PEN por BRL)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "PEN por BRL",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-12-03",
+    "end": "2026-12-02"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01237PM/json/2023-12-03/2026-12-02/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:44:07+00:00",
+  "sha256": "3e41d76411453fac552af8423f2720d164ea0db39e4a893f40d20f148de1577d",
+  "generated_at": "2026-12-03T02:44:07+00:00",
+  "raw_file": "data/raw/pe_tc_brl_mensual/20261203T024406Z-page1.json",
+  "title": "Tipo de cambio de las principales monedas - promedio del período (S/ por UM)",
+  "series_titles": [
+    "Tipo de cambio de las principales monedas - promedio del período (S/ por UM) - Real Brasileño (R)"
+  ],
+  "observations": 35,
+  "trimmed_trailing": 0,
+  "rows": 35,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

@@ -51,7 +51,7 @@ function ChangeLine({ change }: { change: Change }) {
       </time>
       <span className="text-foreground">{change.name}</span>
       <span className={recovered ? "state-ok" : "state-fail"}>
-        {recovered ? `Volvió (HTTP ${change.to.http})` : `Dejó de responder (HTTP ${change.to.http || "sin respuesta"})`}
+        {recovered ? "Volvió" : "Dejó de responder"}
       </span>
     </li>
   );
@@ -134,8 +134,7 @@ export function MetricsSection() {
             <h3 className="font-mono text-sm text-muted-foreground">Historial de cambios</h3>
           </div>
           <p className="text-sm text-muted-foreground mb-4">
-            Cuando un chequeo confirma que una fuente dejó de responder o volvió, queda aquí con fecha y código
-            HTTP. Por ejemplo, la caída del MEF y su regreso.
+            Cuando un chequeo confirma que una fuente dejó de responder o volvió, queda aquí con su fecha. Por ejemplo, la caída del MEF y su regreso.
           </p>
           <ol className="font-mono text-xs space-y-2 text-muted-foreground max-h-64 overflow-y-auto">
             {data && data.changes.length === 0 && <li>Sin cambios registrados entre chequeos.</li>}

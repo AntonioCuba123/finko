@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AsciiDna } from "./ascii-dna";
-import { checkMeta, formatDateTime, health, OFFICIAL_LABEL, useStatus, type Source } from "@/lib/status";
+import { checkMeta, checkSimple, formatDateTime, health, OFFICIAL_LABEL, useStatus, type Source } from "@/lib/status";
 import { useInView } from "@/lib/use-in-view";
 import { matchesQuery, Pills, ResultLine, SearchBox, SelectBox, ShowMore } from "./filter-bar";
 
@@ -94,15 +94,18 @@ function SourceCard({ source }: { source: Source }) {
           </span>
         ))}
       </div>
-      <p className="font-mono text-xs text-primary" title={source.last_check ? formatDateTime(source.last_check.at) : undefined}>
-        {checkMeta(source)}
+      <p className="text-xs text-primary" title={source.last_check ? `${checkMeta(source)} · ${formatDateTime(source.last_check.at)}` : undefined}>
+        {checkSimple(source)}
       </p>
+      {source.probe_target_label && (
+        <p className="text-[11px] text-muted-foreground mt-1">Probamos: {source.probe_target_label}</p>
+      )}
       {source.availability && (
         <p
-          className="font-mono text-[11px] text-muted-foreground mt-1"
+          className="text-[11px] text-muted-foreground mt-1"
           title={`${source.availability.ok} de ${source.availability.checks} chequeos respondieron lo esperado (nuestros chequeos horarios, no un SLA del proveedor)`}
         >
-          Disponibilidad 14 días: {source.availability.pct.toLocaleString("es-PE")} %
+          Respondió el {source.availability.pct.toLocaleString("es-PE")} % del tiempo (14 días)
         </p>
       )}
       <OfficialStatus source={source} />
@@ -161,7 +164,7 @@ export function SourcesSection() {
         </div>
 
         {data && (
-          <div className="sticky top-20 z-30 -mx-6 px-6 lg:-mx-8 lg:px-8 py-4 mb-6 bg-muted/80 backdrop-blur-xl border-y border-border/60 space-y-3">
+          <div className="md:sticky md:top-20 z-30 -mx-6 px-6 lg:-mx-8 lg:px-8 py-4 mb-6 bg-muted/80 backdrop-blur-xl border-y border-border/60 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <SearchBox value={query} onChange={setQuery} label="Buscar fuente (BCRP, SBS, Culqi…)" />
               <SelectBox value={healthFilter} onChange={setHealthFilter} label="Estado" options={healthOptions} />
@@ -197,23 +200,14 @@ export function SourcesSection() {
           />
         )}
 
-        <div className="mt-12 grid lg:grid-cols-2 gap-6">
-          <div className="p-6 rounded-lg bg-foreground/5 border border-border text-sm text-muted-foreground leading-relaxed">
-            Cada fuente con prueba automática se consulta sin clave ni cuenta, y si falla se repite una vez.
-            “Responde” significa HTTP 200 y cuerpo utilizable en el último chequeo; “Sin cambios”, que devolvió la
-            respuesta esperada (por ejemplo, 400 cuando la API exige clave). Una falla aislada queda en ámbar como
-            “sin confirmar”; solo marcamos “no responde” tras dos chequeos fallidos seguidos. Un chequeo de más de
-            36 horas se muestra como “sin datos recientes”. Ninguno garantiza continuidad.
-          </div>
-          <div className="p-6 rounded-lg bg-foreground/5 border border-border text-sm text-muted-foreground leading-relaxed">
-            <strong className="text-foreground">APIs de pagos:</strong> operar con ellas exige credenciales de comercio,
-            así que la prueba anónima solo confirma que la API del proveedor responde con su propio formato (por
-            ejemplo, su error de autenticación). No prueba que un pago se procese. Cuando el proveedor publica su
-            estado oficial, lo mostramos aparte, tal como él lo informa. “Señal débil” indica que la prueba solo
-            llega a la capa de entrada del proveedor. ¿Eres el proveedor y ves un error? Escríbenos a{" "}
-            <a href="mailto:finko.peru@gmail.com" className="text-primary hover:underline">finko.peru@gmail.com</a> y lo
-            corregimos.
-          </div>
+        <div className="mt-12 p-6 rounded-lg bg-foreground/5 border border-border text-sm text-muted-foreground leading-relaxed">
+          Revisamos cada fuente una vez por hora, sin clave ni cuenta. Solo marcamos “no responde” si falla dos veces
+          seguidas, para no alarmar por un corte de segundos. En los bancos y las pasarelas de pago solo podemos ver
+          su página o su puerta de entrada, no operar con ellas: por eso cada tarjeta dice qué revisamos. Nada de esto
+          garantiza continuidad.{" "}
+          <a href="/desarrolladores#metodologia" className="text-primary hover:underline">Cómo lo medimos, en detalle</a>.
+          ¿Eres el proveedor y ves un error? Escríbenos a{" "}
+          <a href="mailto:finko.peru@gmail.com" className="text-primary hover:underline">finko.peru@gmail.com</a>.
         </div>
 
         <p className="mt-10 text-muted-foreground">

@@ -6,6 +6,22 @@ El hash SHA-256 se calcula sobre el cuerpo completo, aunque solo se conserve un 
 
 | Corrida | Tipo | Registros | OK | Fallos | Drift | Archivo |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 20261203T024421Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T024421Z-fetch.json` |
+| 20261203T024407Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T024407Z-fetch.json` |
+| 20261203T024354Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T024354Z-fetch.json` |
+| 20261203T013926Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013926Z-fetch.json` |
+| 20261203T013912Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013912Z-fetch.json` |
+| 20261203T013859Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013859Z-fetch.json` |
+| 20261203T013846Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013846Z-fetch.json` |
+| 20261203T013833Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013833Z-fetch.json` |
+| 20261203T013819Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013819Z-fetch.json` |
+| 20261203T013806Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013806Z-fetch.json` |
+| 20261203T013752Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013752Z-fetch.json` |
+| 20261203T013739Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013739Z-fetch.json` |
+| 20261203T013726Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T013726Z-fetch.json` |
+| 20261203T005828Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T005828Z-fetch.json` |
+| 20261203T005231Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T005231Z-fetch.json` |
+| 20261203T005218Z | fetch | 1 | 1 | 0 |  | `evidence/runs/20261203T005218Z-fetch.json` |
 | 20261202T203512Z | fetch | 5 | 5 | 0 |  | `evidence/runs/20261202T203512Z-fetch.json` |
 | 20261202T010950Z | smoke | 10 | 10 | 0 | 0 | `evidence/runs/20261202T010950Z-smoke.json` |
 | 20261201T234716Z | smoke | 21 | 19 | 2 | 1 | `evidence/runs/20261201T234716Z-smoke.json` |

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261203T013752Z",
+  "kind": "fetch",
+  "started_at": "2026-12-03T01:37:52+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_pbi_pesca",
+      "name": "PBI por sectores - Pesca (variación % interanual)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 34,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01716AM/json/2023-12-03/2026-12-02/esp",
+      "sha256": "26fc5425a7d1a6c85a3f848268d5be4526fd2bc8a92d9f0ca1265e11e11d83a3",
+      "file": "data/pe_pbi_pesca.csv",
+      "meta_file": "data/pe_pbi_pesca.meta.json",
+      "raw_file": "data/raw/pe_pbi_pesca/20261203T013751Z-page1.json",
+      "elapsed_ms": 1187,
+      "window": {
+        "start": "2023-12-03",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

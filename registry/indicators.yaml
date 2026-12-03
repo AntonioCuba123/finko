@@ -3,6 +3,176 @@ description: Set mínimo verificable para arrancar. Cada indicador se extrae a d
 indicators:
 - extractor: bcrp_json
   frequency: diaria
+  id: pe_tc_sbs_eur
+  lookback_days: 90
+  name: 'Tipo de cambio venta (PEN por EUR)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PD04648PD
+  source: bcrp
+  status: verified
+  unit: PEN por EUR
+  verified_title: 'Tipo de cambio - TC Euro (S/ por Euro) - Venta'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_tc_brl_mensual
+  lookback_days: 1095
+  name: 'Tipo de cambio promedio mensual (PEN por BRL)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01237PM
+  source: bcrp
+  status: verified
+  unit: PEN por BRL
+  verified_title: 'Tipo de cambio de las principales monedas (promedio del periodo, S/ por UM) - Real Brasileño (R)'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_tc_clp_mensual
+  lookback_days: 1095
+  name: 'Tipo de cambio promedio mensual (PEN por CLP)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01239PM
+  source: bcrp
+  status: verified
+  unit: PEN por CLP
+  verified_title: 'Tipo de cambio de las principales monedas (promedio del periodo, S/ por UM) - Peso Chileno ($)'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_var
+  lookback_days: 1095
+  name: 'PBI por sectores - PBI total (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01728AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - PBI'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_agropecuario
+  lookback_days: 1095
+  name: 'PBI por sectores - Agropecuario (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01713AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Agropecuario'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_pesca
+  lookback_days: 1095
+  name: 'PBI por sectores - Pesca (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01716AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Pesca'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_mineria
+  lookback_days: 1095
+  name: 'PBI por sectores - Minería e hidrocarburos (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01717AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Minería e Hidrocarburos'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_manufactura
+  lookback_days: 1095
+  name: 'PBI por sectores - Manufactura (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01720AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Manufactura'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_electricidad
+  lookback_days: 1095
+  name: 'PBI por sectores - Electricidad y agua (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01723AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Electricidad y Agua'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_construccion
+  lookback_days: 1095
+  name: 'PBI por sectores - Construcción (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01724AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Construcción'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_comercio
+  lookback_days: 1095
+  name: 'PBI por sectores - Comercio (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01725AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Comercio'
+- extractor: bcrp_json
+  frequency: mensual
+  id: pe_pbi_servicios
+  lookback_days: 1095
+  name: 'PBI por sectores - Otros servicios (variación % interanual)'
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN01726AM
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: 'Producto bruto interno y demanda interna (variación porcentual interanual) - Otros Servicios'
+- extractor: bcrp_json
+  frequency: diaria
+  id: pe_tasa_referencia_bcrp
+  lookback_days: 1095
+  name: Tasa de referencia de la política monetaria - BCRP (%)
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PD12301MD
+  source: bcrp
+  status: verified
+  unit: '%'
+  verified_title: Tasas de interés - Tasa de Referencia de la Política Monetaria
+- combine: difference
+  extractor: bcrp_json
+  frequency: mensual
+  id: pe_balanza_comercial
+  lookback_days: 1095
+  name: Balanza comercial - exportaciones menos importaciones FOB (millones US$)
+  notes: Calculada como exportaciones (PN38714BM) menos importaciones (PN38718BM), ambas del BCRP.
+  request:
+    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
+  series: PN38714BM-PN38718BM
+  source: bcrp
+  status: verified
+  unit: millones US$
+  verified_title: Balanza comercial - valores FOB (millones US$) - Exportaciones / Importaciones
+- extractor: bcrp_json
+  frequency: diaria
   id: pe_tc_sbs_venta
   lookback_days: 90
   name: Tipo de cambio venta - Sistema bancario SBS (PEN por USD)
@@ -126,7 +296,7 @@ indicators:
   status: verified
   unit: BRL por USD
 - extractor: worldbank_json
-  frequency: mensual
+  frequency: anual
   id: intl_inflacion_per
   name: Inflación al consumidor del Perú (CPI, %)
   notes: Índice de precios al consumidor, variación anual (%)

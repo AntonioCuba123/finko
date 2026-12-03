@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_tasa_referencia_bcrp",
+  "name": "Tasa de referencia de la política monetaria - BCRP (%)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "%",
+  "frequency": "diaria",
+  "window": {
+    "start": "2023-12-04",
+    "end": "2026-12-03"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD12301MD/json/2023-12-04/2026-12-03/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:25:52+00:00",
+  "sha256": "2ee7774ee85519f83a2e4e18b3c341fcb687c796e48f485f0d4aac698b0f5170",
+  "generated_at": "2026-12-03T02:25:52+00:00",
+  "raw_file": "data/raw/pe_tasa_referencia_bcrp/20261203T022551Z-page1.json",
+  "title": "Tasas de interés",
+  "series_titles": [
+    "Tasas de interés - Tasa de Referencia de la Política Monetaria"
+  ],
+  "observations": 783,
+  "trimmed_trailing": 1,
+  "rows": 783,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

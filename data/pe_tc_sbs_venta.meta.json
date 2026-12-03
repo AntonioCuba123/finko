@@ -6,23 +6,23 @@
   "unit": "PEN por USD",
   "frequency": "diaria",
   "window": {
-    "start": "2026-08-23",
-    "end": "2026-11-21"
+    "start": "2026-09-04",
+    "end": "2026-12-03"
   },
-  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2026-08-23/2026-11-21/esp",
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2026-09-04/2026-12-03/esp",
   "http_status": 200,
   "content_type": "text/html; charset=UTF-8",
-  "fetched_at": "2026-11-21T22:56:13+00:00",
-  "sha256": "afd9b25eb4428b5e8e0f4e7d62ce486ab483c2aace0c6e953d740039e3fd47ec",
-  "generated_at": "2026-11-21T22:56:13+00:00",
-  "raw_file": "data/raw/pe_tc_sbs_venta/20261121T225613Z-page1.json",
+  "fetched_at": "2026-12-03T02:26:09+00:00",
+  "sha256": "d4bbb3135d537433fc30b2a9ce532172de49160de64b27cb7c0be540559db2a3",
+  "generated_at": "2026-12-03T02:26:09+00:00",
+  "raw_file": "data/raw/pe_tc_sbs_venta/20261203T022609Z-page1.json",
   "title": "Tipo de cambio",
   "series_titles": [
     "Tipo de cambio - TC Sistema bancario SBS (S/ por US$) - Venta"
   ],
-  "observations": 64,
-  "trimmed_trailing": 1,
-  "rows": 64,
+  "observations": 63,
+  "trimmed_trailing": 2,
+  "rows": 63,
   "columns": [
     "series",
     "date",

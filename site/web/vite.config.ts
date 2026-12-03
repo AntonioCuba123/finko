@@ -19,6 +19,7 @@ export default defineConfig(({ command }) => ({
       input: {
         index: here('./index.html'),
         privacidad: here('./privacidad.html'),
+        desarrolladores: here('./desarrolladores.html'),
         notFound: here('./404.html'),
       },
     },

@@ -44,6 +44,8 @@ export interface Source {
   license: License;
   last_check?: Check | null;
   // Share of our hourly checks in the last 14 days that answered as expected.
+  probe_target?: 'datos' | 'descriptor' | 'credenciales' | 'portal' | null;
+  probe_target_label?: string | null;
   availability?: { days: number; checks: number; ok: number; pct: number } | null;
 }
 
@@ -155,7 +157,9 @@ export function health(source: Source): Health {
   if (!source.monitored || !check) return { tone: 'none', label: 'Sin prueba automática' };
   if (!check.ok) return { tone: 'fail', label: 'Cambió o no responde' };
   // Payment APIs need merchant credentials: an anonymous probe only shows the API answers.
-  if (source.scope === 'pagos') return { tone: 'ok', label: 'API responde' };
+  // Say what answered: a portal page loading is not an API working.
+  if (source.probe_target === 'portal') return { tone: 'ok', label: 'Portal en línea' };
+  if (source.probe_target === 'credenciales' || source.scope === 'pagos') return { tone: 'ok', label: 'API responde' };
   // ok with a non-200 code means the expected answer, e.g. 400 when the API requires a key.
   return check.http === 200 ? { tone: 'ok', label: 'Responde' } : { tone: 'ok', label: 'Sin cambios' };
 }
@@ -177,6 +181,14 @@ export function checkMeta(source: Source): string {
   const elapsed = check.elapsed_ms != null ? ` · ${check.elapsed_ms} ms` : '';
   const stale = source.state === 'sin_datos_recientes' ? ' · dato antiguo' : '';
   return `HTTP ${check.http || 'sin respuesta'}${expected}${elapsed} · ${relativeTime(check.at)}${stale}`;
+}
+
+/** Plain-language check line for the cards; the HTTP detail lives on /desarrolladores and the API. */
+export function checkSimple(source: Source): string {
+  const check = source.last_check;
+  if (!check) return 'Sin prueba automática';
+  const stale = source.state === 'sin_datos_recientes' ? ' (dato antiguo)' : '';
+  return `Revisado ${relativeTime(check.at)}${stale}`;
 }
 
 /** Fecha del último chequeo, con el rango si la corrida fue parcial. */

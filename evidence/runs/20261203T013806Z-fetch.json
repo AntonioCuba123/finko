@@ -1,0 +1,32 @@
+{
+  "run_id": "20261203T013806Z",
+  "kind": "fetch",
+  "started_at": "2026-12-03T01:38:06+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_pbi_mineria",
+      "name": "PBI por sectores - Minería e hidrocarburos (variación % interanual)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 34,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01717AM/json/2023-12-03/2026-12-02/esp",
+      "sha256": "8ebb74e32a60de82cf1246a55a1d5a8eb84fa8910e201e8352a8c2ecb73a94a7",
+      "file": "data/pe_pbi_mineria.csv",
+      "meta_file": "data/pe_pbi_mineria.meta.json",
+      "raw_file": "data/raw/pe_pbi_mineria/20261203T013804Z-page1.json",
+      "elapsed_ms": 1179,
+      "window": {
+        "start": "2023-12-03",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

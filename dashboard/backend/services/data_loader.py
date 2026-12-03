@@ -21,7 +21,8 @@ from services.rastro_source import RastroSource, SeriesSource, merge_series, res
 
 MAX_OBSERVATION_AGE_DAYS = {
     IndicatorFrequency.DIARIA: 7,
-    IndicatorFrequency.MENSUAL: 60,
+    # Monthly series are published 1-2 months after the period closes (e.g. BCRP trade balance).
+    IndicatorFrequency.MENSUAL: 75,
     IndicatorFrequency.ANUAL: 550,
 }
 

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261203T013846Z",
+  "kind": "fetch",
+  "started_at": "2026-12-03T01:38:46+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_pbi_construccion",
+      "name": "PBI por sectores - Construcción (variación % interanual)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 34,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01724AM/json/2023-12-03/2026-12-02/esp",
+      "sha256": "410e4b49f942e749ef2709622d4aa609f5497d15e7e33d9f1c393d827b21df6b",
+      "file": "data/pe_pbi_construccion.csv",
+      "meta_file": "data/pe_pbi_construccion.meta.json",
+      "raw_file": "data/raw/pe_pbi_construccion/20261203T013845Z-page1.json",
+      "elapsed_ms": 1253,
+      "window": {
+        "start": "2023-12-03",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

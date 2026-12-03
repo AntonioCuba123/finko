@@ -12,7 +12,7 @@ if (!existsSync(`${dist}index.html`)) {
 }
 
 // Archivos del diseno anterior y del build anterior.
-const generated = ['index.html', 'privacidad.html', '404.html', 'assets', 'app.js', 'styles.css', 'constellation.js'];
+const generated = ['index.html', 'privacidad.html', 'desarrolladores.html', '404.html', 'assets', 'app.js', 'styles.css', 'constellation.js'];
 for (const name of generated) rmSync(`${pub}${name}`, { recursive: true, force: true });
 
 for (const name of readdirSync(dist)) cpSync(`${dist}${name}`, `${pub}${name}`, { recursive: true });

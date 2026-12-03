@@ -1,10 +1,11 @@
 {
-  "generado": "2026-12-02T17:40:27+00:00",
+  "generado": "2026-12-03T02:45:42+00:00",
   "descripcion": "Series económicas de Perú y de contraste internacional que sigue finKO. Solo fuentes cuya licencia permite redistribuir citando.",
   "archivos": {
     "csv": "https://finko.fyi/datos/finko-indicadores.csv",
     "parquet": "https://finko.fyi/datos/finko-indicadores.parquet",
-    "notebook": "https://finko.fyi/datos/finko-indicadores.ipynb"
+    "notebook": "https://finko.fyi/datos/finko-indicadores.ipynb",
+    "colab": "https://colab.research.google.com/github/AntonioCuba123/finko/blob/main/site/public/datos/finko-indicadores.ipynb"
   },
   "columnas": [
     "serie_id",
@@ -17,56 +18,280 @@
   ],
   "series": [
     {
+      "id": "pe_tc_sbs_eur",
+      "nombre": "Tipo de cambio venta (PEN por EUR)",
+      "unidad": "PEN por EUR",
+      "frecuencia": "diaria",
+      "codigo_en_la_fuente": "PD04648PD",
+      "desde": "2026-09-03",
+      "hasta": "2026-12-01",
+      "observaciones": 63,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Tipo de cambio venta (PEN por EUR)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_tc_brl_mensual",
+      "nombre": "Tipo de cambio promedio mensual (PEN por BRL)",
+      "unidad": "PEN por BRL",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01237PM",
+      "desde": "2023-12-01",
+      "hasta": "2026-10-01",
+      "observaciones": 35,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Tipo de cambio promedio mensual (PEN por BRL)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_tc_clp_mensual",
+      "nombre": "Tipo de cambio promedio mensual (PEN por CLP)",
+      "unidad": "PEN por CLP",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01239PM",
+      "desde": "2023-12-01",
+      "hasta": "2026-10-01",
+      "observaciones": 35,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Tipo de cambio promedio mensual (PEN por CLP)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_var",
+      "nombre": "PBI por sectores - PBI total (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01728AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - PBI total (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_agropecuario",
+      "nombre": "PBI por sectores - Agropecuario (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01713AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Agropecuario (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_pesca",
+      "nombre": "PBI por sectores - Pesca (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01716AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Pesca (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_mineria",
+      "nombre": "PBI por sectores - Minería e hidrocarburos (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01717AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Minería e hidrocarburos (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_manufactura",
+      "nombre": "PBI por sectores - Manufactura (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01720AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Manufactura (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_electricidad",
+      "nombre": "PBI por sectores - Electricidad y agua (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01723AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Electricidad y agua (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_construccion",
+      "nombre": "PBI por sectores - Construcción (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01724AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Construcción (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_comercio",
+      "nombre": "PBI por sectores - Comercio (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01725AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Comercio (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_pbi_servicios",
+      "nombre": "PBI por sectores - Otros servicios (variación % interanual)",
+      "unidad": "%",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN01726AM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «PBI por sectores - Otros servicios (variación % interanual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_tasa_referencia_bcrp",
+      "nombre": "Tasa de referencia de la política monetaria - BCRP (%)",
+      "unidad": "%",
+      "frecuencia": "diaria",
+      "codigo_en_la_fuente": "PD12301MD",
+      "desde": "2023-12-04",
+      "hasta": "2026-12-02",
+      "observaciones": 740,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Tasa de referencia de la política monetaria - BCRP (%)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "pe_balanza_comercial",
+      "nombre": "Balanza comercial - exportaciones menos importaciones FOB (millones US$)",
+      "unidad": "millones US$",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": "PN38714BM-PN38718BM",
+      "desde": "2023-12-01",
+      "hasta": "2026-09-01",
+      "observaciones": 34,
+      "nota": null,
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
+      "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
+      "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Balanza comercial - exportaciones menos importaciones FOB (millones US$)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
       "id": "pe_tc_sbs_venta",
       "nombre": "Tipo de cambio venta - Sistema bancario SBS (PEN por USD)",
       "unidad": "PEN por USD",
       "frecuencia": "diaria",
       "codigo_en_la_fuente": "PD04640PD",
       "desde": "2025-11-03",
-      "hasta": "2026-11-30",
-      "observaciones": 265,
+      "hasta": "2026-12-01",
+      "observaciones": 266,
       "nota": null,
-      "fuente": "Banco Central de Reserva del Peru (BCRPData)",
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
       "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
-      "licencia": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
-      "cita": "Banco Central de Reserva del Peru (BCRPData), serie «Tipo de cambio venta - Sistema bancario SBS (PEN por USD)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Tipo de cambio venta - Sistema bancario SBS (PEN por USD)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "pe_ipc_var_mensual",
-      "nombre": "Inflacion Lima Metropolitana (variacion % mensual)",
+      "nombre": "Inflación Lima Metropolitana (variación % mensual)",
       "unidad": "%",
       "frecuencia": "mensual",
       "codigo_en_la_fuente": "PN01271PM",
-      "desde": "2023-11-01",
+      "desde": "2023-12-01",
       "hasta": "2026-10-01",
-      "observaciones": 36,
+      "observaciones": 35,
       "nota": null,
-      "fuente": "Banco Central de Reserva del Peru (BCRPData)",
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
       "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
-      "licencia": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
-      "cita": "Banco Central de Reserva del Peru (BCRPData), serie «Inflacion Lima Metropolitana (variacion % mensual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Inflación Lima Metropolitana (variación % mensual)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "pe_ipc_var_12m",
-      "nombre": "Inflacion Lima Metropolitana (variacion % 12 meses)",
+      "nombre": "Inflación Lima Metropolitana (variación % 12 meses)",
       "unidad": "%",
       "frecuencia": "mensual",
       "codigo_en_la_fuente": "PN01273PM",
-      "desde": "2023-11-01",
+      "desde": "2023-12-01",
       "hasta": "2026-10-01",
-      "observaciones": 36,
+      "observaciones": 35,
       "nota": null,
-      "fuente": "Banco Central de Reserva del Peru (BCRPData)",
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
       "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
-      "licencia": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
-      "cita": "Banco Central de Reserva del Peru (BCRPData), serie «Inflacion Lima Metropolitana (variacion % 12 meses)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Inflación Lima Metropolitana (variación % 12 meses)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_pib_per_usd",
-      "nombre": "PBI del Peru en dolares corrientes",
+      "nombre": "PBI del Perú en dólares corrientes",
       "unidad": "USD corrientes",
       "frecuencia": "anual",
       "codigo_en_la_fuente": null,
@@ -78,11 +303,11 @@
       "fuente_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (API v2 de indicadores), serie «PBI del Peru en dolares corrientes». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (API v2 de indicadores), serie «PBI del Perú en dólares corrientes». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_poblacion_per",
-      "nombre": "Poblacion total del Peru",
+      "nombre": "Población total del Perú",
       "unidad": "personas",
       "frecuencia": "anual",
       "codigo_en_la_fuente": null,
@@ -94,11 +319,11 @@
       "fuente_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (API v2 de indicadores), serie «Poblacion total del Peru». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (API v2 de indicadores), serie «Población total del Perú». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_pib_per_crecimiento",
-      "nombre": "Crecimiento del PBI real del Peru (WEO)",
+      "nombre": "Crecimiento del PBI real del Perú (WEO)",
       "unidad": "%",
       "frecuencia": "anual",
       "codigo_en_la_fuente": null,
@@ -110,7 +335,7 @@
       "fuente_url": "https://data.imf.org/en/Resource-Pages/IMF-API",
       "licencia": "Article IV Consultation Staff Reports; uso con cita de fuente y fecha",
       "licencia_url": "https://data.imf.org/en/Resource-Pages/IMF-API",
-      "cita": "Fondo Monetario Internacional (SDMX 3.0), serie «Crecimiento del PBI real del Peru (WEO)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Fondo Monetario Internacional (SDMX 3.0), serie «Crecimiento del PBI real del Perú (WEO)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_tc_usd_eur",
@@ -124,13 +349,13 @@
       "nota": null,
       "fuente": "Banco Central Europeo (Data Portal)",
       "fuente_url": "https://data.ecb.europa.eu/help/api/overview",
-      "licencia": "Uso libre de la informacion del sitio citando al BCE; si se vende, avisar al comprador que es gratuita en el sitio",
+      "licencia": "Uso libre de la información del sitio citando al BCE; si se vende, avisar al comprador que es gratuita en el sitio",
       "licencia_url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
-      "cita": "Banco Central Europeo (Data Portal), serie «Tipo de cambio USD por EUR (BCE)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central Europeo (Data Portal), serie «Tipo de cambio USD por EUR (BCE)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_tasa_politica_eeuu",
-      "nombre": "Tasa de politica monetaria de EE. UU. (BIS)",
+      "nombre": "Tasa de política monetaria de EE. UU. (BIS)",
       "unidad": "%",
       "frecuencia": "mensual",
       "codigo_en_la_fuente": null,
@@ -142,13 +367,13 @@
       "fuente_url": "https://stats.bis.org/api-doc/v2/",
       "licencia": "Uso no restringido con cita del BIS; reglas para traducciones y uso comercial",
       "licencia_url": "https://data.bis.org/help/legal",
-      "cita": "Banco de Pagos Internacionales (BIS), serie «Tasa de politica monetaria de EE. UU. (BIS)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco de Pagos Internacionales (BIS), serie «Tasa de política monetaria de EE. UU. (BIS)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_inflacion_per",
       "nombre": "Inflación al consumidor del Perú (CPI, %)",
       "unidad": "%",
-      "frecuencia": "mensual",
+      "frecuencia": "anual",
       "codigo_en_la_fuente": null,
       "desde": "1976-01-01",
       "hasta": "2025-01-01",
@@ -158,7 +383,7 @@
       "fuente_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (API v2 de indicadores), serie «Inflación al consumidor del Perú (CPI, %)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (API v2 de indicadores), serie «Inflación al consumidor del Perú (CPI, %)». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_agricultura_per",
@@ -174,7 +399,39 @@
       "fuente_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (API v2 de indicadores), serie «Valor agregado de agricultura (% del PIB) Perú». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (API v2 de indicadores), serie «Valor agregado de agricultura (% del PIB) Perú». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "intl_com_cobre",
+      "nombre": "Precio mundial del cobre",
+      "unidad": "USD por tonelada métrica",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": null,
+      "desde": "2017-01-01",
+      "hasta": "2026-11-01",
+      "observaciones": 119,
+      "nota": null,
+      "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
+      "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
+      "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del cobre». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "intl_com_estano",
+      "nombre": "Precio mundial del estaño",
+      "unidad": "USD por tonelada métrica",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": null,
+      "desde": "2017-01-01",
+      "hasta": "2026-11-01",
+      "observaciones": 119,
+      "nota": null,
+      "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
+      "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
+      "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del estaño». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_com_oro",
@@ -186,11 +443,11 @@
       "hasta": "2026-10-01",
       "observaciones": 119,
       "nota": null,
-      "fuente": "Banco Central de Reserva del Peru (BCRPData)",
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
       "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
-      "licencia": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
-      "cita": "Banco Central de Reserva del Peru (BCRPData), serie «Precio mensual del oro LME». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Precio mensual del oro LME». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_com_plata",
@@ -202,11 +459,59 @@
       "hasta": "2026-10-01",
       "observaciones": 119,
       "nota": null,
-      "fuente": "Banco Central de Reserva del Peru (BCRPData)",
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
       "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
-      "licencia": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
-      "cita": "Banco Central de Reserva del Peru (BCRPData), serie «Precio mensual de la plata». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Precio mensual de la plata». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "intl_com_plomo",
+      "nombre": "Precio mundial del plomo",
+      "unidad": "USD por tonelada métrica",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": null,
+      "desde": "2017-01-01",
+      "hasta": "2026-11-01",
+      "observaciones": 119,
+      "nota": null,
+      "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
+      "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
+      "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del plomo». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "intl_com_zinc",
+      "nombre": "Precio mundial del zinc",
+      "unidad": "USD por tonelada métrica",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": null,
+      "desde": "2017-01-01",
+      "hasta": "2026-11-01",
+      "observaciones": 119,
+      "nota": null,
+      "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
+      "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
+      "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del zinc». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
+    },
+    {
+      "id": "intl_com_niquel",
+      "nombre": "Precio mundial del níquel",
+      "unidad": "USD por tonelada métrica",
+      "frecuencia": "mensual",
+      "codigo_en_la_fuente": null,
+      "desde": "2017-01-01",
+      "hasta": "2026-11-01",
+      "observaciones": 119,
+      "nota": null,
+      "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
+      "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
+      "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del níquel». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_com_petroleo_wti",
@@ -218,11 +523,11 @@
       "hasta": "2026-10-01",
       "observaciones": 119,
       "nota": null,
-      "fuente": "Banco Central de Reserva del Peru (BCRPData)",
+      "fuente": "Banco Central de Reserva del Perú (BCRPData)",
       "fuente_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
-      "licencia": "Uso informativo; reproduccion total o parcial con cita de la fuente; sin garantia de continuidad",
+      "licencia": "Uso informativo; reproducción total o parcial con cita de la fuente; sin garantía de continuidad",
       "licencia_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
-      "cita": "Banco Central de Reserva del Peru (BCRPData), serie «Precio mensual del petróleo WTI». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Central de Reserva del Perú (BCRPData), serie «Precio mensual del petróleo WTI». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_com_cafe_arabica",
@@ -231,14 +536,14 @@
       "frecuencia": "mensual",
       "codigo_en_la_fuente": null,
       "desde": "2017-01-01",
-      "hasta": "2026-10-01",
-      "observaciones": 118,
+      "hasta": "2026-11-01",
+      "observaciones": 119,
       "nota": null,
       "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
       "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del café arábica». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del café arábica». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_com_cacao",
@@ -247,14 +552,14 @@
       "frecuencia": "mensual",
       "codigo_en_la_fuente": null,
       "desde": "2017-01-01",
-      "hasta": "2026-10-01",
-      "observaciones": 118,
+      "hasta": "2026-11-01",
+      "observaciones": 119,
       "nota": null,
       "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
       "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del cacao». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial del cacao». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     },
     {
       "id": "intl_com_harina_pescado",
@@ -263,36 +568,15 @@
       "frecuencia": "mensual",
       "codigo_en_la_fuente": null,
       "desde": "2017-01-01",
-      "hasta": "2026-10-01",
-      "observaciones": 118,
+      "hasta": "2026-11-01",
+      "observaciones": 119,
       "nota": null,
       "fuente": "Banco Mundial (Commodity Price Data / Pink Sheet)",
       "fuente_url": "https://www.worldbank.org/en/research/commodity-markets",
       "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
       "licencia_url": "https://data.worldbank.org/summary-terms-of-use",
-      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial de la harina de pescado». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-02."
+      "cita": "Banco Mundial (Commodity Price Data / Pink Sheet), serie «Precio mundial de la harina de pescado». Obtenido vía finKO (https://finko.fyi/datos) el 2026-12-03."
     }
   ],
-  "excluidas": [
-    {
-      "id": "intl_com_cobre",
-      "motivo": "Precio LME: licencia de la London Metal Exchange sin revisar"
-    },
-    {
-      "id": "intl_com_estano",
-      "motivo": "Precio LME: licencia de la London Metal Exchange sin revisar"
-    },
-    {
-      "id": "intl_com_niquel",
-      "motivo": "Precio LME: licencia de la London Metal Exchange sin revisar"
-    },
-    {
-      "id": "intl_com_plomo",
-      "motivo": "Precio LME: licencia de la London Metal Exchange sin revisar"
-    },
-    {
-      "id": "intl_com_zinc",
-      "motivo": "Precio LME: licencia de la London Metal Exchange sin revisar"
-    }
-  ]
+  "excluidas": []
 }

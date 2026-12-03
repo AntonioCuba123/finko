@@ -6,7 +6,7 @@ import { TimeSeriesChart } from '../components/TimeSeriesChart';
 import { DataTable } from '../components/DataTable';
 import { StatusBar } from '../components/StatusBar';
 import { useWebSocket } from '../hooks/useWebSocket';
-import { INDICATOR_CONFIG, formatNumber, formatDate, getTrendClass, getTrendArrow, getTrendChange } from '../utils/format';
+import { INDICATOR_CONFIG, formatNumber, formatPeriod, getTrendClass, getTrendArrow, getTrendChange } from '../utils/format';
 import { Fragment, lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { IndicatorData, IndicatorId } from '../types/indicators';
 import type { EChartsRange } from '../components/EChartsTimeSeriesChart';
@@ -70,6 +70,20 @@ const INDICATOR_ORDER: IndicatorId[] = [
   'pe_tc_sbs_venta',
   'pe_ipc_var_mensual',
   'pe_ipc_var_12m',
+  'pe_tasa_referencia_bcrp',
+  'pe_balanza_comercial',
+  'pe_pbi_var',
+  'pe_pbi_agropecuario',
+  'pe_pbi_pesca',
+  'pe_pbi_mineria',
+  'pe_pbi_manufactura',
+  'pe_pbi_electricidad',
+  'pe_pbi_construccion',
+  'pe_pbi_comercio',
+  'pe_pbi_servicios',
+  'pe_tc_sbs_eur',
+  'pe_tc_brl_mensual',
+  'pe_tc_clp_mensual',
   'pe_deuda_atendida_mef',
   'intl_pib_per_usd',
   'intl_poblacion_per',
@@ -93,7 +107,7 @@ const INDICATOR_ORDER: IndicatorId[] = [
   'intl_crypto_btc_usd',
 ];
 
-type IndicatorGroup = 'peru' | 'markets' | 'commodities' | 'digitalAssets';
+type IndicatorGroup = 'peru' | 'sectors' | 'markets' | 'commodities' | 'digitalAssets';
 
 const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId[] }> = {
   peru: {
@@ -102,6 +116,8 @@ const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId
       'pe_tc_sbs_venta',
       'pe_ipc_var_mensual',
       'pe_ipc_var_12m',
+      'pe_tasa_referencia_bcrp',
+      'pe_balanza_comercial',
       'intl_inflacion_per',
       'pe_deuda_atendida_mef',
       'intl_pib_per_usd',
@@ -110,9 +126,13 @@ const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId
       'intl_agricultura_per',
     ],
   },
+  sectors: {
+    label: 'Sectores (PBI)',
+    ids: ['pe_pbi_var', 'pe_pbi_agropecuario', 'pe_pbi_pesca', 'pe_pbi_mineria', 'pe_pbi_manufactura', 'pe_pbi_electricidad', 'pe_pbi_construccion', 'pe_pbi_comercio', 'pe_pbi_servicios'],
+  },
   markets: {
     label: 'Divisas y tasas',
-    ids: ['intl_tc_usd_eur', 'intl_tc_usd_brl', 'intl_tasa_politica_eeuu'],
+    ids: ['pe_tc_sbs_eur', 'pe_tc_brl_mensual', 'pe_tc_clp_mensual', 'intl_tc_usd_eur', 'intl_tc_usd_brl', 'intl_tasa_politica_eeuu'],
   },
   commodities: {
     label: 'Materias primas',
@@ -136,7 +156,7 @@ const INDICATOR_GROUPS: Record<IndicatorGroup, { label: string; ids: IndicatorId
   },
 };
 
-const INDICATOR_GROUP_ORDER: IndicatorGroup[] = ['peru', 'markets', 'commodities', 'digitalAssets'];
+const INDICATOR_GROUP_ORDER: IndicatorGroup[] = ['peru', 'sectors', 'markets', 'commodities', 'digitalAssets'];
 
 const COMMODITY_SECTION_STARTS: Partial<Record<IndicatorId, string>> = {
   intl_com_cobre: 'Metales industriales',
@@ -256,7 +276,7 @@ function StatisticsView({ indicators }: { indicators: IndicatorData[] }) {
                         <td className="text-right tabular-nums">
                           {latest === undefined ? '—' : formatNumber(latest, indicator.meta.unit)}
                         </td>
-                        <td>{latestPoint ? formatDate(latestPoint.date) : '—'}</td>
+                        <td>{latestPoint ? formatPeriod(latestPoint.date, indicator.meta.frequency) : '—'}</td>
                         <td className="text-right tabular-nums">
                           {minimum === undefined ? '—' : formatNumber(minimum, indicator.meta.unit)}
                         </td>
@@ -453,7 +473,12 @@ export function Dashboard() {
                   <h3 className="panel-title">{config.shortName}</h3>
                   <span className={`text-xs font-mono ${trendClass}`}>{trendArrow} {trendPct}</span>
                 </div>
-                <span className="text-xs text-bloomberg-textMuted font-mono">{indicator.meta.frequency}</span>
+                <span className="text-xs text-bloomberg-textMuted font-mono text-right" title={`Frecuencia ${indicator.meta.frequency}`}>
+                  {latest ? formatPeriod(latest.date, indicator.meta.frequency) : indicator.meta.frequency}
+                  {indicator.freshness?.status === 'stale' && (
+                    <span className="ml-1 text-bloomberg-red" title={`El dato más reciente tiene ${indicator.freshness.age_days} días`}>· atrasado</span>
+                  )}
+                </span>
               </div>
 
               {latest && (
@@ -500,7 +525,7 @@ export function Dashboard() {
                 <DataTable
                   data={data.slice(-10).reverse()}
                   formatValue={(v: number) => formatNumber(v, indicator.meta.unit)}
-                  formatDate={formatDate}
+                  formatDate={(date: string) => formatPeriod(date, indicator.meta.frequency)}
                 />
                 <div className="mt-2 flex gap-2 text-xs">
                   <button onClick={() => exportCSV(indicator)} className="text-bloomberg-textMuted hover:text-bloomberg-accent" title="Exportar CSV">

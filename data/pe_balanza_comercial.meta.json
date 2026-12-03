@@ -1,0 +1,35 @@
+{
+  "indicator_id": "pe_balanza_comercial",
+  "name": "Balanza comercial - exportaciones menos importaciones FOB (millones US$)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "millones US$",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-12-04",
+    "end": "2026-12-03"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN38714BM-PN38718BM/json/2023-12-04/2026-12-03/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:26:00+00:00",
+  "sha256": "5ca2589f94dc36625a242990b69e2f47038bf154b65512e2dc896538256a8ccf",
+  "generated_at": "2026-12-03T02:26:00+00:00",
+  "raw_file": "data/raw/pe_balanza_comercial/20261203T022600Z-page1.json",
+  "title": "Balanza comercial - valores FOB (millones US$)",
+  "series_titles": [
+    "Balanza comercial - valores FOB (millones US$) - Exportaciones",
+    "Balanza comercial - valores FOB (millones US$) - Importaciones"
+  ],
+  "observations": 34,
+  "trimmed_trailing": 0,
+  "rows": 34,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

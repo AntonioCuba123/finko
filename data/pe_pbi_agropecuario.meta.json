@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_pbi_agropecuario",
+  "name": "PBI por sectores - Agropecuario (variación % interanual)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "%",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-12-04",
+    "end": "2026-12-03"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01713AM/json/2023-12-04/2026-12-03/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:24:42+00:00",
+  "sha256": "f43dbf7f2383dfd539a845c1eb9627a92afb9f5dac479a5b90e54315fbdf0b8c",
+  "generated_at": "2026-12-03T02:24:42+00:00",
+  "raw_file": "data/raw/pe_pbi_agropecuario/20261203T022442Z-page1.json",
+  "title": "Producto bruto interno y demanda interna (variación porcentual interanual)",
+  "series_titles": [
+    "Producto bruto interno y demanda interna (variación porcentual interanual) - Agropecuario"
+  ],
+  "observations": 34,
+  "trimmed_trailing": 0,
+  "rows": 34,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

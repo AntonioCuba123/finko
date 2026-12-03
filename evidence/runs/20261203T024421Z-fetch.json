@@ -1,0 +1,32 @@
+{
+  "run_id": "20261203T024421Z",
+  "kind": "fetch",
+  "started_at": "2026-12-03T02:44:21+00:00",
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "pe_tc_clp_mensual",
+      "name": "Tipo de cambio promedio mensual (PEN por CLP)",
+      "source": "bcrp",
+      "status": 200,
+      "rows": 35,
+      "pages": 1,
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01239PM/json/2023-12-03/2026-12-02/esp",
+      "sha256": "5525d2645b8e3b8a41956a01d22bdc31c44ebedb0e304851fd8a77108cd234ca",
+      "file": "data/pe_tc_clp_mensual.csv",
+      "meta_file": "data/pe_tc_clp_mensual.meta.json",
+      "raw_file": "data/raw/pe_tc_clp_mensual/20261203T024419Z-page1.json",
+      "elapsed_ms": 1201,
+      "window": {
+        "start": "2023-12-03",
+        "end": "2026-12-02"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

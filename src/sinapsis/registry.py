@@ -11,6 +11,8 @@ from .config import Paths
 
 SCOPES = {"peru", "pagos", "internacional", "banca_abierta"}
 PROBE_METHODS = {"GET", "POST"}
+# What the automatic check actually reaches, so a page that loads is never read as an API that works.
+PROBE_TARGETS = {"datos", "descriptor", "credenciales", "portal"}
 STATUSES = {
     "verified",
     "partial",
@@ -120,6 +122,8 @@ def validate(sources: Iterable[dict[str, Any]], indicators: Iterable[dict[str, A
                 issues.append(f"{label}: probe.expect debe ser una lista de codigos HTTP")
             if probe.get("severity", "warn") not in SEVERITIES:
                 issues.append(f"{label}: probe.severity invalido")
+            if probe.get("target") not in PROBE_TARGETS:
+                issues.append(f"{label}: probe.target debe ser uno de {sorted(PROBE_TARGETS)}")
             if str(probe.get("method", "GET")).upper() not in PROBE_METHODS:
                 issues.append(f"{label}: probe.method debe ser GET o POST")
             if "weak" in probe and not isinstance(probe["weak"], bool):

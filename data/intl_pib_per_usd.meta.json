@@ -1,21 +1,21 @@
 {
   "indicator_id": "intl_pib_per_usd",
-  "name": "PBI del Peru en dolares corrientes",
+  "name": "PBI del Perú en dólares corrientes",
   "source": "worldbank",
   "extractor": "worldbank_json",
   "unit": "USD corrientes",
   "frequency": "anual",
   "window": {
-    "start": "2025-11-21",
-    "end": "2026-11-21"
+    "start": "2025-12-03",
+    "end": "2026-12-03"
   },
   "request_url": "https://api.worldbank.org/v2/country/per/indicator/NY.GDP.MKTP.CD?format=json&mrv=10",
   "http_status": 200,
   "content_type": "application/json;charset=utf-8",
-  "fetched_at": "2026-11-21T22:45:35+00:00",
+  "fetched_at": "2026-12-03T02:26:35+00:00",
   "sha256": "76fe06a2052567d1b8c62312edfc340cd3edcc7a3a1eddf9bec8d2ff4b6bb09f",
-  "generated_at": "2026-11-21T22:45:35+00:00",
-  "raw_file": "data/raw/intl_pib_per_usd/20261121T224534Z-page1.json",
+  "generated_at": "2026-12-03T02:26:35+00:00",
+  "raw_file": "data/raw/intl_pib_per_usd/20261203T022635Z-page1.json",
   "last_updated": "2026-11-11",
   "total": 10,
   "observations": 10,

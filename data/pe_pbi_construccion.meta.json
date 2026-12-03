@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_pbi_construccion",
+  "name": "PBI por sectores - Construcción (variación % interanual)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "%",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-12-04",
+    "end": "2026-12-03"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01724AM/json/2023-12-04/2026-12-03/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:25:25+00:00",
+  "sha256": "410e4b49f942e749ef2709622d4aa609f5497d15e7e33d9f1c393d827b21df6b",
+  "generated_at": "2026-12-03T02:25:25+00:00",
+  "raw_file": "data/raw/pe_pbi_construccion/20261203T022525Z-page1.json",
+  "title": "Producto bruto interno y demanda interna (variación porcentual interanual)",
+  "series_titles": [
+    "Producto bruto interno y demanda interna (variación porcentual interanual) - Construcción"
+  ],
+  "observations": 34,
+  "trimmed_trailing": 0,
+  "rows": 34,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

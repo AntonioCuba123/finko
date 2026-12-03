@@ -22,6 +22,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2024-01-02/2024-01-10/esp"
       expect: [200]
       severity: critical
@@ -65,6 +66,7 @@ sources:
     status: partial
     verified_on: "2026-11-10"
     probe:
+      target: descriptor
       url: "https://mvnet.smv.gob.pe/SMV.OpenData.wsGen/SMV.ServiciosOpenData.WCF.ServiceEmpresas.svc/ssl?wsdl"
       expect: [200]
       severity: warn
@@ -89,6 +91,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://api.datosabiertos.mef.gob.pe/DatosAbiertos/v1/datastore_search?resource_id=43b4001c-29dc-4453-bc97-42f49a02c316&limit=1"
       expect: [200]
       severity: critical
@@ -113,6 +116,7 @@ sources:
     status: no_verificado
     verified_on: "2026-11-10"
     probe:
+      target: portal
       url: "https://www.datosabiertos.gob.pe/"
       expect: [200]
       severity: info
@@ -136,6 +140,7 @@ sources:
     status: commercial_only
     verified_on: "2026-11-10"
     probe:
+      target: portal
       url: "https://www.viabcp.com/empresas/open-economy"
       expect: [200]
       severity: info
@@ -159,6 +164,7 @@ sources:
     status: commercial_only
     verified_on: "2026-11-10"
     probe:
+      target: portal
       url: "https://www.bbva.pe/empresas/apis-bbva.html"
       expect: [200]
       severity: info
@@ -182,6 +188,7 @@ sources:
     status: commercial_only
     verified_on: "2026-11-10"
     probe:
+      target: portal
       url: "https://interbank.pe/empresas-instituciones/integracion-tecnica"
       expect: [200]
       severity: info
@@ -205,6 +212,7 @@ sources:
     status: commercial_only
     verified_on: "2026-11-10"
     probe:
+      target: portal
       url: "https://developer.scotiabank.com/en.html"
       expect: [200]
       severity: info
@@ -233,6 +241,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.culqi.com/v2/charges"
       expect: [401]
       severity: warn
@@ -257,6 +266,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://apiprod.vnforapps.com/api.security/v1/security"
       expect: [400]
       severity: warn
@@ -281,6 +291,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.micuentaweb.pe/api-payment/V4/Charge/SDKTest"
       expect: [200]
       severity: warn
@@ -305,6 +316,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.mercadopago.com/v1/payment_methods"
       expect: [401]
       severity: warn
@@ -332,6 +344,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://services.pagoefectivo.pe/v1/authorizations"
       method: POST
       json: {}
@@ -358,6 +371,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.openpay.pe/v1/m00000000000000000000/charges"
       expect: [401]
       severity: warn
@@ -382,6 +396,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.kushkipagos.com/"
       expect: [403]
       severity: warn
@@ -410,6 +425,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.payulatam.com/payments-api/4.0/service.cgi"
       expect: [404]
       severity: warn
@@ -437,6 +453,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://api.dlocal.com/payments-methods?country=PE"
       expect: [400]
       severity: warn
@@ -464,6 +481,7 @@ sources:
     status: commercial_only
     verified_on: "2026-12-01"
     probe:
+      target: credenciales
       url: "https://banking.prometeoapi.net/"
       expect: [401]
       severity: warn
@@ -491,6 +509,7 @@ sources:
     status: no_verificado
     verified_on: "2026-11-10"
     probe:
+      target: credenciales
       url: "https://api.stlouisfed.org/fred/series/observations?series_id=GDP&file_type=json"
       expect: [400]
       severity: info
@@ -515,6 +534,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&startPeriod=2024-01&endPeriod=2024-03"
       expect: [200]
       severity: warn
@@ -539,6 +559,7 @@ sources:
     status: no_verificado
     verified_on: "2026-11-10"
     probe:
+      target: credenciales
       url: "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43783/datos/oportuno"
       expect: [400]
       severity: info
@@ -563,6 +584,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/5?formato=json"
       expect: [200]
       severity: warn
@@ -586,6 +608,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosMensalPorMes?$top=3&$format=json"
       expect: [200]
       severity: warn
@@ -628,6 +651,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US..?format=csv&lastNObservations=5"
       expect: [200]
       severity: warn
@@ -652,6 +676,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/PER.NGDP_RPCH.A?format=jsondata"
       expect: [200]
       severity: critical
@@ -676,6 +701,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://api.worldbank.org/v2/country/per/indicator/NY.GDP.MKTP.CD?format=json&date=2020:2024"
       expect: [200]
       severity: critical
@@ -699,6 +725,7 @@ sources:
     status: verified
     verified_on: "2026-12-01"
     probe:
+      target: portal
       url: "https://www.worldbank.org/en/research/commodity-markets"
       expect: [200]
       severity: warn
@@ -722,6 +749,7 @@ sources:
     status: verified
     verified_on: "2026-12-01"
     probe:
+      target: datos
       url: "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2026-11-25T00:00:00Z&end=2026-12-01T00:00:00Z&granularity=86400"
       expect: [200]
       severity: warn
@@ -743,6 +771,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://data.iadb.org/api/3/action/package_list"
       expect: [200]
       severity: warn
@@ -786,6 +815,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       url: "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI/all?startPeriod=2024-01&endPeriod=2024-03&format=csvfile"
       expect: [200]
       severity: warn
@@ -813,6 +843,7 @@ sources:
     status: partial
     verified_on: "2026-11-10"
     probe:
+      target: portal
       url: "https://standards.openbanking.org.uk/"
       expect: [200]
       severity: info
@@ -836,6 +867,7 @@ sources:
     status: verified
     verified_on: "2026-11-10"
     probe:
+      target: datos
       # Un endpoint de productos de una institucion del directorio (1-2 KB). El directorio
       # completo pesa ~4,5 MB: no se consulta cada hora.
       url: "https://opendata.api.nubank.com.br/open-banking/opendata-accounts/v1/personal-accounts"

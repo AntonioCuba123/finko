@@ -55,6 +55,8 @@ function sourceSummary(source) {
     http: check.http ?? null,
     ultimo_chequeo: check.at ?? null,
     clave: source.auth_label || source.auth,
+    // What the automatic check reaches: a portal page loading is not an API working.
+    que_probamos: source.probe_target_label || null,
     // Share of our hourly checks in the last 14 days that answered as expected (not a vendor SLA).
     disponibilidad_14d: source.availability
       ? { porcentaje: source.availability.pct, chequeos: source.availability.checks, ok: source.availability.ok }

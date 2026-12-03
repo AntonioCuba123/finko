@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_tc_sbs_eur",
+  "name": "Tipo de cambio venta (PEN por EUR)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "PEN por EUR",
+  "frequency": "diaria",
+  "window": {
+    "start": "2026-09-03",
+    "end": "2026-12-02"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04648PD/json/2026-09-03/2026-12-02/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:43:54+00:00",
+  "sha256": "77b4408cf8171241521d01f04a2aa48fc08b77e69f8ac116dd6d9ef1f24c4bb0",
+  "generated_at": "2026-12-03T02:43:54+00:00",
+  "raw_file": "data/raw/pe_tc_sbs_eur/20261203T024352Z-page1.json",
+  "title": "Tipo de cambio",
+  "series_titles": [
+    "Tipo de cambio - TC Euro (S/ por Euro) - Venta"
+  ],
+  "observations": 64,
+  "trimmed_trailing": 1,
+  "rows": 64,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

@@ -42,7 +42,7 @@ export function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-24">
         <div className={`flex justify-center mb-6 transition-all duration-700 ${fade}`}>
           <a
-            href="#agentes"
+            href="/desarrolladores#agentes"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
           >
             <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary-foreground">Nuevo</span>
@@ -62,7 +62,7 @@ export function HeroSection() {
             className={`text-5xl md:text-7xl tracking-tight leading-[0.95] mb-8 transition-all duration-700 delay-100 ${fade}`}
           >
             <span className="text-balance">Tu API pública no te va a avisar</span>{" "}
-            <span className="text-primary">cuando falle.</span>
+            <span className="glitch text-primary" data-text="cuando falle.">cuando falle.</span>
           </h1>
 
           <p className={`text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-700 delay-200 ${fade}`}>

@@ -8,8 +8,7 @@ const navLinks = [
   { name: "El caso", href: "/#caso" },
   { name: "Fuentes", href: "/#fuentes" },
   { name: "Licencias", href: "/#licencias" },
-  { name: "Metodología", href: "/#metodologia" },
-  { name: "Agentes IA", href: "/#agentes" },
+  { name: "Desarrolladores e IA", href: "/desarrolladores" },
   { name: "Dashboard", href: "/dashboard/" },
 ];
 

@@ -146,6 +146,12 @@ def extract_bcrp(text: str, spec: dict[str, Any]) -> SeriesResult:
     for period in payload.get("periods") or []:
         label = str(period.get("name", ""))
         values = period.get("values") or []
+        if spec.get("combine") == "difference" and len(values) == 2:
+            # Two series in one request (e.g. exports-imports): publish their difference.
+            first, second = parse_number(values[0]), parse_number(values[1])
+            value = None if first is None or second is None else round(first - second, 6)
+            rows.append(_series_row(spec["id"], label, value))
+            continue
         for index, raw in enumerate(values):
             series_id = spec["id"] if len(values) == 1 else f"{spec['id']}#{index + 1}"
             rows.append(_series_row(series_id, label, parse_number(raw)))

@@ -232,3 +232,11 @@ def test_unknown_extractor():
 def test_bcrp_bad_payload():
     with pytest.raises(ExtractError):
         extract_bcrp(json.dumps({"config": {}}), {"id": "x"})
+
+
+def test_bcrp_combine_difference_publishes_exports_minus_imports():
+    from sinapsis.extractors import extract_bcrp
+
+    text = '{"config":{"title":"Balanza","series":[{"name":"X"},{"name":"M"}]},"periods":[{"name":"Sep.2026","values":["10000.5","6325.5"]},{"name":"Oct.2026","values":["n.d.","n.d."]}]}'
+    result = extract_bcrp(text, {"id": "pe_balanza_comercial", "combine": "difference"})
+    assert [(r["date"], r["value"]) for r in result.rows] == [("2026-09-01", 3675.0)]

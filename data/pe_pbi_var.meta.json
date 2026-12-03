@@ -1,0 +1,34 @@
+{
+  "indicator_id": "pe_pbi_var",
+  "name": "PBI por sectores - PBI total (variación % interanual)",
+  "source": "bcrp",
+  "extractor": "bcrp_json",
+  "unit": "%",
+  "frequency": "mensual",
+  "window": {
+    "start": "2023-12-04",
+    "end": "2026-12-03"
+  },
+  "request_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01728AM/json/2023-12-04/2026-12-03/esp",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "fetched_at": "2026-12-03T02:24:33+00:00",
+  "sha256": "e005bf143c3812c18b443bd202588dc548abed83ba96caf1cbda132fc6631457",
+  "generated_at": "2026-12-03T02:24:33+00:00",
+  "raw_file": "data/raw/pe_pbi_var/20261203T022433Z-page1.json",
+  "title": "Producto bruto interno y demanda interna (variación porcentual interanual)",
+  "series_titles": [
+    "Producto bruto interno y demanda interna (variación porcentual interanual) - PBI"
+  ],
+  "observations": 34,
+  "trimmed_trailing": 0,
+  "rows": 34,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}
