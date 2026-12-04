@@ -1,6 +1,6 @@
 # finKO
 
-[![mcptry](https://mcptry.com/badge/fyi.finko/finko)](https://mcptry.com/servers/fyi.finko/finko)
+[![mcptry](https://mcptry.com/badge/fyi.finko/finko)](https://mcptry.com/servers/fyi.finko/finko) [![finKO — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/fyi-finko-finko?utm_source=badge)
 
 Radar público de las APIs financieras abiertas de Perú y la región: **https://finko.fyi**
 

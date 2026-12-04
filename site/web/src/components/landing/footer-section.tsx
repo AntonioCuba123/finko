@@ -52,6 +52,9 @@ export function FooterSection() {
                   "For information purposes only; not legal or investment advice. Each source's status reflects the date of its last check and does not guarantee continuity of service. Each source is governed by its owner's terms.",
                 )}
               </p>
+              <a href="https://serverdex.io/server/fyi-finko-finko?utm_source=badge" className="inline-block mt-6">
+                <img src="/insignias/serverdex.svg" alt={t("finKO — en Serverdex", "finKO — listed on Serverdex")} width={123} height={40} loading="lazy" />
+              </a>
             </div>
 
             {Object.entries(getFooterLinks()).map(([title, links]) => (

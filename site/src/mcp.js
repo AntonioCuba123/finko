@@ -118,7 +118,7 @@ export const TOOLS = [
     name: 'panorama_economico',
     title: 'Panorama económico de Perú',
     description:
-      'Último dato publicado de los indicadores clave de Perú (inflación, tasa del BCRP, crédito, PBI, balanza comercial, tipo de cambio y materias primas), con su variación frente al dato anterior y frente a hace 12 meses, la fuente y la cita. Úsalo para preguntas como "¿cómo está la economía peruana?". Solo datos: no interpreta ni recomienda.',
+      'Último dato publicado de los indicadores clave de Perú (inflación, tasa del BCRP, crédito, PBI, balanza comercial, tipo de cambio y materias primas: metales, petróleo, productos agrícolas y pesqueros, fertilizantes), con su variación frente al dato anterior y frente a hace 12 meses, la fuente y la cita. Úsalo para preguntas como "¿cómo está la economía peruana?". Solo datos: no interpreta ni recomienda.',
     inputSchema: {
       type: 'object',
       properties: {

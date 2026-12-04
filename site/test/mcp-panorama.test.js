@@ -12,6 +12,8 @@ const CATALOG = {
     { id: 'pe_ipc_var_12m', nombre: 'Inflación 12 meses', unidad: '%', frecuencia: 'mensual', fuente: 'BCRP', hasta: '2026-10-01', cita: 'BCRP, IPC.' },
     { id: 'pe_credito_privado_saldo', nombre: 'Crédito privado', unidad: 'millones S/', frecuencia: 'mensual', fuente: 'BCRP', hasta: '2026-10-01', cita: 'BCRP, crédito.' },
     { id: 'pe_tc_sbs_venta', nombre: 'TC SBS', unidad: 'PEN por USD', frecuencia: 'diaria', fuente: 'BCRP', hasta: '2026-12-01', cita: 'BCRP, TC.' },
+    { id: 'intl_com_cafe_arabica', nombre: 'Café arábica', unidad: 'USD/kg', frecuencia: 'mensual', fuente: 'Banco Mundial', hasta: '2026-10-01', cita: 'Banco Mundial, Pink Sheet.' },
+    { id: 'intl_com_litio', nombre: 'Litio', unidad: 'USD/t', frecuencia: 'mensual', fuente: 'Banco Mundial', hasta: '2026-10-01', cita: 'Banco Mundial, Pink Sheet.' },
   ],
   excluidas: [],
 };
@@ -22,6 +24,8 @@ const VALUES = [
   { meta: { id: 'pe_credito_privado_saldo' }, data: monthly('2025-10-01', [400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 420, 440]) },
   // Daily series: 1 Dec 2025 is a Monday; the 2026 point falls on a weekday too.
   { meta: { id: 'pe_tc_sbs_venta' }, data: [{ date: '2025-11-28', value: 3.4 }, { date: '2026-11-30', value: 3.47 }, { date: '2026-12-01', value: 3.5 }] },
+  { meta: { id: 'intl_com_cafe_arabica' }, data: monthly('2026-09-01', [8, 9]) },
+  { meta: { id: 'intl_com_litio' }, data: monthly('2026-09-01', [10000, 11000]) },
 ];
 
 function env(extra = {}) {
@@ -86,6 +90,9 @@ test('panorama_economico: último dato, variaciones, cita y faltantes', async ()
   assert.equal(ipc.cita, 'BCRP, IPC.');
   assert.deepEqual(data.grupos.credito[0].variacion_12m, { valor: 10, unidad: '%' });
   assert.ok(data.no_disponibles.includes('intl_com_cobre'));
+  // Materias primas: más allá de cobre, oro y WTI, y las nuevas del catálogo entran solas.
+  assert.deepEqual(data.grupos.materias_primas.map((i) => i.id), ['intl_com_cafe_arabica', 'intl_com_litio']);
+  assert.deepEqual(data.grupos.materias_primas[0].variacion_vs_anterior, { valor: 12.5, unidad: '%' });
   assert.match(data.nota, /no una recomendación/);
   const solo = (await call('panorama_economico', { grupos: ['credito'] })).structuredContent;
   assert.deepEqual(Object.keys(solo.grupos), ['credito']);

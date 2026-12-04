@@ -338,8 +338,23 @@ export const PANORAMA_GROUPS = {
   credito: ['pe_credito_privado_var12m', 'pe_credito_privado_saldo'],
   actividad: ['pe_pbi_var', 'pe_pbi_mineria', 'pe_pbi_construccion', 'pe_pbi_comercio'],
   sector_externo: ['pe_balanza_comercial', 'pe_tc_sbs_venta'],
-  materias_primas: ['intl_com_cobre', 'intl_com_oro', 'intl_com_petroleo_wti'],
+  // Metales, energía, agro y pesca, fertilizantes. Cualquier otra serie intl_com_* del catálogo se agrega al final.
+  materias_primas: [
+    'intl_com_cobre', 'intl_com_oro', 'intl_com_plata', 'intl_com_zinc', 'intl_com_plomo', 'intl_com_estano', 'intl_com_niquel', 'intl_com_hierro',
+    'intl_com_petroleo_wti', 'intl_com_petroleo_brent',
+    'intl_com_cafe_arabica', 'intl_com_cacao', 'intl_com_harina_pescado', 'intl_com_soja', 'intl_com_maiz', 'intl_com_trigo', 'intl_com_azucar', 'intl_com_aceite_palma',
+    'intl_com_urea', 'intl_com_dap',
+  ],
 };
+
+const COMMODITY_PREFIX = 'intl_com_';
+
+function groupIds(group, catalog) {
+  const ids = PANORAMA_GROUPS[group];
+  if (group !== 'materias_primas') return ids;
+  const extra = catalog.series.map((series) => series.id).filter((id) => id.startsWith(COMMODITY_PREFIX) && !ids.includes(id));
+  return [...ids, ...extra];
+}
 
 export async function economicPanorama(env, { grupos } = {}) {
   const wanted = grupos && grupos.length ? grupos : Object.keys(PANORAMA_GROUPS);
@@ -351,7 +366,7 @@ export async function economicPanorama(env, { grupos } = {}) {
   const result = {};
   for (const group of wanted) {
     result[group] = [];
-    for (const id of PANORAMA_GROUPS[group]) {
+    for (const id of groupIds(group, catalog)) {
       const card = catalog.series.find((series) => series.id === id);
       const points = (byId.get(id)?.data || [])
         .filter((point) => point.value !== null && point.value !== undefined)
