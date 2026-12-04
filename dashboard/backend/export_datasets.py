@@ -34,7 +34,7 @@ COLAB_URL = f"https://colab.research.google.com/github/AntonioCuba123/finko/blob
 COLUMNS = ["serie_id", "serie", "fecha", "valor", "unidad", "frecuencia", "fuente"]
 
 # Series que no se publican aunque su fuente lo permita, con el motivo (sale en LICENCIAS.md).
-# Los metales (cobre, estaño, plomo, zinc, níquel) se toman del Pink Sheet del Banco Mundial
+# Los metales (cobre, estaño, plomo, zinc, níquel, oro, plata) se toman del Pink Sheet del Banco Mundial
 # (CC BY 4.0), no del precio LME que republica el BCRP: la LME licencia la redistribución.
 EXCLUDED: dict[str, str] = {}
 # El WEO del FMI mezcla proyecciones (desde el año en curso) con lo observado.

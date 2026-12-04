@@ -38,6 +38,15 @@ export type IndicatorId =
   | 'intl_com_cafe_arabica'
   | 'intl_com_cacao'
   | 'intl_com_harina_pescado'
+  | 'intl_com_hierro'
+  | 'intl_com_petroleo_brent'
+  | 'intl_com_soja'
+  | 'intl_com_maiz'
+  | 'intl_com_trigo'
+  | 'intl_com_azucar'
+  | 'intl_com_aceite_palma'
+  | 'intl_com_urea'
+  | 'intl_com_dap'
   | 'intl_crypto_btc_usd';
 
 export type IndicatorSource = 'bcrp' | 'mef' | 'worldbank' | 'worldbank_pink_sheet' | 'imf' | 'ecb' | 'bis' | 'bcb_sgs' | 'coinbase';

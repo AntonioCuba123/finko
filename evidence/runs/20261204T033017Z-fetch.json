@@ -1,0 +1,232 @@
+{
+  "run_id": "20261204T033017Z",
+  "kind": "fetch",
+  "started_at": "2026-12-04T03:30:17+00:00",
+  "summary": {
+    "total": 11,
+    "ok": 11,
+    "failed": 0
+  },
+  "records": [
+    {
+      "indicator_id": "intl_com_oro",
+      "name": "Precio mundial del oro",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_oro.csv",
+      "meta_file": "data/intl_com_oro.meta.json",
+      "raw_file": "data/raw/intl_com_oro/20261204T032923Z-page1.xlsx",
+      "elapsed_ms": 1793,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_plata",
+      "name": "Precio mundial de la plata",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_plata.csv",
+      "meta_file": "data/intl_com_plata.meta.json",
+      "raw_file": "data/raw/intl_com_plata/20261204T032926Z-page1.xlsx",
+      "elapsed_ms": 1562,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_hierro",
+      "name": "Precio mundial del mineral de hierro",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_hierro.csv",
+      "meta_file": "data/intl_com_hierro.meta.json",
+      "raw_file": "data/raw/intl_com_hierro/20261204T032928Z-page1.xlsx",
+      "elapsed_ms": 4179,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_petroleo_brent",
+      "name": "Precio mundial del petróleo Brent",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_petroleo_brent.csv",
+      "meta_file": "data/intl_com_petroleo_brent.meta.json",
+      "raw_file": "data/raw/intl_com_petroleo_brent/20261204T032933Z-page1.xlsx",
+      "elapsed_ms": 3091,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_soja",
+      "name": "Precio mundial de la soya",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_soja.csv",
+      "meta_file": "data/intl_com_soja.meta.json",
+      "raw_file": "data/raw/intl_com_soja/20261204T032937Z-page1.xlsx",
+      "elapsed_ms": 2916,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_maiz",
+      "name": "Precio mundial del maíz",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_maiz.csv",
+      "meta_file": "data/intl_com_maiz.meta.json",
+      "raw_file": "data/raw/intl_com_maiz/20261204T032941Z-page1.xlsx",
+      "elapsed_ms": 5559,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_trigo",
+      "name": "Precio mundial del trigo (US HRW)",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_trigo.csv",
+      "meta_file": "data/intl_com_trigo.meta.json",
+      "raw_file": "data/raw/intl_com_trigo/20261204T032947Z-page1.xlsx",
+      "elapsed_ms": 3607,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_azucar",
+      "name": "Precio mundial del azúcar",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_azucar.csv",
+      "meta_file": "data/intl_com_azucar.meta.json",
+      "raw_file": "data/raw/intl_com_azucar/20261204T032952Z-page1.xlsx",
+      "elapsed_ms": 4383,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_aceite_palma",
+      "name": "Precio mundial del aceite de palma",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_aceite_palma.csv",
+      "meta_file": "data/intl_com_aceite_palma.meta.json",
+      "raw_file": "data/raw/intl_com_aceite_palma/20261204T032957Z-page1.xlsx",
+      "elapsed_ms": 3846,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_urea",
+      "name": "Precio mundial de la urea",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_urea.csv",
+      "meta_file": "data/intl_com_urea.meta.json",
+      "raw_file": "data/raw/intl_com_urea/20261204T033002Z-page1.xlsx",
+      "elapsed_ms": 6014,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    },
+    {
+      "indicator_id": "intl_com_dap",
+      "name": "Precio mundial del fosfato diamónico (DAP)",
+      "source": "worldbank_pink_sheet",
+      "status": 200,
+      "rows": 119,
+      "pages": 1,
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "file": "data/intl_com_dap.csv",
+      "meta_file": "data/intl_com_dap.meta.json",
+      "raw_file": "data/raw/intl_com_dap/20261204T033009Z-page1.xlsx",
+      "elapsed_ms": 6284,
+      "window": {
+        "start": "2016-12-05",
+        "end": "2026-12-03"
+      },
+      "window_applies": true,
+      "ok": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Matriz de licencias y uso permitido
 
-Generado: 2026-12-02 15:36 (America/Lima) · Fuente: `registry/sources.yaml` e `registry/indicators.yaml`.
+Generado: 2026-12-03 22:33 (America/Lima) · Fuente: `registry/sources.yaml` e `registry/indicators.yaml`.
 
 Que se puede hacer con cada fuente: uso interno, consultoria, producto vendido y redistribucion.
 

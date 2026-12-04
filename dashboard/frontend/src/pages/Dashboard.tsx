@@ -110,6 +110,15 @@ const INDICATOR_ORDER: IndicatorId[] = [
   'intl_com_cafe_arabica',
   'intl_com_cacao',
   'intl_com_harina_pescado',
+  'intl_com_hierro',
+  'intl_com_petroleo_brent',
+  'intl_com_soja',
+  'intl_com_maiz',
+  'intl_com_trigo',
+  'intl_com_azucar',
+  'intl_com_aceite_palma',
+  'intl_com_urea',
+  'intl_com_dap',
   'intl_crypto_btc_usd',
 ];
 
@@ -150,12 +159,21 @@ const getIndicatorGroups = (): Record<IndicatorGroup, { label: string; ids: Indi
       'intl_com_plomo',
       'intl_com_zinc',
       'intl_com_niquel',
+      'intl_com_hierro',
       'intl_com_oro',
       'intl_com_plata',
       'intl_com_petroleo_wti',
+      'intl_com_petroleo_brent',
+      'intl_com_soja',
+      'intl_com_maiz',
+      'intl_com_trigo',
+      'intl_com_azucar',
+      'intl_com_aceite_palma',
       'intl_com_cafe_arabica',
       'intl_com_cacao',
       'intl_com_harina_pescado',
+      'intl_com_urea',
+      'intl_com_dap',
     ],
   },
   digitalAssets: {
@@ -170,7 +188,8 @@ const getCommoditySectionStarts = (): Partial<Record<IndicatorId, string>> => ({
   intl_com_cobre: t('Metales industriales', 'Industrial metals'),
   intl_com_oro: t('Metales preciosos', 'Precious metals'),
   intl_com_petroleo_wti: t('Energía', 'Energy'),
-  intl_com_cafe_arabica: t('Agro y pesca', 'Agriculture and fishing'),
+  intl_com_soja: t('Agro y pesca', 'Agriculture and fishing'),
+  intl_com_urea: t('Fertilizantes', 'Fertilizers'),
 });
 
 type View = 'indicadores' | 'estadisticas' | 'proyecciones' | 'noticias';

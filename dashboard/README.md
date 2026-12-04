@@ -89,17 +89,26 @@ credential is copied into this repo. Set `RASTRO_ENABLED=false` to use only the 
 | `intl_tc_usd_brl` | USD/BRL | BCB SGS | Diaria | BRL/USD |
 | `intl_inflacion_per` | Inflación al consumidor de Perú | World Bank | Mensual | % |
 | `intl_agricultura_per` | Valor agregado de agricultura de Perú | World Bank | Anual | % del PIB |
-| `intl_com_cobre` | Cobre LME | BCRP | Mensual | Centavos USD/libra |
-| `intl_com_estano` | Estaño LME | BCRP | Mensual | Centavos USD/libra |
-| `intl_com_oro` | Oro LME | BCRP | Mensual | USD/onza troy |
-| `intl_com_plata` | Plata | BCRP | Mensual | USD/onza troy |
-| `intl_com_plomo` | Plomo LME | BCRP | Mensual | Centavos USD/libra |
-| `intl_com_zinc` | Zinc LME | BCRP | Mensual | Centavos USD/libra |
-| `intl_com_niquel` | Níquel LME | BCRP | Mensual | Centavos USD/libra |
+| `intl_com_cobre` | Cobre | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_estano` | Estaño | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_plomo` | Plomo | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_zinc` | Zinc | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_niquel` | Níquel | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_hierro` | Mineral de hierro | World Bank Pink Sheet | Mensual | USD/t seca |
+| `intl_com_oro` | Oro | World Bank Pink Sheet | Mensual | USD/onza troy |
+| `intl_com_plata` | Plata | World Bank Pink Sheet | Mensual | USD/onza troy |
 | `intl_com_petroleo_wti` | Petróleo WTI | BCRP | Mensual | USD/barril |
+| `intl_com_petroleo_brent` | Petróleo Brent | World Bank Pink Sheet | Mensual | USD/barril |
+| `intl_com_soja` | Soya | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_maiz` | Maíz | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_trigo` | Trigo (US HRW) | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_azucar` | Azúcar (mundial) | World Bank Pink Sheet | Mensual | USD/kg |
+| `intl_com_aceite_palma` | Aceite de palma | World Bank Pink Sheet | Mensual | USD/t |
 | `intl_com_cafe_arabica` | Café arábica | World Bank Pink Sheet | Mensual | USD/kg |
 | `intl_com_cacao` | Cacao | World Bank Pink Sheet | Mensual | USD/kg |
 | `intl_com_harina_pescado` | Harina de pescado | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_urea` | Urea | World Bank Pink Sheet | Mensual | USD/t |
+| `intl_com_dap` | Fosfato diamónico (DAP) | World Bank Pink Sheet | Mensual | USD/t |
 | `intl_crypto_btc_usd` | Cierre diario de Bitcoin (BTC-USD) | Coinbase Exchange | Diaria | USD |
 
 The status bar shows the latest period in the selected series, separately from the
