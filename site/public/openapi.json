@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "finKO API",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Estado (cada hora), licencias y series abiertas de las APIs financieras públicas de Perú y la región. Solo lectura, sin clave, CORS abierto, 60 consultas por minuto por IP. Cita siempre la fuente original (cada respuesta trae la cita). Las respuestas sobre licencias son un resumen operativo, no asesoría legal. También disponible como servidor MCP en https://finko.fyi/mcp.",
     "contact": {
       "name": "finKO",

@@ -49,10 +49,11 @@ El dashboard se compila aparte (`npm run build:web` en `dashboard/frontend`). Es
 - Herramientas: `estado_fuentes`, `fuente`, `puedo_usar`, `buscar_series`, `serie` (con `calculo`:
   `var_12m`, `var_mensual`, `promedio_anual`) y `panorama_economico`.
 - Ficha del registro: `site/mcp-registry/server.json` (nombre `fyi.finko/finko`). Al cambiarla, subir
-  también `SERVER_INFO.version` en `mcp.js`. Publicar **después** de que el cambio esté en línea:
+  también `SERVER_INFO.version` en `mcp.js` y `info.version` en `site/public/openapi.json`. Publicar **después** de que el cambio esté en línea,
+  desde la copia principal con `feat/sitio-publico` al día (`git pull`):
 
   ```text
-  wsl.exe -d Ubuntu -e bash -lc 'cd /mnt/c/Users/Ricardo/mff-sectores/site/mcp-registry && ~/.finko/mcp-publisher/mcp-publisher login http --domain finko.fyi --private-key-file ~/.finko/mcp-registry.hex && ~/.finko/mcp-publisher/mcp-publisher publish'
+  wsl.exe -d Ubuntu -e bash -lc 'cd /mnt/c/Users/Ricardo/mapa-fuentes-financieras/site/mcp-registry && ~/.finko/mcp-publisher/mcp-publisher login http --domain finko.fyi --private-key-file ~/.finko/mcp-registry.hex && ~/.finko/mcp-publisher/mcp-publisher publish'
   ```
 
   La llave privada vive solo en el WSL del titular (`~/.finko/mcp-registry.hex`); no hace falta

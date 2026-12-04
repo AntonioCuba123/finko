@@ -2,6 +2,22 @@
 
 Lo que cambió en finKO, por fecha. El detalle técnico está en cada PR.
 
+## 4 de diciembre de 2026
+
+- **MCP** (#87, #89): `panorama_economico` trae las 20 materias primas del catálogo (antes solo
+  cobre, oro y WTI); las nuevas `intl_com_*` entran solas. La balanza comercial varía en millones de
+  US$, no en %, también en `serie` con `calculo` y en `/api/v1`. Ficha **1.0.5** preparada.
+- **Portada** (#89): sección «Para tu informe mensual» (8 indicadores con fecha, variación y cita
+  para copiar) y piloto para equipos de estudios (correo con cuatro preguntas, sin formulario).
+  Fuera repeticiones (contadores duplicados, etiqueta MCP del hero, escenario hipotético del caso
+  MEF). La línea superior del hero ahora habla a equipos, no solo a fintechs.
+- **Avisos** (#90): segmentos «Tesorería o finanzas corporativas» y «Academia o prensa». Migración
+  0004 aplicada en producción antes de fusionar (0 inscritos a esa fecha).
+- **Directorios** (#87, #88): insignia de Serverdex en el pie y los README; `glama.json` en el repo
+  público.
+- **LinkedIn** (borradores sin publicar): tasa real negativa y materias primas de noviembre, con
+  imágenes 1080×1350.
+
 ## 3 de diciembre de 2026
 
 - **Sitio en inglés** (#82): selector ES | EN en la portada, /desarrolladores, 404 y privacidad.
@@ -23,7 +39,9 @@ Lo que cambió en finKO, por fecha. El detalle técnico está en cada PR.
 - Titular: entrevistas con fintechs, correo al MEF, mensaje al BBVA, confirmar el RUC (#58),
   borrar `C:\Users\Ricardo\mff-web`, revisar `docs/piloto-pagos-lista.md` (aparece borrado en la
   copia principal sin que nadie lo pidiera).
-- Inflación de noviembre: actualizar el post de coyuntura si sale antes de publicarlo.
+- Inflación de noviembre: actualizar los posts de coyuntura y de tasa real (texto e imagen) si sale
+  antes de publicarlos; la actualización de datos automática es el 18 de diciembre.
 - En una o dos semanas: revisar `mcp_uso` y decidir si siguen las respuestas del MCP en inglés y
   el historial de caídas por fuente.
-- Publicar una versión nueva de la ficha MCP antes del 2 de enero de 2027.
+- Titular: publicar la ficha MCP 1.0.5 cuando esté en línea (comando en `docs/operacion.md`). La
+  siguiente, antes de 30 días desde esa publicación.

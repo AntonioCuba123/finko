@@ -21,7 +21,7 @@ import { recordUse } from './usage.js';
 export const SUPPORTED_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_BODY_BYTES = 64 * 1024;
 
-export const SERVER_INFO = { name: 'finko', title: 'finKO', version: '1.0.4', websiteUrl: SITE };
+export const SERVER_INFO = { name: 'finko', title: 'finKO', version: '1.0.5', websiteUrl: SITE };
 
 const INSTRUCTIONS = `finKO vigila cada hora las APIs financieras abiertas de Perú y la región (BCRP, SBS, SMV, MEF, Banco Mundial, FMI, bancos centrales, pasarelas de pago y banca abierta).
 Usa estado_fuentes para saber qué responde ahora, fuente para el detalle de una, puedo_usar antes de recomendar una fuente para un producto o para redistribuir datos, buscar_series / serie para valores de las series de datos abiertos (serie calcula variaciones y promedios con el parámetro calculo) y panorama_economico para el último dato de los indicadores clave de Perú en una sola llamada.
