@@ -12,9 +12,9 @@
 <header><a href="/" class="logo">fin<span>KO</span></a> <a href="/">← volver a finko.fyi</a></header>
 <main>
 <h1>Datos abiertos</h1>
-<p>37 series económicas de Perú y de contraste internacional, en un solo archivo.
+<p>46 series económicas de Perú y de contraste internacional, en un solo archivo.
 Solo publicamos fuentes cuya licencia permite redistribuir citando. Se actualiza cada hora.
-Última generación: 2026-12-03T04:28:24+00:00.</p>
+Última generación: 2026-12-04T03:33:33+00:00.</p>
 <ul class="files">
 <li><a href="/datos/finko-indicadores.csv" download>finko-indicadores.csv</a> para Excel o Google Sheets</li>
 <li><a href="/datos/finko-indicadores.parquet" download>finko-indicadores.parquet</a> para pandas, polars o R</li>
@@ -59,8 +59,8 @@ df[df.serie_id == "pe_tc_sbs_venta"].plot(x="fecha", y="valor")</code></pre>
 <tr><td><code>intl_agricultura_per</code><br>Valor agregado de agricultura (% del PIB) Perú</td><td>Banco Mundial (API v2 de indicadores)</td><td>anual</td><td>1976-01-01 a 2024-01-01</td><td class="n">38</td></tr>
 <tr><td><code>intl_com_cobre</code><br>Precio mundial del cobre</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 <tr><td><code>intl_com_estano</code><br>Precio mundial del estaño</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
-<tr><td><code>intl_com_oro</code><br>Precio mensual del oro LME</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
-<tr><td><code>intl_com_plata</code><br>Precio mensual de la plata</td><td>Banco Central de Reserva del Perú (BCRPData)</td><td>mensual</td><td>2016-12-01 a 2026-10-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_oro</code><br>Precio mundial del oro</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_plata</code><br>Precio mundial de la plata</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 <tr><td><code>intl_com_plomo</code><br>Precio mundial del plomo</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 <tr><td><code>intl_com_zinc</code><br>Precio mundial del zinc</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 <tr><td><code>intl_com_niquel</code><br>Precio mundial del níquel</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
@@ -68,6 +68,15 @@ df[df.serie_id == "pe_tc_sbs_venta"].plot(x="fecha", y="valor")</code></pre>
 <tr><td><code>intl_com_cafe_arabica</code><br>Precio mundial del café arábica</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 <tr><td><code>intl_com_cacao</code><br>Precio mundial del cacao</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 <tr><td><code>intl_com_harina_pescado</code><br>Precio mundial de la harina de pescado</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_hierro</code><br>Precio mundial del mineral de hierro</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_petroleo_brent</code><br>Precio mundial del petróleo Brent</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_soja</code><br>Precio mundial de la soya</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_maiz</code><br>Precio mundial del maíz</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_trigo</code><br>Precio mundial del trigo (US HRW)</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_azucar</code><br>Precio mundial del azúcar</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_aceite_palma</code><br>Precio mundial del aceite de palma</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_urea</code><br>Precio mundial de la urea</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
+<tr><td><code>intl_com_dap</code><br>Precio mundial del fosfato diamónico (DAP)</td><td>Banco Mundial (Commodity Price Data / Pink Sheet)</td><td>mensual</td><td>2017-01-01 a 2026-11-01</td><td class="n">119</td></tr>
 </tbody>
 </table>
 <p class="note">Los datos son de cada fuente, no de finKO: cítala al usarlos (ver LICENCIAS.md).

@@ -171,6 +171,15 @@ export const INDICATOR_CONFIG: Record<IndicatorId, {
   intl_com_cafe_arabica: { emoji: '☕', shortName: 'Café arábica', color: 'bloomberg-accent' },
   intl_com_cacao: { emoji: '🍫', shortName: 'Cacao', color: 'bloomberg-red' },
   intl_com_harina_pescado: { emoji: '🐟', shortName: 'Harina pescado', color: 'bloomberg-green' },
+  intl_com_hierro: { emoji: '⛏️', shortName: 'Hierro', color: 'bloomberg-red' },
+  intl_com_petroleo_brent: { emoji: '🛢️', shortName: 'Brent', color: 'bloomberg-red' },
+  intl_com_soja: { emoji: '🫘', shortName: 'Soya', color: 'bloomberg-green' },
+  intl_com_maiz: { emoji: '🌽', shortName: 'Maíz', color: 'bloomberg-accent' },
+  intl_com_trigo: { emoji: '🌾', shortName: 'Trigo', color: 'bloomberg-accent' },
+  intl_com_azucar: { emoji: '🍬', shortName: 'Azúcar', color: 'bloomberg-text' },
+  intl_com_aceite_palma: { emoji: '🌴', shortName: 'Aceite palma', color: 'bloomberg-green' },
+  intl_com_urea: { emoji: '🧪', shortName: 'Urea', color: 'bloomberg-accent' },
+  intl_com_dap: { emoji: '🧪', shortName: 'DAP', color: 'bloomberg-green' },
   intl_crypto_btc_usd: { emoji: '₿', shortName: 'Bitcoin', color: 'bloomberg-accent' },
 };
 
@@ -194,6 +203,8 @@ const SHORT_EN: Partial<Record<IndicatorId, string>> = {
   intl_tasa_politica_eeuu: 'Fed rate', intl_inflacion_per: 'Annual inflation (WB)', intl_agricultura_per: 'Agriculture',
   intl_com_cobre: 'Copper', intl_com_estano: 'Tin', intl_com_oro: 'Gold', intl_com_plata: 'Silver', intl_com_plomo: 'Lead',
   intl_com_niquel: 'Nickel', intl_com_cafe_arabica: 'Arabica coffee', intl_com_cacao: 'Cocoa', intl_com_harina_pescado: 'Fishmeal',
+  intl_com_hierro: 'Iron ore', intl_com_petroleo_brent: 'Brent', intl_com_soja: 'Soybeans', intl_com_maiz: 'Corn',
+  intl_com_trigo: 'Wheat', intl_com_azucar: 'Sugar', intl_com_aceite_palma: 'Palm oil', intl_com_urea: 'Urea', intl_com_dap: 'DAP',
 };
 
 export function shortName(id: IndicatorId): string {

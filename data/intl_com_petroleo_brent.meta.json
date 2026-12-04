@@ -1,0 +1,31 @@
+{
+  "indicator_id": "intl_com_petroleo_brent",
+  "name": "Precio mundial del petróleo Brent",
+  "source": "worldbank_pink_sheet",
+  "extractor": "worldbank_pink_sheet",
+  "unit": "($/bbl)",
+  "frequency": "mensual",
+  "window": {
+    "start": "2016-12-05",
+    "end": "2026-12-03"
+  },
+  "request_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "http_status": 200,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "fetched_at": "2026-12-04T03:29:36+00:00",
+  "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+  "generated_at": "2026-12-04T03:29:37+00:00",
+  "discovery_url": "https://www.worldbank.org/en/research/commodity-markets",
+  "raw_file": "data/raw/intl_com_petroleo_brent/20261204T032933Z-page1.xlsx",
+  "series_name": "Crude oil, Brent",
+  "observations": 119,
+  "rows": 119,
+  "columns": [
+    "series",
+    "date",
+    "period",
+    "value"
+  ],
+  "window_applies": true,
+  "pages": 1
+}

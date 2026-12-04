@@ -371,30 +371,30 @@ indicators:
   source: worldbank_pink_sheet
   status: verified
   unit: USD por tonelada métrica
-- extractor: bcrp_json
+- extractor: worldbank_pink_sheet
   frequency: mensual
   id: intl_com_oro
   lookback_days: 3650
-  name: Precio mensual del oro LME
+  name: Precio mundial del oro
+  notes: Promedio mensual publicado por el Banco Mundial (CC BY 4.0). Antes se tomaba del BCRP.
   request:
-    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
-  series: PN01654XM
-  source: bcrp
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Gold
+  source: worldbank_pink_sheet
   status: verified
   unit: USD por onza troy
-  verified_title: Cotizaciones de productos (promedio del periodo) - Oro - LME (US$ por onzas troy)
-- extractor: bcrp_json
+- extractor: worldbank_pink_sheet
   frequency: mensual
   id: intl_com_plata
   lookback_days: 3650
-  name: Precio mensual de la plata
+  name: Precio mundial de la plata
+  notes: Promedio mensual publicado por el Banco Mundial (CC BY 4.0). Antes se tomaba del BCRP.
   request:
-    url: https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{series}/json/{start}/{end}/esp
-  series: PN01655XM
-  source: bcrp
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Silver
+  source: worldbank_pink_sheet
   status: verified
   unit: USD por onza troy
-  verified_title: Cotizaciones de productos (promedio del periodo) - Plata - H. Harman (US$ por onzas troy)
 - extractor: worldbank_pink_sheet
   frequency: mensual
   id: intl_com_plomo
@@ -476,6 +476,105 @@ indicators:
   request:
     url: https://www.worldbank.org/en/research/commodity-markets
   series_name: Fish meal
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_hierro
+  lookback_days: 3650
+  name: Precio mundial del mineral de hierro
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Iron ore, cfr spot
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica seca
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_petroleo_brent
+  lookback_days: 3650
+  name: Precio mundial del petróleo Brent
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Crude oil, Brent
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por barril
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_soja
+  lookback_days: 3650
+  name: Precio mundial de la soya
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Soybeans
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_maiz
+  lookback_days: 3650
+  name: Precio mundial del maíz
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Maize
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_trigo
+  lookback_days: 3650
+  name: Precio mundial del trigo (US HRW)
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Wheat, US HRW
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_azucar
+  lookback_days: 3650
+  name: Precio mundial del azúcar
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Sugar, world
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por kilogramo
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_aceite_palma
+  lookback_days: 3650
+  name: Precio mundial del aceite de palma
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Palm oil
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_urea
+  lookback_days: 3650
+  name: Precio mundial de la urea
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: Urea
+  source: worldbank_pink_sheet
+  status: verified
+  unit: USD por tonelada métrica
+- extractor: worldbank_pink_sheet
+  frequency: mensual
+  id: intl_com_dap
+  lookback_days: 3650
+  name: Precio mundial del fosfato diamónico (DAP)
+  request:
+    url: https://www.worldbank.org/en/research/commodity-markets
+  series_name: DAP
   source: worldbank_pink_sheet
   status: verified
   unit: USD por tonelada métrica
