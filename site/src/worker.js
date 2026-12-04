@@ -12,7 +12,8 @@ import { handleFeeds } from './feeds.js';
 // Not exported: the Workers runtime only accepts handlers or functions as named exports of the entry module.
 const ALERTS_CRON = '47 * * * *';
 
-const SEGMENTS = new Set(['fintech', 'consultora', 'otro']);
+// Must match the CHECK in migrations/0004_segmentos.sql.
+const SEGMENTS = new Set(['fintech', 'consultora', 'tesoreria', 'academia', 'otro']);
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const MAX_BODY_BYTES = 4096;
 

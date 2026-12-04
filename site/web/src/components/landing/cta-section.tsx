@@ -8,6 +8,8 @@ type FormState = { kind: "idle" | "sending" | "ok" | "error"; message: string };
 const getSegments = () => [
   { value: "fintech", label: t("Fintech o producto", "Fintech or product") },
   { value: "consultora", label: t("Consultora o análisis", "Consulting or research") },
+  { value: "tesoreria", label: t("Tesorería o finanzas corporativas", "Treasury or corporate finance") },
+  { value: "academia", label: t("Academia o prensa", "Academia or press") },
   { value: "otro", label: t("Otro", "Other") },
 ];
 

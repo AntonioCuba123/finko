@@ -1,4 +1,4 @@
-import{c as o,j as e,r,L as s,N as a,t as n,g as i}from"./navigation-DzKASbpP.js";import{F as t}from"./footer-section-DQhzi3xq.js";const l=`<h2>Quién es responsable de tus datos</h2>\r
+import{c as o,j as e,r,L as a,N as s,t as n,g as i}from"./navigation-DzKASbpP.js";import{F as t}from"./footer-section-DQhzi3xq.js";const l=`<h2>Quién es responsable de tus datos</h2>\r
 <p>\r
   <strong>SINAPSIS INNOVADORA S.A.C.</strong>, con RUC 20613045563 y domicilio en\r
   Calle San Esteban 156, Trujillo, La Libertad, es responsable del banco de datos\r
@@ -10,7 +10,7 @@ import{c as o,j as e,r,L as s,N as a,t as n,g as i}from"./navigation-DzKASbpP.js
 <p>Solo los que escribes en el formulario de avisos:</p>\r
 <ul>\r
   <li>tu correo de trabajo;</li>\r
-  <li>a qué te dedicas (fintech o producto, consultora o análisis, u otro);</li>\r
+  <li>a qué te dedicas (fintech o producto, consultora o análisis, tesorería o finanzas corporativas, academia o prensa, u otro);</li>\r
   <li>qué fuentes o datos usa tu producto, si decides contarlo (es opcional);</li>\r
   <li>la fecha en que diste tu consentimiento.</li>\r
 </ul>\r
@@ -91,4 +91,4 @@ import{c as o,j as e,r,L as s,N as a,t as n,g as i}from"./navigation-DzKASbpP.js
 </p>\r
 \r
 <p class="updated">Última actualización: 4 de diciembre de 2026.</p>\r
-`;function d(){return e.jsxs(e.Fragment,{children:[e.jsx(a,{}),e.jsxs("main",{className:"relative pt-40 pb-32",children:[e.jsx("div",{className:"absolute inset-0 grid-pattern opacity-40 pointer-events-none"}),e.jsxs("article",{className:"relative z-10 max-w-3xl mx-auto px-6 lg:px-8",children:[e.jsx("p",{className:"text-sm font-mono text-primary mb-3",children:"// LEY N.º 29733, LEY DE PROTECCIÓN DE DATOS PERSONALES"}),e.jsx("h1",{className:"text-4xl lg:text-6xl tracking-tight mb-10",children:n("Aviso de privacidad","Privacy notice")}),i()==="en"&&e.jsx("p",{className:"mb-10 p-4 rounded-lg border border-border text-sm text-muted-foreground",children:"This privacy notice is only available in Spanish, which is the legally binding version under Peruvian law (Law No. 29733). Questions: finko.peru@gmail.com."}),e.jsx("div",{className:"legal",lang:"es",dangerouslySetInnerHTML:{__html:l}})]})]}),e.jsx(t,{})]})}o.createRoot(document.getElementById("root")).render(e.jsx(r.StrictMode,{children:e.jsx(s,{children:e.jsx(d,{})})}));
+`;function d(){return e.jsxs(e.Fragment,{children:[e.jsx(s,{}),e.jsxs("main",{className:"relative pt-40 pb-32",children:[e.jsx("div",{className:"absolute inset-0 grid-pattern opacity-40 pointer-events-none"}),e.jsxs("article",{className:"relative z-10 max-w-3xl mx-auto px-6 lg:px-8",children:[e.jsx("p",{className:"text-sm font-mono text-primary mb-3",children:"// LEY N.º 29733, LEY DE PROTECCIÓN DE DATOS PERSONALES"}),e.jsx("h1",{className:"text-4xl lg:text-6xl tracking-tight mb-10",children:n("Aviso de privacidad","Privacy notice")}),i()==="en"&&e.jsx("p",{className:"mb-10 p-4 rounded-lg border border-border text-sm text-muted-foreground",children:"This privacy notice is only available in Spanish, which is the legally binding version under Peruvian law (Law No. 29733). Questions: finko.peru@gmail.com."}),e.jsx("div",{className:"legal",lang:"es",dangerouslySetInnerHTML:{__html:l}})]})]}),e.jsx(t,{})]})}o.createRoot(document.getElementById("root")).render(e.jsx(r.StrictMode,{children:e.jsx(a,{children:e.jsx(d,{})})}));
