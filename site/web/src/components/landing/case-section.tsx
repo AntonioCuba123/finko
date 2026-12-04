@@ -198,21 +198,6 @@ export function CaseSection() {
           </div>
         </div>
 
-        <div className="mt-16 p-6 rounded-xl bg-foreground/5 border border-primary/20">
-          <div className="flex items-start gap-4">
-            <pre className="font-mono text-2xl text-primary mt-1" aria-hidden="true">!</pre>
-            <div>
-              <h3 className="text-lg mb-2">{t("Escenario hipotético: si tu producto dependiera de esta API", "Hypothetical scenario: if your product depended on this API")}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t(
-                  "No verías ningún error en pantalla. Los datos de deuda simplemente dejarían de actualizarse en tu producto, y nadie lo notaría hasta que un cliente pregunte. El cliente es hipotético; la caída es real y quedó registrada.",
-                  "You wouldn't see any error on screen. The debt data would simply stop updating in your product, and nobody would notice until a customer asked. The customer is hypothetical; the outage is real and on record.",
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-
         <p className="mt-10 text-muted-foreground">
           {t("No es un caso aislado. Las APIs públicas fallan de formas que un monitoreo simple no ve.", "It's not an isolated case. Public APIs fail in ways simple monitoring misses.")}{" "}
           <a href="#por-que" className="text-primary hover:underline">{t("Así fallan ↓", "How they fail ↓")}</a>

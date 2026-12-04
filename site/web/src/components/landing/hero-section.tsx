@@ -41,20 +41,9 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-24">
-        <div className={`flex justify-center mb-6 transition-all duration-700 ${fade}`}>
-          <a
-            href="/desarrolladores#agentes"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
-          >
-            <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-primary-foreground">{t("Nuevo", "New")}</span>
-            {t("Conecta finKO a Claude, ChatGPT, Cursor y más (MCP)", "Connect finKO to Claude, ChatGPT, Cursor and more (MCP)")}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
         <div className={`flex justify-center mb-10 transition-all duration-700 ${fade}`}>
           <p className="font-mono text-xs sm:text-sm text-primary text-center">
-            {t("// Para fintechs y equipos de producto que integran datos financieros públicos", "// For fintechs and product teams that integrate public financial data")}
+            {t("// Para equipos que trabajan con datos financieros públicos de Perú", "// For teams that work with Peru's public financial data")}
           </p>
         </div>
 
@@ -94,6 +83,12 @@ export function HeroSection() {
             <a href="#caso">{t("Ver un caso real", "See a real case")}</a>
           </Button>
         </div>
+        <p className={`-mt-14 mb-14 text-center text-sm text-muted-foreground transition-all duration-700 delay-300 ${fade}`}>
+          {t("¿Armas un informe macro de Perú cada mes? ", "Do you put together a monthly macro report on Peru? ")}
+          <a href="#informe" className="text-primary hover:underline">{t("Mira cómo te ayuda finKO", "See how finKO helps")}</a>
+          {" · "}
+          <a href="#piloto" className="text-primary hover:underline">{t("Piloto para equipos de estudios", "Pilot for research teams")}</a>
+        </p>
 
         <div
           className={`grid grid-cols-2 lg:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden card-shadow transition-all duration-700 delay-400 ${fade}`}

@@ -56,6 +56,14 @@ test('cambios: pp para tasas, % para niveles', () => {
   assert.deepEqual(change(5.25, 1.35, '%'), { valor: 3.9, unidad: 'pp' });
   assert.deepEqual(change(110, 100, 'millones S/'), { valor: 10, unidad: '%' });
   assert.equal(change(1, 0, 'USD'), null);
+  // A balance that can cross zero changes in its own unit, never in %.
+  assert.deepEqual(change(-200, 300, 'millones US$', 'pe_balanza_comercial'), { valor: -500, unidad: 'millones US$' });
+  assert.deepEqual(change(3948, 4623, 'millones US$', 'pe_balanza_comercial'), { valor: -675, unidad: 'millones US$' });
+  assert.deepEqual(change(110, 100, 'millones US$', 'otra_serie'), { valor: 10, unidad: '%' });
+  assert.deepEqual(
+    applyCalc([{ fecha: '2026-01-01', valor: 100 }, { fecha: '2026-02-01', valor: -50 }], 'var_mensual', 'millones US$', 'mensual', 'pe_balanza_comercial').map((p) => p.valor),
+    [-150],
+  );
   assert.equal(shiftMonths('2026-03-31', -1), '2026-02-28');
   assert.equal(shiftMonths('2026-10-01', -12), '2025-10-01');
 });

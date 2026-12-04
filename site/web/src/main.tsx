@@ -5,6 +5,7 @@ import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { StaleBanner } from "@/components/landing/stale-banner";
 import { CaseSection } from "@/components/landing/case-section";
+import { ReportSection } from "@/components/landing/report-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { MetricsSection } from "@/components/landing/metrics-section";
 import { SourcesSection } from "@/components/landing/sources-section";
@@ -30,6 +31,7 @@ function Home() {
         <StaleBanner />
         <HeroSection />
         <CaseSection />
+        <ReportSection />
         <FeaturesSection />
         <MetricsSection />
         <SourcesSection />

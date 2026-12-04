@@ -242,7 +242,7 @@ export async function seriesValues(env, id, { desde, hasta, max, calculo } = {})
     // Same rule as the catalog (e.g. no IMF projections): never past its last published date.
     .filter((point) => !card.hasta || point.fecha <= card.hasta);
   // Calculate over the whole series first, so the first months of the range have their base.
-  if (calculo) points = applyCalc(points, calculo, card.unidad, card.frecuencia);
+  if (calculo) points = applyCalc(points, calculo, card.unidad, card.frecuencia, card.id);
   points = points
     .filter((point) => !desde || point.fecha >= desde.slice(0, point.fecha.length))
     .filter((point) => !hasta || point.fecha.slice(0, hasta.length) <= hasta);
@@ -255,7 +255,7 @@ export async function seriesValues(env, id, { desde, hasta, max, calculo } = {})
       ? {
           tipo: calculo,
           descripcion: CALCS[calculo],
-          unidad: calculo === 'promedio_anual' ? card.unidad : isRate(card.unidad) ? 'pp (puntos porcentuales)' : '%',
+          unidad: calculo === 'promedio_anual' ? card.unidad : { pp: 'pp (puntos porcentuales)', '%': '%' }[deltaUnit(card.unidad, card.id)] ?? card.unidad,
         }
       : null,
     datos: points,
@@ -272,6 +272,15 @@ export const CALCS = {
 };
 
 const isRate = (unit) => String(unit || '').includes('%');
+// Balances can cross zero (a surplus turns into a deficit), so a % change is meaningless:
+// they change in their own unit (e.g. millones US$).
+const BALANCES = new Set(['pe_balanza_comercial']);
+
+export function deltaUnit(unit, id) {
+  if (isRate(unit)) return 'pp';
+  if (BALANCES.has(id)) return unit;
+  return '%';
+}
 
 function daysInMonth(year, monthIndex) {
   return new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
@@ -300,14 +309,15 @@ function pointAt(points, target, toleranceDays = 7) {
 const round = (value, digits = 4) => Math.round(value * 10 ** digits) / 10 ** digits;
 
 // Rates and percentages change in percentage points; levels change in percent.
-export function change(current, previous, unit) {
+export function change(current, previous, unit, id) {
   if (previous === null || previous === undefined || current === null || current === undefined) return null;
-  if (isRate(unit)) return { valor: round(current - previous), unidad: 'pp' };
+  const kind = deltaUnit(unit, id);
+  if (kind !== '%') return { valor: round(current - previous), unidad: kind };
   if (previous === 0) return null;
   return { valor: round((current / previous - 1) * 100), unidad: '%' };
 }
 
-export function applyCalc(points, calc, unit, frequency) {
+export function applyCalc(points, calc, unit, frequency, id) {
   if (calc === 'promedio_anual') {
     const years = new Map();
     for (const point of points) {
@@ -324,7 +334,7 @@ export function applyCalc(points, calc, unit, frequency) {
   const out = [];
   for (const point of points) {
     const base = pointAt(points, shiftMonths(point.fecha, -months));
-    const delta = base ? change(point.valor, base.valor, unit) : null;
+    const delta = base ? change(point.valor, base.valor, unit, id) : null;
     if (delta) out.push({ fecha: point.fecha, valor: delta.valor, actual: point.valor, base: { fecha: base.fecha, valor: base.valor } });
   }
   return out;
@@ -386,16 +396,16 @@ export async function economicPanorama(env, { grupos } = {}) {
         frecuencia: card.frecuencia,
         ultimo: last,
         anterior: previous,
-        variacion_vs_anterior: previous ? change(last.valor, previous.valor, card.unidad) : null,
+        variacion_vs_anterior: previous ? change(last.valor, previous.valor, card.unidad, id) : null,
         hace_12_meses: yearAgo,
-        variacion_12m: yearAgo ? change(last.valor, yearAgo.valor, card.unidad) : null,
+        variacion_12m: yearAgo ? change(last.valor, yearAgo.valor, card.unidad, id) : null,
         fuente: card.fuente,
         cita: card.cita,
       });
     }
   }
   return {
-    descripcion: 'Último dato publicado de indicadores clave de Perú y su contexto, con la variación frente al dato anterior y frente a hace 12 meses. Las tasas y porcentajes cambian en puntos porcentuales (pp); los niveles, en %.',
+    descripcion: 'Último dato publicado de indicadores clave de Perú y su contexto, con la variación frente al dato anterior y frente a hace 12 meses. Las tasas y porcentajes cambian en puntos porcentuales (pp); los saldos que pueden ser negativos (balanza comercial), en su propia unidad; los demás niveles, en %.',
     grupos: result,
     no_disponibles: missing,
     nota: 'Cada indicador tiene su propia fecha: compara fechas antes de relacionarlos. Es una descripción de datos públicos, no una recomendación de inversión.',

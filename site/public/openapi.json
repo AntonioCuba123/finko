@@ -292,7 +292,7 @@
           {
             "name": "calculo",
             "in": "query",
-            "description": "Opcional. var_12m: cambio frente a hace 12 meses; var_mensual: frente a hace 1 mes; promedio_anual: promedio de cada año. Las tasas y porcentajes cambian en puntos porcentuales (pp); los niveles, en %.",
+            "description": "Opcional. var_12m: cambio frente a hace 12 meses; var_mensual: frente a hace 1 mes; promedio_anual: promedio de cada año. Las tasas y porcentajes cambian en puntos porcentuales (pp); los saldos que pueden ser negativos (balanza comercial), en su propia unidad; los demás niveles, en %.",
             "schema": {
               "type": "string",
               "enum": [

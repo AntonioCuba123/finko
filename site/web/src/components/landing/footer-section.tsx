@@ -1,5 +1,4 @@
 import { Logo } from "@/components/logo";
-import { useStatus } from "@/lib/status";
 import { t } from "@/lib/i18n";
 
 const getFooterLinks = () => ({
@@ -27,10 +26,6 @@ const getFooterLinks = () => ({
 });
 
 export function FooterSection() {
-  const load = useStatus();
-  const summary = load.status === "ready" ? load.data.summary : null;
-  const allResponding = summary ? summary.responding === summary.monitored : false;
-
   return (
     <footer className="relative border-t border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -81,12 +76,6 @@ export function FooterSection() {
           <p className="text-sm text-muted-foreground">
             {new Date().getFullYear()} · {t("Un proyecto de Sinapsis Innovadora S.A.C.", "A Sinapsis Innovadora S.A.C. project")}
           </p>
-          {summary && (
-            <a href="/#lista-fuentes" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-              <span className={`w-1.5 h-1.5 rounded-full ${allResponding ? "dot-ok" : "dot-warn"}`} />
-              {t(`${summary.responding} de ${summary.monitored} fuentes responden`, `${summary.responding} of ${summary.monitored} sources respond`)}
-            </a>
-          )}
         </div>
       </div>
     </footer>

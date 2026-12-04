@@ -105,7 +105,7 @@ export const TOOLS = [
         calculo: {
           type: 'string',
           enum: Object.keys(CALCS),
-          description: `Opcional. ${Object.entries(CALCS).map(([k, v]) => `${k}: ${v}`).join('; ')}. Las tasas y porcentajes cambian en puntos porcentuales (pp); los niveles, en %.`,
+          description: `Opcional. ${Object.entries(CALCS).map(([k, v]) => `${k}: ${v}`).join('; ')}. Las tasas y porcentajes cambian en puntos porcentuales (pp); los saldos que pueden ser negativos (balanza comercial), en su propia unidad; los demás niveles, en %.`,
         },
       },
       required: ['id'],
